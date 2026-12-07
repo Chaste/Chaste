@@ -75,7 +75,117 @@ private:
         apd_file.close();
     }
 
+    /**
+     * A smooth synthetic action potential (or train of them) with an exact time derivative:
+     * V = rest + amplitude * s((t - t_up)/tau_up) * (1 - s((t - t_up - duration)/tau_rep)),
+     * where s(x) = (1 + tanh(x))/2.
+     */
+    void MakeSyntheticActionPotentials(const std::vector<double>& rUpstrokeTimes, const double startTime,
+                                       const double endTime, const double dt,
+                                       std::vector<double>& rTime, std::vector<double>& rVoltage,
+                                       std::vector<double>& rVoltageDerivative)
+    {
+        const double rest = -85.0;
+        const double amplitude = 125.0;
+        const double duration = 250.0;
+        const double tau_up = 1.0;
+        const double tau_rep = 20.0;
+
+        rTime.clear();
+        rVoltage.clear();
+        rVoltageDerivative.clear();
+        for (double t = startTime; t <= endTime; t += dt)
+        {
+            double v = rest;
+            double dvdt = 0.0;
+            for (double t_up : rUpstrokeTimes)
+            {
+                const double s_up = 0.5 * (1.0 + tanh((t - t_up) / tau_up));
+                const double ds_up = 0.5 * (1.0 - pow(tanh((t - t_up) / tau_up), 2)) / tau_up;
+                const double s_rep = 0.5 * (1.0 + tanh((t - t_up - duration) / tau_rep));
+                const double ds_rep = 0.5 * (1.0 - pow(tanh((t - t_up - duration) / tau_rep), 2)) / tau_rep;
+                v += amplitude * s_up * (1.0 - s_rep);
+                dvdt += amplitude * (ds_up * (1.0 - s_rep) - s_up * ds_rep);
+            }
+            rTime.push_back(t);
+            rVoltage.push_back(v);
+            rVoltageDerivative.push_back(dvdt);
+        }
+    }
+
 public:
+    void TestUpstrokeVelocitiesFromSuppliedDerivatives()
+    {
+        std::vector<double> times;
+        std::vector<double> voltages;
+        std::vector<double> derivatives;
+
+        // Two APs, sampled coarsely and offset so that no sample lands exactly on the steepest point.
+        const std::vector<double> upstroke_times = { 10.0, 510.0 };
+        MakeSyntheticActionPotentials(upstroke_times, 0.3, 999.3, 1.0, times, voltages, derivatives);
+
+        CellProperties finite_difference_props(voltages, times);
+        CellProperties exact_props(voltages, times, derivatives);
+
+        // Expected max upstroke velocities are the largest sampled derivatives near each upstroke.
+        std::vector<double> max_upstrokes = exact_props.GetMaxUpstrokeVelocities();
+        std::vector<double> max_upstroke_times = exact_props.GetTimesAtMaxUpstrokeVelocity();
+        TS_ASSERT_EQUALS(max_upstrokes.size(), 2u);
+        TS_ASSERT_EQUALS(max_upstroke_times.size(), 2u);
+        for (unsigned ap = 0; ap < upstroke_times.size(); ap++)
+        {
+            double expected_max = -DBL_MAX;
+            double expected_time = 0.0;
+            for (unsigned i = 0; i < times.size(); i++)
+            {
+                if (fabs(times[i] - upstroke_times[ap]) < 50.0 && derivatives[i] > expected_max)
+                {
+                    expected_max = derivatives[i];
+                    expected_time = times[i];
+                }
+            }
+            TS_ASSERT_EQUALS(max_upstrokes[ap], expected_max);
+            TS_ASSERT_EQUALS(max_upstroke_times[ap], expected_time);
+
+            // The finite difference version is different (it is the mean slope over a sampling interval).
+            TS_ASSERT_DIFFERS(finite_difference_props.GetMaxUpstrokeVelocities()[ap], expected_max);
+        }
+        TS_ASSERT_EQUALS(exact_props.GetLastMaxUpstrokeVelocity(), max_upstrokes[1]);
+        TS_ASSERT_EQUALS(exact_props.GetLastCompleteMaxUpstrokeVelocity(), max_upstrokes[1]);
+        TS_ASSERT_EQUALS(exact_props.GetTimeAtLastMaxUpstrokeVelocity(), max_upstroke_times[1]);
+
+        // Everything else is calculated as before.
+        for (double percentage : { 50.0, 90.0 })
+        {
+            std::vector<double> apds = exact_props.GetAllActionPotentialDurations(percentage);
+            std::vector<double> fd_apds = finite_difference_props.GetAllActionPotentialDurations(percentage);
+            TS_ASSERT_EQUALS(apds.size(), 2u);
+            TS_ASSERT_EQUALS(apds.size(), fd_apds.size());
+            for (unsigned ap = 0; ap < apds.size(); ap++)
+            {
+                TS_ASSERT_EQUALS(apds[ap], fd_apds[ap]);
+            }
+        }
+        TS_ASSERT(exact_props.GetPeakPotentials() == finite_difference_props.GetPeakPotentials());
+        TS_ASSERT(exact_props.GetTimesAtPeakPotentials() == finite_difference_props.GetTimesAtPeakPotentials());
+        TS_ASSERT(exact_props.GetRestingPotentials() == finite_difference_props.GetRestingPotentials());
+        TS_ASSERT(exact_props.GetCycleLengths() == finite_difference_props.GetCycleLengths());
+
+        // If the trace starts at the steepest point of an upstroke, the first time point is used for the max upstroke.
+        {
+            MakeSyntheticActionPotentials({ 10.0 }, 10.0, 400.0, 1.0, times, voltages, derivatives);
+            CellProperties starting_on_upstroke(voltages, times, derivatives, 0.0 /* threshold above the first voltage */);
+            TS_ASSERT_EQUALS(starting_on_upstroke.GetMaxUpstrokeVelocities().size(), 1u);
+            TS_ASSERT_EQUALS(starting_on_upstroke.GetLastMaxUpstrokeVelocity(), derivatives[0]);
+            TS_ASSERT_EQUALS(starting_on_upstroke.GetTimeAtLastMaxUpstrokeVelocity(), times[0]);
+        }
+
+        // Derivatives must match the times.
+        derivatives.pop_back();
+        TS_ASSERT_THROWS_THIS(CellProperties bad_props(voltages, times, derivatives),
+                              "Time and Voltage derivative series should be the same length. Time.size() = 391, Voltage derivative.size() = 390");
+    }
+
     void TestExceptionalBehaviour(void)
     {
         // Check throws an exception if no data given

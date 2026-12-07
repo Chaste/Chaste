@@ -449,6 +449,39 @@ public:
                realtype maxDt);
 
     /**
+     * Simulate the cell, updating its internal state variables, and record the
+     * solution at every internal time step taken by CVODE.
+     *
+     * Unlike Solve(tStart, tEnd, maxDt, tSamp), CVODE is not forced to stop at regular
+     * sampling times, so it is free to take large steps where the solution changes slowly
+     * and small ones where it changes quickly. This is typically much faster than sampling
+     * at a fine regular interval, and the returned solution has correspondingly fewer
+     * (irregularly spaced) time points, but resolves rapid changes in the solution accurately.
+     *
+     * Uses the current values of the state variables at initial conditions.
+     * If the state variables have not been set (either by a prior solve, or
+     * a call to SetStateVariables) the initial conditions (given by
+     * GetInitialConditions) will be used.
+     *
+     * The final values of the state variables will also be stored in this object.
+     *
+     * The limit set by SetMaxSteps() applies to the total number of internal steps
+     * taken in this call.
+     *
+     * @note See also the ResetSolver method.
+     *
+     * @param tStart  start time of simulation
+     * @param tEnd  end time of simulation
+     * @param maxDt  maximum time step to be taken by the adaptive solver
+     *   (set this appropriately to avoid missing a stimulus)
+     * @return the solution object with results at tStart and after each internal time step,
+     *   the last of which is at exactly tEnd.
+     */
+    OdeSolution SolveAndRecordInternalSteps(realtype tStart,
+                                            realtype tEnd,
+                                            realtype maxDt);
+
+    /**
      * Change the maximum number of steps to be taken by the solver
      * in its attempt to reach the next output time.  Default is 500 (set by CVODE).
      *
