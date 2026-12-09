@@ -38,6 +38,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Chaste does not use test_prep targets; CMake 4.5 Makefiles break with $<CONFIG> sources (#696)
+set(CMAKE_SKIP_TEST_PREP_TARGETS ON)
+
 set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules)
 include (EnsureOutOfSourceBuild)
 ensure_out_of_source_build ()
