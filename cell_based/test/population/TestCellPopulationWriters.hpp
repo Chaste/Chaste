@@ -1264,6 +1264,11 @@ public:
         radial_writer.WriteNewline();
         radial_writer.CloseFile();
 
+        /*
+         * Each cell's value is its index. The honeycomb is symmetric under a half turn about its
+         * centroid, which maps cell i to cell 15-i at the same distance, so every radial bin
+         * averages to exactly 7.5. This holds only if cells at equal distances are all counted.
+         */
         FileComparison(results_dir + "radial_dist.dat", "cell_based/test/data/TestCellPopulationWriters/radial_dist.dat").CompareFiles();
 
         // Test that we can append to files
@@ -1277,21 +1282,34 @@ public:
 
         ///\todo Improve tests below (#2847)
 
-        // Test with a MeshBasedCellPopulation
+        // Test with a MeshBasedCellPopulation, which has its own Visit() method
         {
-            HoneycombMeshGenerator tet_generator(5, 5, 0);
+            // Cell centres are the nodes of a 4x4 honeycomb, at the same locations and with the
+            // same symmetry as the vertex cells above, so the expected output is identical
+            HoneycombMeshGenerator tet_generator(4, 4, 0);
             boost::shared_ptr<MutableMesh<2,2> > p_tet_mesh = tet_generator.GetMesh();
             std::vector<CellPtr> mesh_based_cells;
             CellsGenerator<FixedG1GenerationalCellCycleModel, 2> mesh_based_cells_generator;
             mesh_based_cells_generator.GenerateBasic(mesh_based_cells, p_tet_mesh->GetNumNodes());
             MeshBasedCellPopulation<2> mesh_based_cell_population(*p_tet_mesh, mesh_based_cells);
+            double mesh_value = 0.0;
             for (AbstractCellPopulation<2>::Iterator cell_iter=mesh_based_cell_population.Begin();
                  cell_iter!=mesh_based_cell_population.End();
                  ++cell_iter)
             {
-                 cell_iter->GetCellData()->SetItem("this average", 1.0);
+                cell_iter->GetCellData()->SetItem("this average", mesh_value);
+                mesh_value += 1.0;
             }
+
+            OutputFileHandler mesh_output_file_handler("TestRadialCellDataDistributionWriterMesh", false);
+            radial_writer.OpenOutputFile(mesh_output_file_handler);
+            radial_writer.WriteTimeStamp();
             radial_writer.Visit(&mesh_based_cell_population);
+            radial_writer.WriteNewline();
+            radial_writer.CloseFile();
+
+            FileComparison mesh_files(mesh_output_file_handler.GetOutputDirectoryFullPath() + "radial_dist.dat", "cell_based/test/data/TestCellPopulationWriters/radial_dist.dat");
+            TS_ASSERT(mesh_files.CompareFiles());
         }
 
         // Test with a CaBasedCellPopulation
