@@ -1,0 +1,144 @@
+name: "amd64v3: full test suite"
+
+# Temporary workflow for https://github.com/Chaste/Chaste/issues/698
+#
+# Runs every test pack on the bare ubuntu-26.04 runner, which installs the amd64v3 (x86-64-v3)
+# package variants, to find every test that is fragile to tiny floating point differences.
+# All packs run to completion even if earlier ones fail, and the failures are collected into
+# the job summary and an artifact. Remove this workflow once the tests in #698 are fixed.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 698-make-tests-robust-to-amd64v3
+
+permissions:
+  contents: read
+
+jobs:
+
+  build-and-test:
+
+    name: "amd64v3 · build & test"
+
+    runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        spec:
+          - gcc-release
+          - clang-release
+        include:
+          - spec: gcc-release
+            cc: "gcc-15"
+            cxx: "g++-15"
+          - spec: clang-release
+            cc: "clang-22"
+            cxx: "clang++-22"
+
+    env:
+      CHASTE_TEST_OUTPUT: ${{ github.workspace }}/chaste-test-dir
+      RESULTS_DIR: ${{ github.workspace }}/amd64v3-results
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+
+    steps:
+    - name: checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: install dependencies
+      run: |
+        echo 'deb [signed-by=/usr/share/keyrings/chaste.asc] https://chaste.github.io/ubuntu resolute/' | sudo tee -a /etc/apt/sources.list.d/chaste.list
+        sudo wget -O /usr/share/keyrings/chaste.asc https://chaste.github.io/chaste.asc
+        sudo apt update
+        sudo apt install chaste-dependencies
+
+    - name: report environment
+      run: |
+        mkdir -p "${RESULTS_DIR}"
+        {
+          echo "CPU:      $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"
+          echo "glibc:    $(ldd --version | head -1)"
+          echo "Compiler: $(${CXX} --version | head -1)"
+          echo "CMake:    $(cmake --version | head -1)"
+          echo "apt variants setting: $(apt-config dump APT::Architecture-Variants | tr '\n' ' ')"
+          echo "amd64v3 packages installed: $(grep -c '^Architecture-Variant: amd64v3' /var/lib/dpkg/status)"
+        } | tee "${RESULTS_DIR}/environment.txt"
+
+    - name: make build and test directories
+      run: |
+        mkdir -p chaste-build-dir
+        mkdir -p ${CHASTE_TEST_OUTPUT}
+
+    - name: cmake configure
+      run: cmake -DCMAKE_BUILD_TYPE=Release ..
+      working-directory: chaste-build-dir
+
+    - name: build all test packs
+      run: cmake --build . --parallel 4 --target Continuous Nightly Parallel
+      working-directory: chaste-build-dir
+
+    # Each pack records its failures (one "index:TestName" per line, empty if all passed) and
+    # its full log, and never fails the step, so the later packs still run
+    - name: run Continuous test pack
+      env:
+        PACK: Continuous
+      run: &run-pack |
+        rm -f Testing/Temporary/LastTestsFailed.log
+        ctest -j4 -L "${PACK}" --output-on-failure || true
+        touch Testing/Temporary/LastTestsFailed.log
+        cp Testing/Temporary/LastTestsFailed.log "${RESULTS_DIR}/failed-${PACK}.txt"
+        cp Testing/Temporary/LastTest.log "${RESULTS_DIR}/LastTest-${PACK}.log" || true
+      working-directory: chaste-build-dir
+
+    - name: run Nightly test pack
+      if: ${{ !cancelled() }}
+      env:
+        PACK: Nightly
+      run: *run-pack
+      working-directory: chaste-build-dir
+
+    - name: run Parallel test pack
+      if: ${{ !cancelled() }}
+      env:
+        PACK: Parallel
+      run: *run-pack
+      working-directory: chaste-build-dir
+
+    - name: summarise failures
+      if: ${{ !cancelled() }}
+      run: |
+        {
+          echo "## amd64v3 test failures (${{ matrix.spec }})"
+          echo
+          echo '```'
+          cat "${RESULTS_DIR}/environment.txt"
+          echo '```'
+          echo
+          for pack in Continuous Nightly Parallel; do
+            f="${RESULTS_DIR}/failed-${pack}.txt"
+            if [ ! -f "$f" ]; then
+              echo "- **${pack}**: did not run"
+            elif [ -s "$f" ]; then
+              echo "- **${pack}**: $(wc -l < "$f") failed: $(cut -d: -f2 "$f" | sort | paste -sd' ')"
+            else
+              echo "- **${pack}**: all passed"
+            fi
+          done
+        } | tee -a "${GITHUB_STEP_SUMMARY}"
+        # Fail the job if anything failed or did not run
+        for pack in Continuous Nightly Parallel; do
+          f="${RESULTS_DIR}/failed-${pack}.txt"
+          if [ ! -f "$f" ] || [ -s "$f" ]; then exit 1; fi
+        done
+
+    - name: upload results
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: amd64v3-results-${{ matrix.spec }}
+        path: ${{ env.RESULTS_DIR }}
