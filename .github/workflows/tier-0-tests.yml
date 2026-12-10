@@ -28,7 +28,7 @@ jobs:
       group: tier-0-tests-${{ github.event.pull_request.number || github.ref }}-${{ strategy.job-index }}
       cancel-in-progress: ${{ needs.gate.outputs.cancel_tier0 == 'true' }}
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
@@ -41,13 +41,13 @@ jobs:
           - clang-release
         include:
           - spec: gcc-debug
-            cc: "gcc-14"
-            cxx: "g++-14"
+            cc: "gcc-15"
+            cxx: "g++-15"
             build-type: "Debug"
             fast-linker: "MOLD"
           - spec: clang-release
-            cc: "clang-18"
-            cxx: "clang++-18"
+            cc: "clang-21"
+            cxx: "clang++-21"
             build-type: "Release"
             fast-linker: "LLD"
 
@@ -64,10 +64,10 @@ jobs:
 
     - name: install dependencies
       run: |
-        echo 'deb [signed-by=/usr/share/keyrings/chaste.asc] https://chaste.github.io/ubuntu noble/' | sudo tee -a /etc/apt/sources.list.d/chaste.list
+        echo 'deb [signed-by=/usr/share/keyrings/chaste.asc] https://chaste.github.io/ubuntu resolute/' | sudo tee -a /etc/apt/sources.list.d/chaste.list
         sudo wget -O /usr/share/keyrings/chaste.asc https://chaste.github.io/chaste.asc
         sudo apt update
-        sudo apt install chaste-dependencies mold lld
+        sudo apt install chaste-dependencies clang-21 mold lld
 
     - name: compiler version
       run: |
