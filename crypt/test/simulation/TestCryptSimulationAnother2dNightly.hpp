@@ -307,8 +307,14 @@ public:
         TS_ASSERT(comp_ele.CompareFiles(1e-15));
         FileComparison( results_dir + "/results.vizelements", "crypt/test/data/TestResultsFileForLongerCryptSimulation/results.vizelements").CompareFiles();
 
+        /*
+         * Some node coordinates are within about 1e-9 of zero, where rounding noise from the floating
+         * point behaviour of the build (e.g. FMA, see #698) changes the last written digit. An absolute
+         * tolerance far below the precision other locations are written to absorbs this while still
+         * checking every other value exactly as written.
+         */
         NumericFileComparison comp_nodes(results_dir + "/results.viznodes", "crypt/test/data/TestResultsFileForLongerCryptSimulation/results.viznodes");
-        TS_ASSERT(comp_nodes.CompareFiles(1e-15));
+        TS_ASSERT(comp_nodes.CompareFiles(1e-10));
 
         NumericFileComparison comp_celltypes(results_dir + "/results.vizcelltypes", "crypt/test/data/TestResultsFileForLongerCryptSimulation/results.vizcelltypes");
         TS_ASSERT(comp_celltypes.CompareFiles(1e-15));

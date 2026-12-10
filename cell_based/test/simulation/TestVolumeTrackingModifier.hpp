@@ -76,6 +76,50 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 class TestVolumeTrackingModifier : public AbstractCellBasedTestSuite
 {
+private:
+    /**
+     * Check that contact inhibition, driven by the volumes the modifier tracks, has acted in a
+     * population of transit cells with ContactInhibitionCellCycleModels.
+     *
+     * Which cells are inhibited at the end of a simulation depends on its whole trajectory, which
+     * can change with floating point rounding (e.g. FMA contraction), so we do not test exact
+     * counts (#698). Instead we check properties that hold on any trajectory: contact inhibition
+     * has prolonged G1 in some cell, every labelled cell is in a prolonged G1, and the CellLabel
+     * registry count matches the cells carrying the label.
+     *
+     * @param rCellPopulation the population at the end of a simulation
+     */
+    template <unsigned DIM>
+    void CheckContactInhibition(AbstractCellPopulation<DIM>& rCellPopulation)
+    {
+        unsigned num_labelled = 0;
+        unsigned num_inhibited = 0;
+        for (typename AbstractCellPopulation<DIM>::Iterator cell_iter = rCellPopulation.Begin();
+             cell_iter != rCellPopulation.End();
+             ++cell_iter)
+        {
+            auto p_model = static_cast<ContactInhibitionCellCycleModel*>(cell_iter->GetCellCycleModel());
+
+            // Each time step of contact inhibition extends G1, until the cell next divides
+            bool g1_prolonged = (p_model->GetG1Duration() > p_model->GetTransitCellG1Duration());
+            if (g1_prolonged)
+            {
+                num_inhibited++;
+            }
+
+            // A cell is labelled only while it is contact inhibited in G1
+            if (cell_iter->template HasCellProperty<CellLabel>())
+            {
+                num_labelled++;
+                TS_ASSERT_EQUALS(p_model->GetCurrentCellCyclePhase(), G_ONE_PHASE);
+                TS_ASSERT(g1_prolonged);
+            }
+        }
+
+        TS_ASSERT_LESS_THAN(0u, num_inhibited);
+        TS_ASSERT_EQUALS(rCellPopulation.GetCellPropertyRegistry()->template Get<CellLabel>()->GetCellCount(), num_labelled);
+    }
+
 public:
 
     void TestNodeBasedSimulationWithContactInhibition()
@@ -156,8 +200,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), cell_iter->GetCellData()->GetItem("volume"), 1e-4);
         }
 
-        // Check that the correct number of cells are labelled (i.e. experiencing contact inhibition)
-        TS_ASSERT_EQUALS(cell_population.GetCellPropertyRegistry()->Get<CellLabel>()->GetCellCount(), 1u);
+        // Check that contact inhibition has acted (i.e. some cells have experienced it)
+        CheckContactInhibition(cell_population);
     }
 
     void TestMeshBasedSimulationWithContactInhibition()
@@ -228,8 +272,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
-        // Check that the correct number of cells are labelled (i.e. experiencing contact inhibition)
-        TS_ASSERT_EQUALS(cell_population.GetCellPropertyRegistry()->Get<CellLabel>()->GetCellCount(),9u);
+        // Check that contact inhibition has acted (i.e. some cells have experienced it)
+        CheckContactInhibition(cell_population);
     }
 
     void TestMeshBasedSimulationWithGhostNodesAndContactInhibition()
@@ -301,8 +345,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
-        // Check that the correct number of cells are labelled (i.e. experiencing contact inhibition)
-        TS_ASSERT_EQUALS(cell_population.GetCellPropertyRegistry()->Get<CellLabel>()->GetCellCount(), 10u);
+        // Check that contact inhibition has acted (i.e. some cells have experienced it)
+        CheckContactInhibition(cell_population);
     }
 
     void TestVertexBasedSimulationWithContactInhibition()
@@ -377,8 +421,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
-        // Check that the correct number of cells are labelled (i.e. experiencing contact inhibition)
-        TS_ASSERT_EQUALS(cell_population.GetCellPropertyRegistry()->Get<CellLabel>()->GetCellCount(),8u);
+        // Check that contact inhibition has acted (i.e. some cells have experienced it)
+        CheckContactInhibition(cell_population);
     }
 
     void TestVolumeTrackedOffLatticeSimulationArchiving()
