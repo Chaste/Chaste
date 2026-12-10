@@ -99,6 +99,7 @@ public:
         cells_generator.Generate(cells, p_mesh.get(), location_indices, true);
 
         TS_ASSERT_EQUALS(cells.size(), location_indices.size());
+        unsigned initial_number_of_cells = cells.size();
         unsigned original_number_of_ghosts = p_mesh->GetNumNodes() - cells.size();
         TS_ASSERT_EQUALS(original_number_of_ghosts, 84u);
 
@@ -128,30 +129,27 @@ public:
         unsigned number_of_cells = crypt.GetNumRealCells();
         unsigned number_of_nodes = p_mesh->GetNumNodes();
 
-        /// \future This test is really fragile - gets different answers with Intel and Gcc compilers
+        /*
+         * The exact numbers of births and deaths, and hence of cells, depend on the floating point
+         * behaviour of the build (they differ between compilers and with FMA, see #698). We therefore
+         * check that cells were both born and sloughed, and the bookkeeping that must hold in any run.
+         */
+        TS_ASSERT_LESS_THAN(0u, simulator.GetNumBirths());
+        TS_ASSERT_LESS_THAN(0u, simulator.GetNumDeaths());
+        TS_ASSERT_EQUALS(number_of_cells, initial_number_of_cells + simulator.GetNumBirths() - simulator.GetNumDeaths());
 
-        // 61 <= number_of_cells <= 63
-        TS_ASSERT_LESS_THAN_EQUALS(number_of_cells, 63u);
-        TS_ASSERT_LESS_THAN_EQUALS(61u, number_of_cells);
-        // 145 <= number_of_nodes <= 147
-        TS_ASSERT_LESS_THAN_EQUALS(number_of_nodes, 147u);
-        TS_ASSERT_LESS_THAN_EQUALS(145u, number_of_nodes);
-
+        // Births and deaths add and remove real nodes only, so the ghost nodes are unchanged
         std::set<unsigned> ghost_indices = crypt.GetGhostNodeIndices();
+        TS_ASSERT_EQUALS(ghost_indices.size(), original_number_of_ghosts);
         TS_ASSERT_EQUALS(number_of_cells + ghost_indices.size(), number_of_nodes);
 
         std::vector<unsigned> cell_type_count = crypt.GetCellProliferativeTypeCount();
         TS_ASSERT_EQUALS(cell_type_count.size(), 4u);
-
-        TS_ASSERT_EQUALS(cell_type_count[0], 6u);   // Stem
-
-        TS_ASSERT_LESS_THAN_EQUALS(cell_type_count[1], 23u); // 21 <= Transit <= 23
-        TS_ASSERT_LESS_THAN_EQUALS(21u, cell_type_count[1]);
-
-        TS_ASSERT_LESS_THAN_EQUALS(cell_type_count[2], 35u); // 33 <= Differentiated <= 35
-        TS_ASSERT_LESS_THAN_EQUALS(33u, cell_type_count[2]);
-
-        TS_ASSERT_EQUALS(cell_type_count[3], 0u);   // Default
+        TS_ASSERT_EQUALS(cell_type_count[0], 6u); // Stem cells stay at the base, so are never sloughed
+        TS_ASSERT_LESS_THAN(0u, cell_type_count[1]); // Transit
+        TS_ASSERT_LESS_THAN(0u, cell_type_count[2]); // Differentiated
+        TS_ASSERT_EQUALS(cell_type_count[3], 0u); // Default
+        TS_ASSERT_EQUALS(cell_type_count[0] + cell_type_count[1] + cell_type_count[2], number_of_cells);
     }
 
     void TestMonolayer()
