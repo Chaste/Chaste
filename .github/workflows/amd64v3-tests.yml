@@ -3,7 +3,8 @@ name: "amd64v3: full test suite"
 # Temporary workflow for https://github.com/Chaste/Chaste/issues/698
 #
 # Runs every test pack on the bare ubuntu-26.04 runner, which installs the amd64v3 (x86-64-v3)
-# package variants, to find every test that is fragile to tiny floating point differences.
+# package variants, to find every test that is fragile to tiny floating point differences. Also
+# runs on ubuntu-26.04-arm, where FMA is always available, to see whether arm is unblocked (#369).
 # All packs run to completion even if earlier ones fail, and the failures are collected into
 # the job summary and an artifact. Remove this workflow once the tests in #698 are fixed.
 
@@ -22,7 +23,7 @@ jobs:
 
     name: "amd64v3 · build & test"
 
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.runner }}
 
     strategy:
       fail-fast: false
@@ -30,13 +31,20 @@ jobs:
         spec:
           - gcc-release
           - clang-release
+          - arm-gcc-release
         include:
           - spec: gcc-release
+            runner: ubuntu-26.04
             cc: "gcc-15"
             cxx: "g++-15"
           - spec: clang-release
+            runner: ubuntu-26.04
             cc: "clang-22"
             cxx: "clang++-22"
+          - spec: arm-gcc-release
+            runner: ubuntu-26.04-arm
+            cc: "gcc-15"
+            cxx: "g++-15"
 
     env:
       CHASTE_TEST_OUTPUT: ${{ github.workspace }}/chaste-test-dir
@@ -61,7 +69,7 @@ jobs:
       run: |
         mkdir -p "${RESULTS_DIR}"
         {
-          echo "CPU:      $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)"
+          echo "CPU:      $(lscpu | grep -m1 'Model name' | cut -d: -f2- | xargs) ($(uname -m))"
           echo "glibc:    $(ldd --version | head -1)"
           echo "Compiler: $(${CXX} --version | head -1)"
           echo "CMake:    $(cmake --version | head -1)"
@@ -83,13 +91,14 @@ jobs:
       working-directory: chaste-build-dir
 
     # Each pack records its failures (one "index:TestName" per line, empty if all passed) and
-    # its full log, and never fails the step, so the later packs still run
+    # its full log, and never fails the step, so the later packs still run. The per-test timeout
+    # turns a hang (e.g. the Triangle infinite loop in #698) into a recorded failure
     - name: run Continuous test pack
       env:
         PACK: Continuous
       run: &run-pack |
         rm -f Testing/Temporary/LastTestsFailed.log
-        ctest -j4 -L "${PACK}" --output-on-failure || true
+        ctest -j4 -L "${PACK}" --timeout 1800 --output-on-failure || true
         touch Testing/Temporary/LastTestsFailed.log
         cp Testing/Temporary/LastTestsFailed.log "${RESULTS_DIR}/failed-${PACK}.txt"
         cp Testing/Temporary/LastTest.log "${RESULTS_DIR}/LastTest-${PACK}.log" || true
@@ -113,7 +122,7 @@ jobs:
       if: ${{ !cancelled() }}
       run: |
         {
-          echo "## amd64v3 test failures (${{ matrix.spec }})"
+          echo "## ${{ matrix.spec }} test failures (${{ matrix.runner }})"
           echo
           echo '```'
           cat "${RESULTS_DIR}/environment.txt"
