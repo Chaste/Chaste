@@ -28,28 +28,37 @@ jobs:
       group: tier-0-tests-${{ github.event.pull_request.number || github.ref }}-${{ strategy.job-index }}
       cancel-in-progress: ${{ needs.gate.outputs.cancel_tier0 == 'true' }}
 
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.runner }}
 
     strategy:
       fail-fast: false
       matrix:
         # `spec` is the only base dimension, so it is the only value GitHub
-        # puts in the check name. The compiler, its C++ driver and the build
-        # type ride along in `include:` and stay out of the name.
+        # puts in the check name. The runner, compiler, its C++ driver and the
+        # build type ride along in `include:` and stay out of the name.
         spec:
           - gcc-debug
           - clang-release
+          - arm-gcc-release
         include:
           - spec: gcc-debug
+            runner: ubuntu-26.04
             cc: "gcc-15"
             cxx: "g++-15"
             build-type: "Debug"
             fast-linker: "MOLD"
           - spec: clang-release
+            runner: ubuntu-26.04
             cc: "clang-21"
             cxx: "clang++-21"
             build-type: "Release"
             fast-linker: "LLD"
+          - spec: arm-gcc-release
+            runner: ubuntu-26.04-arm
+            cc: "gcc-15"
+            cxx: "g++-15"
+            build-type: "Release"
+            fast-linker: "MOLD"
 
     env:
       CHASTE_TEST_OUTPUT: ${{ github.workspace }}/chaste-test-dir
