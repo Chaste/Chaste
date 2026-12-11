@@ -646,6 +646,8 @@ public:
         OnLatticeSimulation<3> simulator(cell_population);
         std::string output_directory = "TestCaMultipleCellRandomMovementIn3d";
         simulator.SetOutputDirectory(output_directory);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(10);
         simulator.SetDt(1);
         simulator.SetEndTime(100);
 

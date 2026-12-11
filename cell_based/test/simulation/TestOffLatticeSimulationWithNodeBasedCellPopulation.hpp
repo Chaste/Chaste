@@ -191,6 +191,8 @@ public:
         // Run for long enough to see the periodic bounday influencing the cells
         // A short run is enough: this only checks that the simulation runs with a larger box size
         simulator.SetEndTime(1.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -224,6 +226,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_2.SetEndTime(1.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -271,6 +275,8 @@ public:
         // Run for long enough to see the periodic bounday influencing the cells
         // A short run is enough: the translated run below starts with cells across the periodic boundary
         simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -315,6 +321,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -345,6 +353,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_3.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_3.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -411,6 +421,8 @@ public:
         // Run for long enough to see the periodic bounday influencing the cells
         // A short run is enough: the translated run below starts with cells across the periodic boundary
         simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -455,6 +467,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -485,6 +499,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_3.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_3.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -553,6 +569,8 @@ public:
         // Run for long enough to see the periodic bounday influencing the cells
         // A short run is enough: the translated run below starts with cells across the periodic boundary
         simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -597,6 +615,8 @@ public:
 
         // Run for long enough to see the periodic boundary influencing the cells
         simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);

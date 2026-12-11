@@ -211,6 +211,8 @@ public:
         // Set up the simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestDeltaNotchTwoCell_heterogee");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
         simulator.SetEndTime(10.0);
 
         // No mechanics so cells don't move
@@ -336,6 +338,8 @@ public:
         // Set up the simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestDeltaNotchTwoCell_homgee");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
         simulator.SetEndTime(10.0);
 
         // Add Delta-Notch tracking modifier

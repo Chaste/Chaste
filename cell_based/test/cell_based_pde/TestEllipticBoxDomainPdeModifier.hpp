@@ -742,8 +742,9 @@ public:
         MAKE_PTR_ARGS(ConstBoundaryCondition<3>, p_bc, (1.0));
 
         // Create a ChasteCuboid on which to base the finite element mesh used to solve the PDE
-        ChastePoint<3> lower(-5.0, -5.0, -5.0);
-        ChastePoint<3> upper(15.0, 15.0, 15.0);
+        // A box with a margin of 3 around the 3x3x3 cells; one as large as in the 2D tests is slow to solve in 3D
+        ChastePoint<3> lower(-3.0, -3.0, -3.0);
+        ChastePoint<3> upper(6.0, 6.0, 6.0);
         MAKE_PTR_ARGS(ChasteCuboid<3>, p_cuboid, (lower, upper));
 
         // Create a PDE modifier and set the name of the dependent variable in the PDE
@@ -756,10 +757,10 @@ public:
 
         // Test the solution at some fixed points to compare with other cell populations
         CellPtr p_cell_62 = cell_population.GetCellUsingLocationIndex(13);
-        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable"), 0.8841, 1e-2);
-        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_x"), -0.0117, 1e-2);
-        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_y"), 0.0510, 1e-2);
-        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_z"), -0.0435, 1e-2);
+        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable"), 0.9133, 1e-4);
+        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_x"), -0.0109, 1e-4);
+        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_y"), 0.0515, 1e-4);
+        TS_ASSERT_DELTA(p_cell_62->GetCellData()->GetItem("variable_grad_z"), -0.0457, 1e-4);
     }
 };
 
