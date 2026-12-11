@@ -276,7 +276,7 @@ void NodePartitioner<ELEMENT_DIM, SPACE_DIM>::PetscMatrixPartitioning(AbstractMe
 
     // Once we know the offsets we can compute the permutation vector
     PetscInt* global_range = new PetscInt[num_nodes];
-    std::iota(global_range, global_range + num_nodes, 0);
+    std::iota(global_range, global_range + num_nodes, PetscInt(0));
     AOPetscToApplication(ordering, num_nodes, global_range);
 
     rNodePermutation.resize(num_nodes);

@@ -37,6 +37,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * Implementation file for Hdf5DataWriter class.
  *
  */
+#include <algorithm>
 #include <boost/scoped_array.hpp>
 #include <cstring> //For strcmp etc. Needed in gcc-4.4
 #include <set>
@@ -1370,10 +1371,7 @@ void Hdf5DataWriter::SetChunkSize()
         /*
          * User-provided chunk dims.
          */
-        for (unsigned i = 0; i < DATASET_DIMS; ++i)
-        {
-            mChunkSize[i] = mFixedChunkSize[i];
-        }
+        std::copy(mFixedChunkSize, mFixedChunkSize + DATASET_DIMS, mChunkSize);
     }
 
     mNumberOfChunks = CalculateNumberOfChunks();

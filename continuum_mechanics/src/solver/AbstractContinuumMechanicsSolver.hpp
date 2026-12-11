@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef ABSTRACTCONTINUUMMECHANICSSOLVER_HPP_
 #define ABSTRACTCONTINUUMMECHANICSSOLVER_HPP_
 
+#include <algorithm>
+
 #include "ContinuumMechanicsProblemDefinition.hpp"
 #include "CompressibilityType.hpp"
 #include "LinearSystem.hpp"
@@ -865,10 +867,7 @@ void AbstractContinuumMechanicsSolver<DIM>::AllocateMatrixMemory()
         // for the number of non-zeros for each DOF associated with that node.
 
         int* num_non_zeros_each_row = new int[mNumDofs];
-        for (unsigned i=0; i<mNumDofs; i++)
-        {
-            num_non_zeros_each_row[i] = 0;
-        }
+        std::fill_n(num_non_zeros_each_row, mNumDofs, 0);
 
         for (typename AbstractMesh<DIM,DIM>::NodeIterator iter = mrQuadMesh.GetNodeIteratorBegin();
              iter != mrQuadMesh.GetNodeIteratorEnd();

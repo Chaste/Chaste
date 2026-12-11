@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <numeric>
+
 #include "VertexMeshOperationRecorder.hpp"
 
 #include "EdgeRemapInfo.hpp"
@@ -301,10 +303,7 @@ void VertexMeshOperationRecorder<ELEMENT_DIM, SPACE_DIM>::RecordCellDivideOperat
 
     std::vector<unsigned> old_split_edges(rOldIds.size());
     // Keeps track of parent edges that are NOT retained in daughter cells
-    for (unsigned i = 0; i < rOldIds.size(); ++i)
-    {
-        old_split_edges[i] = i;
-    }
+    std::iota(old_split_edges.begin(), old_split_edges.end(), 0u);
 
     // These are maybe unused because in release builds the asserts below will be compiled out
     [[maybe_unused]] unsigned counter_1 = 0;
@@ -431,17 +430,13 @@ void VertexMeshOperationRecorder<ELEMENT_DIM, SPACE_DIM>::RecordNewEdgeOperation
     const unsigned num_edges = pElement->GetNumEdges();
     std::vector<long> edge_mapping(num_edges, 0);
     std::vector<unsigned> edge_status(num_edges);
-    for (unsigned i = 0; i < edgeIndex; ++i)
-    {
-        edge_mapping[i] = i;
-        edge_status[i] = 0;
-    }
+    // Note that edge_status is value-initialised, so its entries start at zero
+    std::iota(edge_mapping.begin(), edge_mapping.begin() + edgeIndex, 0L);
     edge_mapping[edgeIndex] = -1;
     edge_status[edgeIndex] = 2;
     for (unsigned i = edgeIndex + 1; i < num_edges; ++i)
     {
         edge_mapping[i] = i - 1;
-        edge_status[i] = 0;
     }
 
     const EdgeRemapInfo remap_info(edge_mapping, edge_status);
@@ -475,10 +470,7 @@ void VertexMeshOperationRecorder<ELEMENT_DIM, SPACE_DIM>::RecordEdgeMergeOperati
     else
     {
         edge_status[low_edge] = 4;
-        for (unsigned i = 0; i < high_edge; ++i)
-        {
-            edge_mapping[i] = i;
-        }
+        std::iota(edge_mapping.begin(), edge_mapping.begin() + high_edge, 0L);
         for (unsigned i = high_edge; i < num_edges; ++i)
         {
             edge_mapping[i] = i + 1;

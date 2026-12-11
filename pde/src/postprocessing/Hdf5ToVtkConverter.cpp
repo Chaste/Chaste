@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+
 #include "UblasCustomFunctions.hpp"
 #include "Hdf5ToVtkConverter.hpp"
 #include "PetscTools.hpp"
@@ -121,10 +123,7 @@ Hdf5ToVtkConverter<ELEMENT_DIM, SPACE_DIM>::Hdf5ToVtkConverter(const FileFinder&
                     // Parallel VTU files
                     double *p_data;
                     VecGetArray(data, &p_data);
-                    for (unsigned index=0; index<num_nodes; index++)
-                    {
-                        data_for_vtk[index]  = p_data[index];
-                    }
+                    std::copy(p_data, p_data + num_nodes, data_for_vtk.begin());
                     VecRestoreArray(data, &p_data);
                 }
                 else

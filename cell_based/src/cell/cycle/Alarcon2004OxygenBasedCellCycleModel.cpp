@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+
 #include "Alarcon2004OxygenBasedCellCycleModel.hpp"
 
 #include "CellLabel.hpp"
@@ -84,10 +86,7 @@ void Alarcon2004OxygenBasedCellCycleModel::ResetForDivision()
     // This model needs the protein concentrations and phase resetting to G0/G1.
     // Keep the oxygen concentration the same but reset everything else
     std::vector<double> init_conds = mpOdeSystem->GetInitialConditions();
-    for (unsigned i=0; i<5; i++)
-    {
-        mpOdeSystem->rGetStateVariables()[i] = init_conds[i];
-    }
+    std::copy(init_conds.begin(), init_conds.begin() + 5, mpOdeSystem->rGetStateVariables().begin());
 }
 
 void Alarcon2004OxygenBasedCellCycleModel::Initialise()

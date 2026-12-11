@@ -98,8 +98,7 @@ void ElectrodesStimulusFactory<DIM>::CheckForElectrodesIntersection()
         }
     }
     PetscTools::Barrier();
-    // A node collected twice belongs to two electrodes. Sorting makes any duplicates
-    // adjacent, which replaces the previous O(n^2) pairwise scan with O(n log n).
+    // A node collected twice belongs to two electrodes, and sorting makes any duplicates adjacent
     std::sort(nodes_in_all_electrodes.begin(), nodes_in_all_electrodes.end());
     if (std::adjacent_find(nodes_in_all_electrodes.begin(), nodes_in_all_electrodes.end())
         != nodes_in_all_electrodes.end())
