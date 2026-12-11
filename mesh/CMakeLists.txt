@@ -37,36 +37,20 @@ add_definitions(-DANSI_DECLARATORS -DTRILIBRARY)
 
 chaste_do_component(mesh)
 
-# Set compiler flags for specific third party source files
-set(PREDICATES_FLAGS "")
-set(TETGEN_FLAGS "")
-set(TRIANGLE_FLAGS "")
-
-if (${CMAKE_CXX_COMPILER_ID} STREQUAL "Cray")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -O0")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
-    # The exact arithmetic geometric predicates in these files need every multiply and add to be
-    # rounded separately, in the order written. -ffp-contract=off stops them being fused into FMA
-    # instructions, which happens whenever FMA is available (e.g. -march=native, or a compiler
-    # defaulting to x86-64-v3 as on Ubuntu's amd64v3 variant) and can make Triangle loop forever
-    # (#698). -fno-fast-math stops any fast-math flags set for the whole build from reordering them.
-    # Together these guarantee exact IEEE semantics at any optimisation level, so no -O0 (#699).
-    set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
-    set(TETGEN_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Clang" OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "AppleClang"  OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "IntelLLVM")
-    # See the GNU case above. Clang fuses within expressions even at -O0, so -O0 alone is not enough.
-    # -fno-fast-math also overrides icx's default -fp-model=fast.
-    set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
-    set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -fno-fast-math -ffp-contract=off")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-unused-but-set-variable -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -O0")
-    set(TRIANGLE_FLAGS "-Wno-error")
-endif()
+# Set compiler flags for specific third party source files.
+# The exact arithmetic geometric predicates in these files need every multiply and add to be
+# rounded separately, in the order written. -ffp-contract=off stops them being fused into FMA
+# instructions, which happens whenever FMA is available (e.g. -march=native, or a compiler
+# defaulting to x86-64-v3 as on Ubuntu's amd64v3 variant) and can make Triangle loop forever
+# (#698). Clang fuses within expressions even at -O0, so -O0 alone would not be enough.
+# -fno-fast-math stops any fast-math flags set for the whole build (e.g. AggressiveOpt, or icx's
+# default -fp-model=fast) from reordering them. Together these guarantee exact IEEE semantics at
+# any optimisation level, so no -O0 (#699). Every supported compiler accepts all of these flags,
+# and applying them regardless of compiler keeps an unrecognised one safe too.
+set(THIRD_PARTY_MESH_FLAGS "-Wno-error -Wno-unused-but-set-variable -fno-fast-math -ffp-contract=off")
+set(PREDICATES_FLAGS "${THIRD_PARTY_MESH_FLAGS}")
+set(TETGEN_FLAGS "${THIRD_PARTY_MESH_FLAGS}")
+set(TRIANGLE_FLAGS "${THIRD_PARTY_MESH_FLAGS} -Wno-strict-overflow")
 
 set_source_files_properties(src/3rdparty/tetgen1.4.2/predicates.cpp PROPERTIES COMPILE_FLAGS "${PREDICATES_FLAGS}")
 set_source_files_properties(src/3rdparty/tetgen1.4.2/tetgen.cpp PROPERTIES COMPILE_FLAGS "${TETGEN_FLAGS}")

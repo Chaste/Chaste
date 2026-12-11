@@ -202,7 +202,7 @@ void ColumnDataReader::CheckFiles(const std::string& rDirectory, const std::stri
      * file was created. Do this by
      * 1. reading the first entry and measuring the distance from
      * the decimal point to the 'e'.  This gives the precision; the field width is then
-     * precision + 7 (With MSVC on Windows, it's precision + 8).
+     * precision + 7.
      * e.g. if the first entry is
      *   6.3124e+01         => field width = 11 // chaste release 1 and 1.1
      *  -3.5124e+01         => field width = 11 // chaste release 1 and 1.1

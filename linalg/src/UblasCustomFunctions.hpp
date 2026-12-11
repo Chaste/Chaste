@@ -308,9 +308,6 @@ T SubDeterminant(const boost::numeric::ublas::c_matrix<T, 2, 1>& rM, const unsig
     return rM(row,col);
 }
 
-#if defined(__xlC__)
-/* IBM compiler doesn't support zero-sized arrays*/
-#else //#if defined(__xlC__)
 /**
  * SubDeterminant 3x0 - Not implemented, but needed by some compilers for recursive template calls.
  * @return (nothing)
@@ -352,7 +349,6 @@ T SubDeterminant(const boost::numeric::ublas::c_matrix<T, 1, 0>& rM, const unsig
 {
     NEVER_REACHED;
 }
-#endif //#if defined(__xlC__)
 
 // COMMON INVERSES - SQUARE
 

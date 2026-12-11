@@ -393,8 +393,7 @@ void TrianglesMeshWriter<ELEMENT_DIM, SPACE_DIM>::WriteItem(out_stream &pFile, u
         pFile->write((char*)&dataPacket[0], dataPacket.size()*sizeof(T_DATA));
 
         // Write raw attribute(s)
-        // MSVC 10 will trip an assertion on accessing the 0th element if the vector is empty.
-        // Note that C++11 gives vectors a .data() method which would be a better way of doing this!
+        // Indexing an empty vector is undefined behaviour, so only write if there are attributes
         if (!rAttributes.empty())
         {
             pFile->write((char*)&rAttributes[0], rAttributes.size()*sizeof(double));
