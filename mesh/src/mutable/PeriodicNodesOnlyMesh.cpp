@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <map>
 #include "PeriodicNodesOnlyMesh.hpp"
 
+#include <algorithm>
+
 template<unsigned SPACE_DIM>
 PeriodicNodesOnlyMesh<SPACE_DIM>::PeriodicNodesOnlyMesh(c_vector<double,SPACE_DIM> width)
         : NodesOnlyMesh<SPACE_DIM>(),
@@ -150,10 +152,7 @@ void PeriodicNodesOnlyMesh<SPACE_DIM>::SetNode(unsigned nodeIndex, ChastePoint<S
 
                 // This is to ensure that the position is never equal to mWidth, which would be outside the box domain.
                 // This is due to the fact that mWidth-1e-16=mWidth
-                if ( new_coord > local_width-fudge_factor )
-                {
-                    new_coord = local_width-fudge_factor;
-                }
+                new_coord = std::min(new_coord, local_width - fudge_factor);
                 point.SetCoordinate(i, new_coord);
             }
         }

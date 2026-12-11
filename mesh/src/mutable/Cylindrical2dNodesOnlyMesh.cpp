@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <map>
 #include "Cylindrical2dNodesOnlyMesh.hpp"
 
+#include <algorithm>
+
 Cylindrical2dNodesOnlyMesh::Cylindrical2dNodesOnlyMesh(double width)
         : NodesOnlyMesh<2>(),
           mWidth(width)
@@ -105,10 +107,7 @@ void Cylindrical2dNodesOnlyMesh::SetNode(unsigned nodeIndex, ChastePoint<2> poin
         double fudge_factor = 1e-14;
         // This is to ensure that the position is never equal to mWidth, which would be outside the box domain.
         // This is due to the fact that mWidth-1e-16=mWidth
-        if (new_x_coord > mWidth-fudge_factor)
-        {
-            new_x_coord = mWidth-fudge_factor;
-        }
+        new_x_coord = std::min(new_x_coord, mWidth - fudge_factor);
         point.SetCoordinate(0, new_x_coord);
     }
 

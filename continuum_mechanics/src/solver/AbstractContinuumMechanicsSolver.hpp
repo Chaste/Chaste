@@ -939,10 +939,7 @@ void AbstractContinuumMechanicsSolver<DIM>::AllocateMatrixMemory()
                 num_non_zeros_each_row_in_diag[i] = num_non_zeros_each_row[lo+i];
                 num_non_zeros_each_row_off_diag[i] = num_non_zeros_each_row[lo+i];
                 // In the on process ("diagonal block") there cannot be more non-zero columns specified than there are rows
-                if (num_non_zeros_each_row_in_diag[i] > local_size)
-                {
-                    num_non_zeros_each_row_in_diag[i] = local_size;
-                }
+                num_non_zeros_each_row_in_diag[i] = std::min(num_non_zeros_each_row_in_diag[i], static_cast<int>(local_size));
             }
 
             MatSetType(mSystemLhsMatrix, MATMPIAIJ);
