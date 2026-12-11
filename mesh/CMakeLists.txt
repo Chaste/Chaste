@@ -52,13 +52,15 @@ elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
     # instructions, which happens whenever FMA is available (e.g. -march=native, or a compiler
     # defaulting to x86-64-v3 as on Ubuntu's amd64v3 variant) and can make Triangle loop forever
     # (#698). -fno-fast-math stops any fast-math flags set for the whole build from reordering them.
-    set(PREDICATES_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
-    set(TETGEN_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
+    # Together these guarantee exact IEEE semantics at any optimisation level, so no -O0 (#699).
+    set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
+    set(TETGEN_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
     set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Clang" OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "AppleClang"  OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "IntelLLVM")
-    # See the GNU case above. Clang fuses within expressions even at -O0, so -O0 alone is not enough
-    set(PREDICATES_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
-    set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -O0 -fno-fast-math -ffp-contract=off")
+    # See the GNU case above. Clang fuses within expressions even at -O0, so -O0 alone is not enough.
+    # -fno-fast-math also overrides icx's default -fp-model=fast.
+    set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
+    set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -fno-fast-math -ffp-contract=off")
     set(TRIANGLE_FLAGS "-Wno-error -Wno-unused-but-set-variable -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
     set(PREDICATES_FLAGS "-Wno-error -O0")
