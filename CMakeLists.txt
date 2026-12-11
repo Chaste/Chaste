@@ -60,6 +60,7 @@ set (Chaste_VERSION_MINOR 1 CACHE STRING "Chaste minor version number")
 message(STATUS "Linker: ${CMAKE_LINKER}")
 
 include (ChasteHostOperatingSystem)
+include (ChasteSupportedCompilers)
 include (ChasteBuildTypes)
 
 option (Chaste_ERROR_ON_WARNING "Error on compiler warnings" ON)
