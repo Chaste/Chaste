@@ -38,7 +38,6 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <algorithm>
 #include <limits>
-#include <numeric>
 
 AirwayPropertiesCalculator::AirwayPropertiesCalculator(TetrahedralMesh<1,3>& rAirwaysMesh,
                                                        unsigned rootIndex,
@@ -284,28 +283,28 @@ std::vector<double> AirwayPropertiesCalculator::GetUpstreamPoiseuilleResistances
 
 unsigned AirwayPropertiesCalculator::GetMaximumTerminalGeneration()
 {
-    return std::accumulate(mBranches.begin(), mBranches.end(), 0u,
-                           [this](unsigned max_so_far, AirwayBranch* pBranch)
-                           {
-                               if (!pBranch->IsTerminal())
-                               {
-                                   return max_so_far;
-                               }
-                               return std::max(max_so_far, mWalker.GetElementGeneration(pBranch->GetElements().front()));
-                           });
+    unsigned max_generation = 0;
+    for (AirwayBranch* p_branch : mBranches)
+    {
+        if (p_branch->IsTerminal())
+        {
+            max_generation = std::max(max_generation, mWalker.GetElementGeneration(p_branch->GetElements().front()));
+        }
+    }
+    return max_generation;
 }
 
 unsigned AirwayPropertiesCalculator::GetMinimumTerminalGeneration()
 {
-    return std::accumulate(mBranches.begin(), mBranches.end(), std::numeric_limits<unsigned>::max(),
-                           [this](unsigned min_so_far, AirwayBranch* pBranch)
-                           {
-                               if (!pBranch->IsTerminal())
-                               {
-                                   return min_so_far;
-                               }
-                               return std::min(min_so_far, mWalker.GetElementGeneration(pBranch->GetElements().front()));
-                           });
+    unsigned min_generation = std::numeric_limits<unsigned>::max();
+    for (AirwayBranch* p_branch : mBranches)
+    {
+        if (p_branch->IsTerminal())
+        {
+            min_generation = std::min(min_generation, mWalker.GetElementGeneration(p_branch->GetElements().front()));
+        }
+    }
+    return min_generation;
 }
 
 unsigned AirwayPropertiesCalculator::GetMeanTerminalGeneration()

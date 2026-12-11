@@ -92,8 +92,8 @@ unsigned ChasteCuboid<SPACE_DIM>::GetLongestAxis() const
     // The widths are non-negative by construction, so the longest axis is just the widest one.
     // Note that std::max_element returns the first maximum, matching the original loop's tie-breaking.
     c_vector<double, SPACE_DIM> widths = mUpperCorner.rGetLocation() - mLowerCorner.rGetLocation();
-    return static_cast<unsigned>(std::distance(std::begin(widths),
-                                               std::max_element(std::begin(widths), std::end(widths))));
+    auto p_widest = std::max_element(std::begin(widths), std::end(widths));
+    return static_cast<unsigned>(std::distance(std::begin(widths), p_widest));
 }
 
 // Explicit instantiation
