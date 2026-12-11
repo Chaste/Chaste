@@ -88,9 +88,9 @@ void SteadyStateRunner::RunToSteadyStateImplementation()
         CopyToStdVector(mpModel->rGetStateVariables(), new_state_vars);
 
         // Calculate the change in the norm of the state variables
-        double temp = std::inner_product(old_state_vars.begin(), old_state_vars.end(),
-                                         new_state_vars.begin(), 0.0, std::plus<double>(),
-                                         [](double oldVar, double newVar) { return fabs(newVar - oldVar); });
+        double temp = std::transform_reduce(old_state_vars.begin(), old_state_vars.end(), new_state_vars.begin(), 0.0,
+                                            std::plus<>(),
+                                            [](double oldVar, double newVar) { return fabs(newVar - oldVar); });
 
         if (temp < 1e-6)
         {
