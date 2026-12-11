@@ -1231,18 +1231,11 @@ void VertexMesh<3, 3>::ConstructFromMeshReader(AbstractMeshReader<3, 3>& rMeshRe
             else
             {
                 // ... otherwise use the member of mFaces with this index
-                bool face_added = false;
-                for (unsigned k = 0; k < mFaces.size(); k++)
-                {
-                    if (mFaces[k]->GetIndex() == face_index)
-                    {
-                        faces.push_back(mFaces[k]);
-                        face_added = true;
-                        break;
-                    }
-                }
-                UNUSED_OPT(face_added);
-                assert(face_added == true);
+                auto face_iter = std::find_if(mFaces.begin(), mFaces.end(),
+                                              [face_index](const VertexElement<2, 3>* pFace)
+                                              { return pFace->GetIndex() == face_index; });
+                assert(face_iter != mFaces.end());
+                faces.push_back(*face_iter);
             }
         }
 

@@ -54,22 +54,10 @@ boost::shared_ptr<CombinedOdeSystemInformation> CombinedOdeSystemInformation::In
     // subsystems already.
     for (unsigned i=0; i<msInstances.size(); i++)
     {
-        if (info_vec.size() == msInstances[i].subsystemInformation.size())
+        if (msInstances[i].subsystemInformation == info_vec)
         {
-            bool equal = true;
-            for (unsigned j=0; j<info_vec.size(); j++)
-            {
-                if (msInstances[i].subsystemInformation[j] != info_vec[j])
-                {
-                    equal = false;
-                    break;
-                }
-            }
-            if (equal)
-            {
-                p_inst = msInstances[i].pInfoInstance;
-                break;
-            }
+            p_inst = msInstances[i].pInfoInstance;
+            break;
         }
     }
 

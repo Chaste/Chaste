@@ -324,14 +324,9 @@ std::set<unsigned> MutableElement<ELEMENT_DIM, SPACE_DIM>::GetNeighbouringElemen
 template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 bool MutableElement<ELEMENT_DIM, SPACE_DIM>::ContainsEdge(const Edge<SPACE_DIM>* pEdge) const
 {
-    for (unsigned i=0; i<mEdges.size(); ++i)
-    {
-        if ((*mEdges[i]) == (*pEdge))
-        {
-            return true;
-        }
-    }
-    return false;
+    return std::any_of(mEdges.begin(), mEdges.end(),
+                       [pEdge](const Edge<SPACE_DIM>* pThisEdge)
+                       { return *pThisEdge == *pEdge; });
 }
 
 template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
@@ -422,14 +417,9 @@ Edge<SPACE_DIM> *MutableElement<1, SPACE_DIM>::GetEdge(unsigned localIndex) cons
 template <unsigned SPACE_DIM>
 bool MutableElement<1, SPACE_DIM>::ContainsEdge(const Edge<SPACE_DIM>* pEdge) const
 {
-    for (unsigned i=0; i<mEdges.size(); ++i)
-    {
-        if ((*mEdges[i]) == (*pEdge))
-        {
-            return true;
-        }
-    }
-    return false;
+    return std::any_of(mEdges.begin(), mEdges.end(),
+                       [pEdge](const Edge<SPACE_DIM>* pThisEdge)
+                       { return *pThisEdge == *pEdge; });
 }
 
 template<unsigned SPACE_DIM>

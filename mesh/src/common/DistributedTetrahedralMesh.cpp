@@ -349,17 +349,10 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ConstructFromMeshReader
             ElementData face_data = rMeshReader.GetNextFaceData();
             std::vector<unsigned> node_indices = face_data.NodeIndices;
 
-            bool own = false;
-
-            for (unsigned node_index=0; node_index<node_indices.size(); node_index++)
-            {
-                // if I own this node
-                if (mNodesMapping.find(node_indices[node_index]) != mNodesMapping.end())
-                {
-                    own = true;
-                    break;
-                }
-            }
+            // Whether I own any node of this face
+            bool own = std::any_of(node_indices.begin(), node_indices.end(),
+                                   [this](unsigned nodeIndex)
+                                   { return mNodesMapping.find(nodeIndex) != mNodesMapping.end(); });
 
             if (!own)
             {
