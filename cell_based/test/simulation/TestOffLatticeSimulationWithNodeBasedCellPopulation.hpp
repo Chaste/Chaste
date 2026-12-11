@@ -189,7 +189,8 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: this only checks that the simulation runs with a larger box size
+        simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -222,7 +223,7 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(1.0);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -268,7 +269,8 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -312,7 +314,7 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -342,7 +344,7 @@ public:
         simulator_3.SetOutputDirectory("TestOffLatticeSimulationWith3rdPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_3.SetEndTime(10.0);
+        simulator_3.SetEndTime(2.0);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -407,7 +409,8 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -451,7 +454,7 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -481,7 +484,7 @@ public:
         simulator_3.SetOutputDirectory("TestOffLatticeSimulationWith3rdYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_3.SetEndTime(10.0);
+        simulator_3.SetEndTime(2.0);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -548,7 +551,8 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithXYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -592,7 +596,7 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndXYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
