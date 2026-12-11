@@ -353,6 +353,72 @@ public:
                                   "CVODE failed to solve system");
     }
 
+    void TestSolveAndRecordInternalSteps()
+    {
+        const double max_dt = 0.5;
+        const double end_time = 2.0;
+
+        // Reference: dy/dt = y, y(0) = 1, sampled regularly.
+        CvodeFirstOrder sampled_system;
+        OdeSolution sampled_solution = sampled_system.Solve(0.0, end_time, max_dt, 0.01);
+
+        CvodeFirstOrder ode_system;
+        OdeSolution solution = ode_system.SolveAndRecordInternalSteps(0.0, end_time, max_dt);
+
+        const std::vector<double>& r_times = solution.rGetTimes();
+        const std::vector<std::vector<double> >& r_solutions = solution.rGetSolutions();
+        const unsigned num_steps = solution.GetNumberOfTimeSteps();
+
+        TS_ASSERT_EQUALS(r_times.size(), num_steps + 1u);
+        TS_ASSERT_EQUALS(r_solutions.size(), num_steps + 1u);
+        TS_ASSERT_EQUALS(r_times.front(), 0.0);
+        TS_ASSERT_EQUALS(r_times.back(), end_time); // CVODE should land exactly on the end time.
+        TS_ASSERT_EQUALS(r_solutions.front()[0], 1.0);
+
+        // CVODE chose its own steps: at least the number forced by max_dt, and far fewer
+        // than the regularly sampled solve.
+        TS_ASSERT_LESS_THAN_EQUALS(4u, num_steps);
+        TS_ASSERT_LESS_THAN(num_steps, sampled_solution.GetNumberOfTimeSteps() / 2u);
+
+        for (unsigned i = 1; i <= num_steps; i++)
+        {
+            TS_ASSERT_LESS_THAN(r_times[i - 1], r_times[i]);
+            TS_ASSERT_LESS_THAN_EQUALS(r_times[i] - r_times[i - 1], max_dt * (1.0 + 1e-12));
+            TS_ASSERT_DELTA(r_solutions[i][0], exp(r_times[i]), 1e-3 * exp(r_times[i]));
+        }
+
+        // Internal state is updated, and agrees with the regularly sampled solve.
+        TS_ASSERT_EQUALS(ode_system.GetStateVariable(0u), r_solutions.back()[0]);
+        TS_ASSERT_DELTA(ode_system.GetStateVariable(0u), sampled_system.GetStateVariable(0u), 1e-3);
+        TS_ASSERT_DELTA(ode_system.GetLastStepSize(), r_times[num_steps] - r_times[num_steps - 1], 1e-10);
+
+        // A follow-on solve carries on from where we got to.
+        OdeSolution next_solution = ode_system.SolveAndRecordInternalSteps(end_time, end_time + 1.0, max_dt);
+        TS_ASSERT_EQUALS(next_solution.rGetTimes().front(), end_time);
+        TS_ASSERT_EQUALS(next_solution.rGetSolutions().front()[0], r_solutions.back()[0]);
+        TS_ASSERT_EQUALS(next_solution.rGetTimes().back(), end_time + 1.0);
+        TS_ASSERT_DELTA(ode_system.GetStateVariable(0u), exp(end_time + 1.0), 1e-3 * exp(end_time + 1.0));
+
+        // A zero-length solve just returns the initial point.
+        OdeSolution empty_solution = ode_system.SolveAndRecordInternalSteps(end_time + 1.0, end_time + 1.0, max_dt);
+        TS_ASSERT_EQUALS(empty_solution.GetNumberOfTimeSteps(), 0u);
+        TS_ASSERT_EQUALS(empty_solution.rGetTimes().size(), 1u);
+        TS_ASSERT_EQUALS(empty_solution.rGetTimes()[0], end_time + 1.0);
+
+        // SetMaxSteps limits the total number of internal steps in a call.
+        CvodeFirstOrder limited_system;
+        limited_system.SetMaxSteps(3);
+        TS_ASSERT_THROWS_CONTAINS(limited_system.SolveAndRecordInternalSteps(0.0, end_time, max_dt),
+                                  "CVODE failed to solve system: CV_TOO_MUCH_WORK");
+
+        // CVODE errors are reported (see TestSimpleSolveUsingCvode for this trick).
+        CvodeFirstOrder failing_system;
+        failing_system.mUseAnalyticJacobian = true;
+        failing_system.FreeCvodeMemory(); // Force a re-set
+        TS_ASSERT_THROWS_CONTAINS(failing_system.SolveAndRecordInternalSteps(0.0, end_time, max_dt),
+                                  "CVODE failed to solve system");
+    }
+
     void TestSequentialSolveCalls()
     {
         {
