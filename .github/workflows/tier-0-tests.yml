@@ -55,10 +55,12 @@ jobs:
             fast-linker: "LLD"
           - spec: arm-gcc-release
             runner: ubuntu-26.04-arm
+            # lld, not mold: Chaste needs mold >= 2.42.0 on arm64 (see ChasteCompilerFlags.cmake),
+            # newer than Ubuntu 26.04 ships
             cc: "gcc-15"
             cxx: "g++-15"
             build-type: "Release"
-            fast-linker: "MOLD"
+            fast-linker: "LLD"
 
     env:
       CHASTE_TEST_OUTPUT: ${{ github.workspace }}/chaste-test-dir
