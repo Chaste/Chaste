@@ -120,7 +120,7 @@ public:
         double end_time = 16.0 * dt;
         simulator.SetEndTime(end_time);
 
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
     }
 
@@ -174,7 +174,7 @@ public:
         double end_time = 16.0 * dt;
         simulator.SetEndTime(end_time);
 
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
     }
 
@@ -229,7 +229,7 @@ public:
         double end_time = 16.0 * dt;
         simulator.SetEndTime(end_time);
 
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
     }
 };

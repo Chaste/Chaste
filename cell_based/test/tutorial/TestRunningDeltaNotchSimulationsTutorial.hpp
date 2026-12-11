@@ -184,11 +184,12 @@ public:
         MAKE_PTR(SimpleTargetAreaModifier<2>, p_growth_modifier);
         simulator.AddSimulationModifier(p_growth_modifier);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and each cell's neighbouring delta levels were
+         * tracked.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_LESS_THAN(0.0, cell_population.Begin()->GetCellData()->GetItem("mean delta"));
     }
 
     /*
@@ -265,11 +266,12 @@ public:
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and each cell's neighbouring delta levels were
+         * tracked.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_LESS_THAN(0.0, cell_population.Begin()->GetCellData()->GetItem("mean delta"));
     }
 };
 /*

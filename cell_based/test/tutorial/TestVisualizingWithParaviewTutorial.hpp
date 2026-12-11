@@ -154,11 +154,14 @@ public:
         p_linear_force->SetCutOffLength(1.5);
         simulator.AddForce(p_linear_force);
 
-        /* To run the simulation, we call `Solve()`. (The next two lines are for test purposes only and are not
-         * part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the simulation runs to completion without
-         * error, and `TS_ASSERT_DELTA` checks that it actually reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time and wrote the
+         * VTK output for Paraview.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder vtk_file("Test2DMeshBasedMonolayerSimulationForVisualizing/results_from_time_0/results.pvd",
+                            RelativeTo::ChasteTestOutput);
+        TS_ASSERT(vtk_file.IsFile());
     }
 
     /*
@@ -217,11 +220,13 @@ public:
         p_linear_force->SetCutOffLength(1.5);
         simulator.AddForce(p_linear_force);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time and wrote the VTK output for Paraview.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder vtk_file("Test2DPeriodicMeshBasedMonolayerSimulationForVisualizing/results_from_time_0/results.pvd",
+                            RelativeTo::ChasteTestOutput);
+        TS_ASSERT(vtk_file.IsFile());
     }
 
     /*
@@ -273,11 +278,13 @@ public:
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time and wrote the VTK output for Paraview.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder vtk_file("Test2DNodeBasedMonolayerSimulationForVisualizing/results_from_time_0/results.pvd",
+                            RelativeTo::ChasteTestOutput);
+        TS_ASSERT(vtk_file.IsFile());
     }
 
     /*
@@ -329,11 +336,14 @@ public:
         MAKE_PTR(SimpleTargetAreaModifier<2>, p_growth_modifier);
         simulator.AddSimulationModifier(p_growth_modifier);
 
-        /* To run the simulation, we call `Solve()`. (The next two lines are for test purposes only and are not
-         * part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the simulation runs to completion without
-         * error, and `TS_ASSERT_DELTA` checks that it actually reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time and wrote the
+         * VTK output for Paraview.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder vtk_file("Test2DVertexMonolayerSimulationForVisualizing/results_from_time_0/results.pvd",
+                            RelativeTo::ChasteTestOutput);
+        TS_ASSERT(vtk_file.IsFile());
     }
 };
 /*

@@ -172,11 +172,12 @@ public:
         MAKE_PTR(SimpleTargetAreaModifier<2>, p_growth_modifier);
         simulator.AddSimulationModifier(p_growth_modifier);
 
-        /* To run the simulation, we call `Solve()`. (The next two lines are for test purposes only and are not
-         * part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the simulation runs to completion without
-         * error, and `TS_ASSERT_DELTA` checks that it actually reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time, and its cell
+         * count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -273,11 +274,12 @@ public:
         MAKE_PTR_ARGS(PlaneBasedCellKiller<2>, p_killer, (&cell_population, point, normal));
         simulator.AddCellKiller(p_killer);
 
-        /* To run the simulation, we call `Solve()`. (The next two lines are for test purposes only and are not
-         * part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the simulation runs to completion without
-         * error, and `TS_ASSERT_DELTA` checks that it actually reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time, and its cell
+         * count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 16u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 };
 /*

@@ -276,16 +276,19 @@ public:
         double end_time = 0.3;
         simulator.SetEndTime(end_time);
 
-        /* Next we create a force law and pass it to the `OffLatticeSimulation`, and call `Solve()` to run the simulation.
-         * (The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it actually
-         * reached the requested end time.)*/
+        /* Next we create a force law and pass it to the `OffLatticeSimulation`, and call `Solve()` to run the
+         * simulation. (The checks after `Solve()` are for test purposes only and are not part of this tutorial:
+         * they confirm that the simulation reached the requested end time, and the new writer produced its output
+         * file.)*/
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
 
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder motility_file("TestOffLatticeSimulationWithMotileCellPropertyAndWriters/results_from_time_0/"
+                                 "cellmotilityresults.dat", RelativeTo::ChasteTestOutput);
+        TS_ASSERT(motility_file.IsFile());
     }
 };
 /*

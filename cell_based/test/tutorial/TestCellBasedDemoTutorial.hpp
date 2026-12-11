@@ -163,12 +163,12 @@ public:
         MAKE_PTR(SimpleTargetAreaModifier<2>, p_growth_modifier);
         simulator.AddSimulationModifier(p_growth_modifier);
 
-        /* Finally we call the `Solve` method on the simulation to run the simulation. (The next two lines
-         * are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that
-         * the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it actually reached
-         * the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* Finally we call the `Solve` method on the simulation to run the simulation. (The checks after `Solve()`
+         * are for test purposes only and are not part of this tutorial: they confirm that the simulation reached
+         * the requested end time, and its cell count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -234,12 +234,12 @@ public:
         MAKE_PTR_ARGS(RandomCellKiller<2>, p_cell_killer, (&cell_population, 0.01));
         simulator.AddCellKiller(p_cell_killer);
 
-        /* Again we call the `Solve` method on the simulation to run the simulation. (The next two lines are
-         * for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that
-         * the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it actually
-         * reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* Again we call the `Solve` method on the simulation to run the simulation. (The checks after `Solve()` are
+         * for test purposes only and are not part of this tutorial: they confirm that the simulation reached the
+         * requested end time, and its cell count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -291,12 +291,12 @@ public:
         MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
-        /* Again we call the `Solve` method on the simulation to run the simulation. (The next two lines are
-         * for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that
-         * the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it actually
-         * reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* Again we call the `Solve` method on the simulation to run the simulation. (The checks after `Solve()` are
+         * for test purposes only and are not part of this tutorial: they confirm that the simulation reached the
+         * requested end time, and its cell count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -350,11 +350,12 @@ public:
         MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and its cell count matches the births and deaths it
+         * recorded.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -397,11 +398,12 @@ public:
         MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
-        /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
-         * checks that the simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it
-         * actually reached the requested end time.*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and its cell count matches the births and deaths it
+         * recorded.*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 10u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 
     /*
@@ -448,12 +450,12 @@ public:
         MAKE_PTR_ARGS(PlaneBoundaryCondition<2>, p_bc, (&cell_population, point, normal));
         simulator.AddCellPopulationBoundaryCondition(p_bc);
 
-        /* Finally we call the `Solve` method as in all other simulations. (The next two lines are for test
-         * purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the
-         * simulation runs to completion without error, and `TS_ASSERT_DELTA` checks that it actually
-         * reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* Finally we call the `Solve` method as in all other simulations. (The checks after `Solve()` are for test
+         * purposes only and are not part of this tutorial: they confirm that the simulation reached the requested
+         * end time, and its cell count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 10u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
     /*
      * The results may be visualized using `Visualize2dCentreCells` as described in the
@@ -511,11 +513,12 @@ public:
         MAKE_PTR_ARGS(RandomCellKiller<2>, p_cell_killer, (&cell_population, 0.01));
         simulator.AddCellKiller(p_cell_killer);
 
-        /* Again we run the simulation by calling the `Solve` method. (The next two lines are for test purposes
-         * only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING` checks that the simulation runs to
-         * completion without error, and `TS_ASSERT_DELTA` checks that it actually reached the requested end time.)*/
-        TS_ASSERT_THROWS_NOTHING(simulator.Solve());
+        /* Again we run the simulation by calling the `Solve` method. (The checks after `Solve()` are for test
+         * purposes only and are not part of this tutorial: they confirm that the simulation reached the requested
+         * end time, and its cell count matches the births and deaths it recorded.)*/
+        simulator.Solve();
         TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 4u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 };
 /*
