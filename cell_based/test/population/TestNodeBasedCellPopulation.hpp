@@ -232,7 +232,8 @@ public:
         if (PetscTools::IsSequential()) // This causes nodes to jump to different process in parallel
         {
             mesh.Clear();
-            mesh.ConstructNodesWithoutMesh(generating_mesh, 1e-3);
+            // Smaller than any node spacing (at least 0.7), so no node pairs; a far smaller value builds a huge box grid
+            mesh.ConstructNodesWithoutMesh(generating_mesh, 0.1);
 
             cell_population.Update();
             TS_ASSERT(cell_population.rGetNodePairs().empty());

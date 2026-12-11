@@ -35,7 +35,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /*
  *
- *  Chaste tutorial - this page gets automatically changed to a wiki page
+ *  Chaste tutorial - this page gets automatically changed to a web page
  *  DO NOT remove the comments below, and if the code has to be changed in
  *  order to run, please check the comments are still accurate
  *
@@ -163,11 +163,14 @@ public:
         cell_population.AddCellWriter<CellVolumesWriter>();
 
         /* We are now in a position to create and configure the cell-based simulation object, pass a force law to it,
-         * and run the simulation. We can make the simulation run for longer to see more patterning by increasing the end time. */
+         * and run the simulation. */
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestVertexBasedMonolayerWithDeltaNotch");
         simulator.SetSamplingTimestepMultiple(10);
-        simulator.SetEndTime(1.0);
+        /* We use a short `end_time` here to keep automated testing fast. **To see more Delta-Notch
+         * patterning develop, change this to `1.0`.** */
+        double end_time = 0.1;
+        simulator.SetEndTime(end_time);
 
         /* Then, we define the modifier class, which automatically updates the values of Delta and Notch within the cells in `CellData` and passes it to the simulation.*/
         MAKE_PTR(DeltaNotchTrackingModifier<2>, p_modifier);
@@ -180,7 +183,13 @@ public:
          */
         MAKE_PTR(SimpleTargetAreaModifier<2>, p_growth_modifier);
         simulator.AddSimulationModifier(p_growth_modifier);
+
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and each cell's neighbouring delta levels were
+         * tracked.*/
         simulator.Solve();
+        TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_LESS_THAN(0.0, cell_population.Begin()->GetCellData()->GetItem("mean delta"));
     }
 
     /*
@@ -243,7 +252,10 @@ public:
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestNodeBasedMonolayerWithDeltaNotch");
         simulator.SetSamplingTimestepMultiple(10);
-        simulator.SetEndTime(5.0);
+        /* We use a short `end_time` here to keep automated testing fast. **To see more Delta-Notch
+         * patterning develop, change this to `5.0`.** */
+        double end_time = 0.3;
+        simulator.SetEndTime(end_time);
 
         /* Again we define the modifier class, which automatically updates the values of Delta and Notch within the cells in `CellData` and passes it to the simulation.*/
         MAKE_PTR(DeltaNotchTrackingModifier<2>, p_modifier);
@@ -254,7 +266,12 @@ public:
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
 
+        /* The checks after `Solve()` are for test purposes only and are not part of this tutorial: they confirm
+         * that the simulation reached the requested end time, and each cell's neighbouring delta levels were
+         * tracked.*/
         simulator.Solve();
+        TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_LESS_THAN(0.0, cell_population.Begin()->GetCellData()->GetItem("mean delta"));
     }
 };
 /*

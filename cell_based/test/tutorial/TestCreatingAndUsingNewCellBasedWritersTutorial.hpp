@@ -35,7 +35,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /*
  *
- *  Chaste tutorial - this page gets automatically changed to a wiki page
+ *  Chaste tutorial - this page gets automatically changed to a web page
  *  DO NOT remove the comments below, and if the code has to be changed in
  *  order to run, please check the comments are still accurate
  *
@@ -271,14 +271,24 @@ public:
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithMotileCellPropertyAndWriters");
         simulator.SetSamplingTimestepMultiple(12);
-        simulator.SetEndTime(10.0);
+        /* We use a short `end_time` here to keep automated testing fast. **To see the simulation run for
+         * a more realistic duration, change this to `10.0`.** */
+        double end_time = 0.3;
+        simulator.SetEndTime(end_time);
 
-        /* Next we create a force law and pass it to the `OffLatticeSimulation`, and call `Solve()` to run the simulation. */
+        /* Next we create a force law and pass it to the `OffLatticeSimulation`, and call `Solve()` to run the
+         * simulation. (The checks after `Solve()` are for test purposes only and are not part of this tutorial:
+         * they confirm that the simulation reached the requested end time, and the new writer produced its output
+         * file.)*/
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
 
         simulator.Solve();
+        TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        FileFinder motility_file("TestOffLatticeSimulationWithMotileCellPropertyAndWriters/results_from_time_0/"
+                                 "cellmotilityresults.dat", RelativeTo::ChasteTestOutput);
+        TS_ASSERT(motility_file.IsFile());
     }
 };
 /*

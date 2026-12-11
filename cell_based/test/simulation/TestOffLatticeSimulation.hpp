@@ -485,6 +485,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithVariableRestLengths");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(60);
         simulator.SetEndTime(0.5);
         // Turn off remeshing so we only have the same mesh connectivity over time this is needed to use the variable rest length
         simulator.SetUpdateCellPopulationRule(false);
