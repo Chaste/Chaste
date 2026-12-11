@@ -42,6 +42,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * Boost Ublas library.
  */
 
+#include <algorithm>
+#include <cstddef>
+
 #include "UblasIncludes.hpp"
 
 #include "Exception.hpp"
@@ -658,6 +661,44 @@ c_vector<T, 3> VectorProduct(const c_vector<T, 3>& rA, const c_vector<T, 3>& rB)
     result(1) = rA(2)*rB(0) - rA(0)*rB(2);
     result(2) = rA(0)*rB(1) - rA(1)*rB(0);
 
+    return result;
+}
+
+/**
+ * Element-wise minimum of two vectors, for example to update the lower corner of a bounding box with a new point.
+ * Each component is std::min(rA[i], rB[i]), so where components are equal or unordered (NaN), rA's is kept.
+ *
+ * @param rA first vector
+ * @param rB second vector
+ * @return the vector whose i-th component is the smaller of the i-th components of rA and rB
+ */
+template <class T, std::size_t SIZE>
+c_vector<T, SIZE> ElementwiseMin(const c_vector<T, SIZE>& rA, const c_vector<T, SIZE>& rB)
+{
+    c_vector<T, SIZE> result;
+    for (std::size_t i = 0; i < SIZE; ++i)
+    {
+        result[i] = std::min(rA[i], rB[i]);
+    }
+    return result;
+}
+
+/**
+ * Element-wise maximum of two vectors, for example to update the upper corner of a bounding box with a new point.
+ * Each component is std::max(rA[i], rB[i]), so where components are equal or unordered (NaN), rA's is kept.
+ *
+ * @param rA first vector
+ * @param rB second vector
+ * @return the vector whose i-th component is the larger of the i-th components of rA and rB
+ */
+template <class T, std::size_t SIZE>
+c_vector<T, SIZE> ElementwiseMax(const c_vector<T, SIZE>& rA, const c_vector<T, SIZE>& rB)
+{
+    c_vector<T, SIZE> result;
+    for (std::size_t i = 0; i < SIZE; ++i)
+    {
+        result[i] = std::max(rA[i], rB[i]);
+    }
     return result;
 }
 

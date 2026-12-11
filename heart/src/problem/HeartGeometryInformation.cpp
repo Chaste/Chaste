@@ -34,6 +34,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 #include "HeartGeometryInformation.hpp"
+#include "UblasCustomFunctions.hpp"
 
 #include <cmath>
 #include <fstream>
@@ -423,17 +424,8 @@ ChasteCuboid<SPACE_DIM> HeartGeometryInformation<SPACE_DIM>::CalculateBoundingBo
         {
             const c_vector<double, SPACE_DIM>& r_position = mpMesh->GetNode(global_index)->rGetLocation();
             //Update max/min
-            for (unsigned i=0; i<SPACE_DIM; i++)
-            {
-                if (r_position[i] < my_minimum_point[i])
-                {
-                    my_minimum_point[i] = r_position[i];
-                }
-                if (r_position[i] > my_maximum_point[i])
-                {
-                    my_maximum_point[i] = r_position[i];
-                }
-            }
+            my_minimum_point = ElementwiseMin(my_minimum_point, r_position);
+            my_maximum_point = ElementwiseMax(my_maximum_point, r_position);
         }
     }
 

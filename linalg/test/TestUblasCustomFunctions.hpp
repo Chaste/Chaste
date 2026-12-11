@@ -37,6 +37,10 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define TESTUBLASCUSTOMFUNCTIONS_HPP_
 
 #include <cxxtest/TestSuite.h>
+
+#include <cfloat>
+#include <vector>
+
 #include "UblasMatrixInclude.hpp"
 #include <boost/numeric/ublas/io.hpp>
 #include "UblasCustomFunctions.hpp"
@@ -328,6 +332,73 @@ public:
         TS_ASSERT_EQUALS(v3[0], 1);
         TS_ASSERT_EQUALS(v3[1], 2);
         TS_ASSERT_EQUALS(v3[2], 3);
+    }
+
+    void TestElementwiseMinAndMax()
+    {
+        // 1D
+        c_vector<double, 1> a1 = Create_c_vector(2.0);
+        c_vector<double, 1> b1 = Create_c_vector(-3.0);
+        TS_ASSERT_EQUALS(ElementwiseMin(a1, b1)[0], -3.0);
+        TS_ASSERT_EQUALS(ElementwiseMax(a1, b1)[0], 2.0);
+
+        // 2D, with each argument holding the smaller value in one component
+        c_vector<double, 2> a2 = Create_c_vector(1.0, 5.0);
+        c_vector<double, 2> b2 = Create_c_vector(4.0, -2.0);
+        c_vector<double, 2> min2 = ElementwiseMin(a2, b2);
+        c_vector<double, 2> max2 = ElementwiseMax(a2, b2);
+        TS_ASSERT_EQUALS(min2[0], 1.0);
+        TS_ASSERT_EQUALS(min2[1], -2.0);
+        TS_ASSERT_EQUALS(max2[0], 4.0);
+        TS_ASSERT_EQUALS(max2[1], 5.0);
+
+        // 3D, including a component where the two are equal; the result does not depend on argument order
+        c_vector<double, 3> a3 = Create_c_vector(-1.0, 7.0, 0.5);
+        c_vector<double, 3> b3 = Create_c_vector(3.0, 7.0, -0.5);
+        for (unsigned i = 0; i < 3; i++)
+        {
+            TS_ASSERT_EQUALS(ElementwiseMin(a3, b3)[i], ElementwiseMin(b3, a3)[i]);
+            TS_ASSERT_EQUALS(ElementwiseMax(a3, b3)[i], ElementwiseMax(b3, a3)[i]);
+        }
+        TS_ASSERT_EQUALS(ElementwiseMin(a3, b3)[0], -1.0);
+        TS_ASSERT_EQUALS(ElementwiseMin(a3, b3)[1], 7.0);
+        TS_ASSERT_EQUALS(ElementwiseMin(a3, b3)[2], -0.5);
+        TS_ASSERT_EQUALS(ElementwiseMax(a3, b3)[0], 3.0);
+        TS_ASSERT_EQUALS(ElementwiseMax(a3, b3)[1], 7.0);
+        TS_ASSERT_EQUALS(ElementwiseMax(a3, b3)[2], 0.5);
+
+        // Other value types, and higher sizes
+        c_vector<unsigned, 4> a4;
+        c_vector<unsigned, 4> b4;
+        for (unsigned i = 0; i < 4; i++)
+        {
+            a4[i] = i;
+            b4[i] = 3 - i;
+        }
+        c_vector<unsigned, 4> min4 = ElementwiseMin(a4, b4);
+        c_vector<unsigned, 4> max4 = ElementwiseMax(a4, b4);
+        for (unsigned i = 0; i < 4; i++)
+        {
+            TS_ASSERT_EQUALS(min4[i], std::min(i, 3 - i));
+            TS_ASSERT_EQUALS(max4[i], std::max(i, 3 - i));
+        }
+
+        // Accumulating a bounding box over a set of points, as the helpers are used in practice
+        std::vector<c_vector<double, 2> > points;
+        points.push_back(Create_c_vector(0.0, 0.0));
+        points.push_back(Create_c_vector(2.0, -1.0));
+        points.push_back(Create_c_vector(-3.0, 4.0));
+        c_vector<double, 2> lower = scalar_vector<double>(2, DBL_MAX);
+        c_vector<double, 2> upper = scalar_vector<double>(2, -DBL_MAX);
+        for (const c_vector<double, 2>& r_point : points)
+        {
+            lower = ElementwiseMin(lower, r_point);
+            upper = ElementwiseMax(upper, r_point);
+        }
+        TS_ASSERT_EQUALS(lower[0], -3.0);
+        TS_ASSERT_EQUALS(lower[1], -1.0);
+        TS_ASSERT_EQUALS(upper[0], 2.0);
+        TS_ASSERT_EQUALS(upper[1], 4.0);
     }
 
     void TestEigenVectorValueCalculation()
