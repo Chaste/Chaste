@@ -1767,10 +1767,7 @@ double AbstractNonlinearElasticitySolver<DIM>::TakeNewtonStep()
 
         double ksp_rel_tol = 1e-6;
         double absolute_tol = ksp_rel_tol * initial_resid_norm;
-        if (absolute_tol < 1e-12)
-        {
-            absolute_tol = 1e-12;
-        }
+        absolute_tol = std::max(absolute_tol, 1e-12);
         KSPSetTolerances(solver, 1e-16, absolute_tol, PETSC_DEFAULT, 1000 /* max iters */); // Note: some machines - max iters seems to be 1000 whatever we give here
     }
     else

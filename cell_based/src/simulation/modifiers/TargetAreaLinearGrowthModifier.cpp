@@ -34,9 +34,12 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 #include "TargetAreaLinearGrowthModifier.hpp"
+
+#include <algorithm>
+
+#include "AbstractPhaseBasedCellCycleModel.hpp"
 #include "ApoptoticCellProperty.hpp"
 #include "DifferentiatedCellProliferativeType.hpp"
-#include "AbstractPhaseBasedCellCycleModel.hpp"
 
 template<unsigned DIM>
 TargetAreaLinearGrowthModifier<DIM>::TargetAreaLinearGrowthModifier()
@@ -65,10 +68,7 @@ void TargetAreaLinearGrowthModifier<DIM>::UpdateTargetAreaOfCell(CellPtr pCell)
         cell_target_area = cell_target_area - 0.5*cell_target_area/(pCell->GetApoptosisTime())*time_spent_apoptotic;
 
         // Don't allow a negative target area
-        if (cell_target_area < 0)
-        {
-            cell_target_area = 0;
-        }
+        cell_target_area = std::max(cell_target_area, 0.0);
     }
     else
     {

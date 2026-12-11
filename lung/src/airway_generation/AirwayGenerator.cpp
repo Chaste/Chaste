@@ -504,10 +504,7 @@ unsigned AirwayGenerator::HorsfieldProcessPoint(unsigned pointId, vtkSmartPointe
             {
                 unsigned new_order = HorsfieldProcessPoint(new_point_id, pOrder, rProcessedPoints);
 
-                if (new_order > max_child_order)
-                {
-                    max_child_order = new_order;
-                }
+                max_child_order = std::max(max_child_order, new_order);
                 ++num_children;
             }
         }
