@@ -793,6 +793,7 @@ void CardiacElectroMechanicsProblem<DIM,ELEC_PROB_DIM>::Solve()
             mInterpolatedVoltages[i] = interpolated_voltage;
         }
 
+        assert(!mInterpolatedCalciumConcs.empty());
         LOG(2, "  Setting Ca_I. max value = " << *std::max_element(mInterpolatedCalciumConcs.begin(), mInterpolatedCalciumConcs.end()));
 
         // NOTE IF NHS: HERE WE SHOULD PERHAPS CHECK WHETHER THE CELL MODELS HAVE Ca_Trop
