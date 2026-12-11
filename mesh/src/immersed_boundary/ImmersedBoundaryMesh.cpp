@@ -490,14 +490,8 @@ ChasteCuboid<SPACE_DIM> ImmersedBoundaryMesh<ELEMENT_DIM, SPACE_DIM>::CalculateB
     {
         c_vector<double, SPACE_DIM> vec_to_node = this->GetVectorFromAtoB(ref_point, p_elem->GetNode(node_idx)->rGetLocation());
 
-        // Note that bottom_left is never positive and top_right is never negative, so a given
-        // component can only ever update one of the two; the original "else if" was redundant.
-        std::transform(std::begin(vec_to_node), std::end(vec_to_node), std::begin(bottom_left),
-                       std::begin(bottom_left),
-                       [](double a, double b) { return std::min(a, b); });
-        std::transform(std::begin(vec_to_node), std::end(vec_to_node), std::begin(top_right),
-                       std::begin(top_right),
-                       [](double a, double b) { return std::max(a, b); });
+        bottom_left = ElementwiseMin(bottom_left, vec_to_node);
+        top_right = ElementwiseMax(top_right, vec_to_node);
     }
 
     // Create Chaste points, rescaled by the location of node zero

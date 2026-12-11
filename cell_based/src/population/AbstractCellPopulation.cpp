@@ -38,9 +38,10 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "AbstractCellPopulation.hpp"
 #include "AbstractPhaseBasedCellCycleModel.hpp"
-#include "SmartPointers.hpp"
-#include "CellAncestor.hpp"
 #include "ApoptoticCellProperty.hpp"
+#include "CellAncestor.hpp"
+#include "SmartPointers.hpp"
+#include "UblasCustomFunctions.hpp"
 
 // Cell writers
 #include "BoundaryNodeWriter.hpp"
@@ -911,9 +912,7 @@ c_vector<double,SPACE_DIM> AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::GetSi
         c_vector<double,SPACE_DIM> displacement;
         displacement = centre - cell_location;
 
-        std::transform(std::begin(displacement), std::end(displacement), std::begin(max_distance_from_centre),
-                       std::begin(max_distance_from_centre),
-                       [](double a, double b) { return std::max(a, b); });
+        max_distance_from_centre = ElementwiseMax(max_distance_from_centre, displacement);
     }
 
     return max_distance_from_centre;

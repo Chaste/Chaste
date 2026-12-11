@@ -37,8 +37,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <algorithm>
 
-#include "ReplicatableVector.hpp"
 #include "LinearBasisFunction.hpp"
+#include "ReplicatableVector.hpp"
+#include "UblasCustomFunctions.hpp"
 
 template<unsigned DIM>
 AbstractBoxDomainPdeModifier<DIM>::AbstractBoxDomainPdeModifier(boost::shared_ptr<AbstractLinearPde<DIM,DIM> > pPde,
@@ -140,16 +141,9 @@ void AbstractBoxDomainPdeModifier<DIM>::ConstructBoundaryConditionsContainerHelp
                 cell_iter != rCellPopulation.End();
                 ++cell_iter)
             {
-                // Note that GetLocationOfCellCentre returns a c_vector by value; the previous code
-                // bound it to a const ChastePoint reference, silently constructing a temporary.
                 const c_vector<double, DIM> location_of_cell = rCellPopulation.GetLocationOfCellCentre(*cell_iter);
-
-                std::transform(std::begin(location_of_cell), std::end(location_of_cell), std::begin(tissue_maxima),
-                               std::begin(tissue_maxima),
-                               [](double a, double b) { return std::max(a, b); });
-                std::transform(std::begin(location_of_cell), std::end(location_of_cell), std::begin(tissue_minima),
-                               std::begin(tissue_minima),
-                               [](double a, double b) { return std::min(a, b); });
+                tissue_maxima = ElementwiseMax(tissue_maxima, location_of_cell);
+                tissue_minima = ElementwiseMin(tissue_minima, location_of_cell);
             }
 
             c_vector<double, DIM> tissue_centre = 0.5*(tissue_maxima + tissue_minima);

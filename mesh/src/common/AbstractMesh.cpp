@@ -252,12 +252,8 @@ ChasteCuboid<SPACE_DIM> AbstractMesh<ELEMENT_DIM, SPACE_DIM>::CalculateBoundingB
                 c_vector<double, SPACE_DIM> position = rNodes[index]->rGetLocation();
 
                 // Update max/min
-                std::transform(std::begin(position), std::end(position), std::begin(minimum_point),
-                               std::begin(minimum_point),
-                               [](double a, double b) { return std::min(a, b); });
-                std::transform(std::begin(position), std::end(position), std::begin(maximum_point),
-                               std::begin(maximum_point),
-                               [](double a, double b) { return std::max(a, b); });
+                minimum_point = ElementwiseMin(minimum_point, position);
+                maximum_point = ElementwiseMax(maximum_point, position);
             }
         }
     }
