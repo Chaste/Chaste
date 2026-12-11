@@ -722,14 +722,8 @@ void VertexBasedCellPopulation<DIM>::WriteCellEdgeVtkResultsToFile(const std::st
     // Total number of data items. Each data item (edge+interior) has its own value
     const unsigned num_data_items = num_edge_data_items + num_cell_data_items;
     std::vector<std::string> data_names(num_data_items);
-    for (unsigned var=0; var<num_edge_data_items; ++var)
-    {
-        data_names[var] = edge_data_names[var];
-    }
-    for (unsigned var=num_edge_data_items; var<num_data_items; ++var)
-    {
-        data_names[var] = cell_data_names[var-num_edge_data_items];
-    }
+    std::copy(edge_data_names.begin(), edge_data_names.begin() + num_edge_data_items, data_names.begin());
+    std::copy(cell_data_names.begin(), cell_data_names.begin() + num_cell_data_items, data_names.begin() + num_edge_data_items);
     std::vector<std::vector<double> > data_values(num_data_items,
                                                   std::vector<double>(num_edges + num_cells));
 

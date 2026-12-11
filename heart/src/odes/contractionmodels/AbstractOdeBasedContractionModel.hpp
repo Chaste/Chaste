@@ -121,10 +121,7 @@ public:
     void UpdateStateVariables()
     {
         // save the state variables
-        for (unsigned i=0; i<mStateVariables.size(); i++)
-        {
-            mStateVariables[i] = mTemporaryStateVariables[i];
-        }
+        mStateVariables = mTemporaryStateVariables;
     }
 
     /**

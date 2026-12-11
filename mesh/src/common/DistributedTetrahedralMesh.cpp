@@ -1486,10 +1486,9 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ParMetisLibraryNodeAndE
         mpi_idx_t = MPI_INT;
     }
     boost::scoped_array<int> int_element_distribution(new int[num_procs+1]);
-    for (unsigned i=0; i<num_procs+1; ++i)
-    {
-        int_element_distribution[i] = element_distribution[i];
-    }
+    // idx_t may be 64 bit, but MPI needs int displacements
+    std::copy(element_distribution.get(), element_distribution.get() + num_procs + 1,
+              int_element_distribution.get());
     MPI_Allgatherv(local_partition.get(), num_local_elements, mpi_idx_t,
                    global_element_partition.get(), element_counts.get(), int_element_distribution.get(), mpi_idx_t, PETSC_COMM_WORLD);
 

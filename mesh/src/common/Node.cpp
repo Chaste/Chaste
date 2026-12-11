@@ -33,6 +33,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
 #include <cassert>
 
 #include "Node.hpp"
@@ -94,10 +95,7 @@ Node<SPACE_DIM>::Node(unsigned index, bool isBoundaryNode, double v1, double v2,
 template<unsigned SPACE_DIM>
 Node<SPACE_DIM>::Node(unsigned index, double *location, bool isBoundaryNode)
 {
-    for (unsigned i=0; i<SPACE_DIM; i++)
-    {
-        mLocation(i) = location[i];
-    }
+    std::copy(location, location + SPACE_DIM, mLocation.begin());
     CommonConstructor(index, isBoundaryNode);
 }
 

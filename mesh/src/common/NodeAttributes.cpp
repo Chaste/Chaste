@@ -89,10 +89,7 @@ void NodeAttributes<SPACE_DIM>::AddAppliedForceContribution(const c_vector<doubl
 template<unsigned SPACE_DIM>
 void NodeAttributes<SPACE_DIM>::ClearAppliedForce()
 {
-    for (unsigned d = 0; d < SPACE_DIM; d++)
-    {
-        mAppliedForce[d] = 0.0;
-    }
+    mAppliedForce = zero_vector<double>(SPACE_DIM);
 }
 
 template<unsigned SPACE_DIM>
