@@ -71,7 +71,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "AdhesionPottsUpdateRule.hpp"
 #include "CellsGenerator.hpp"
 #include "CylindricalHoneycombMeshGenerator.hpp"
-#include "GeneralisedLinearSpringForce.hpp"
+#include "LinearSpringForce.hpp"
 #include "HoneycombMeshGenerator.hpp"
 #include "HoneycombVertexMeshGenerator.hpp"
 #include "MeshBasedCellPopulationWithGhostNodes.hpp"
@@ -84,7 +84,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "PottsBasedCellPopulation.hpp"
 #include "PottsMeshGenerator.hpp"
 #include "RandomCellKiller.hpp"
-#include "RepulsionForce.hpp"
+#include "SimpleLogarithmicRepulsionForce.hpp"
 #include "UniformG1GenerationalCellCycleModel.hpp"
 #include "SurfaceAreaConstraintPottsUpdateRule.hpp"
 #include "TysonNovakCellCycleModel.hpp"
@@ -223,7 +223,7 @@ public:
 
         /* We use a different `Force` which is suitable for node based simulations.
          */
-        MAKE_PTR(RepulsionForce<2>, p_force);
+        MAKE_PTR(SimpleLogarithmicRepulsionForce<2>, p_force);
         simulator.AddForce(p_force);
 
         /* In all types of simulation you may specify how cells are removed from the simulation by specifying
@@ -288,7 +288,7 @@ public:
         simulator.SetEndTime(end_time);
 
         /* We use a different `Force` which is suitable for mesh based simulations.*/
-        MAKE_PTR(GeneralisedLinearSpringForce<2>, p_force);
+        MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
         /* Again we call the `Solve` method on the simulation to run the simulation. (The next two lines are
@@ -347,7 +347,7 @@ public:
         simulator.SetEndTime(end_time);
 
         /* We use the same `Force` as before and run the simulation in the same way.*/
-        MAKE_PTR(GeneralisedLinearSpringForce<2>, p_force);
+        MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
         /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
@@ -394,7 +394,7 @@ public:
         double end_time = 1.0;
         simulator.SetEndTime(end_time);
 
-        MAKE_PTR(GeneralisedLinearSpringForce<2>, p_force);
+        MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
         /* The next two lines are for test purposes only and are not part of this tutorial: `TS_ASSERT_THROWS_NOTHING`
@@ -437,7 +437,7 @@ public:
         double end_time = 1.0;
         simulator.SetEndTime(end_time);
 
-        MAKE_PTR(GeneralisedLinearSpringForce<2>, p_force);
+        MAKE_PTR(LinearSpringForce<2>, p_force);
         simulator.AddForce(p_force);
 
         /* We now want to impose the condition y>0 on the cells. To do this we create a "shared pointer" to a `PlaneBoundaryCondition`.
