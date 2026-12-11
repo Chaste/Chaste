@@ -35,16 +35,6 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef INCOMPRESSIBLENONLINEARELASTICITYSOLVER_HPP_
 #define INCOMPRESSIBLENONLINEARELASTICITYSOLVER_HPP_
 
-/*
- * NOTE ON COMPILATION ERRORS:
- *
- * This file won't compile with Intel icpc version 9.1.039, with error message:
- * "Terminate with:
-  (0): internal error: backend signals"
- *
- * Try recompiling with icpc version 10.0.025.
- */
-
 #include "AbstractNonlinearElasticitySolver.hpp"
 #include "AbstractIncompressibleMaterialLaw.hpp"
 
