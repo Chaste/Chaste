@@ -36,6 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "AirwayPropertiesCalculator.hpp"
 
+#include <algorithm>
+#include <limits>
+
 AirwayPropertiesCalculator::AirwayPropertiesCalculator(TetrahedralMesh<1,3>& rAirwaysMesh,
                                                        unsigned rootIndex,
                                                        bool radiusOnEdge) :
@@ -281,42 +284,26 @@ std::vector<double> AirwayPropertiesCalculator::GetUpstreamPoiseuilleResistances
 unsigned AirwayPropertiesCalculator::GetMaximumTerminalGeneration()
 {
     unsigned max_generation = 0;
-
-    for (std::vector<AirwayBranch*>::iterator iter = mBranches.begin();
-         iter != mBranches.end();
-         ++iter)
+    for (AirwayBranch* p_branch : mBranches)
     {
-        if ((*iter)->IsTerminal())
+        if (p_branch->IsTerminal())
         {
-            unsigned generation = mWalker.GetElementGeneration((*iter)->GetElements().front());
-            if (generation > max_generation)
-            {
-                max_generation = generation;
-            }
+            max_generation = std::max(max_generation, mWalker.GetElementGeneration(p_branch->GetElements().front()));
         }
     }
-
     return max_generation;
 }
 
 unsigned AirwayPropertiesCalculator::GetMinimumTerminalGeneration()
 {
     unsigned min_generation = std::numeric_limits<unsigned>::max();
-
-    for (std::vector<AirwayBranch*>::iterator iter = mBranches.begin();
-         iter != mBranches.end();
-         ++iter)
+    for (AirwayBranch* p_branch : mBranches)
     {
-        if ((*iter)->IsTerminal())
+        if (p_branch->IsTerminal())
         {
-            unsigned generation = mWalker.GetElementGeneration((*iter)->GetElements().front());
-            if (generation < min_generation)
-            {
-                min_generation = generation;
-            }
+            min_generation = std::min(min_generation, mWalker.GetElementGeneration(p_branch->GetElements().front()));
         }
     }
-
     return min_generation;
 }
 
