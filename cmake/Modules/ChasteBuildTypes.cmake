@@ -67,7 +67,7 @@ MARK_AS_ADVANCED(
 
 # -O3 -ffast-math rather than -Ofast, which Clang 19+ deprecates with a warning (an error with
 # Chaste_ERROR_ON_WARNING). -march=native only where the compiler accepts it.
-if (${CMAKE_CXX_COMPILER_ID} MATCHES "^(GNU|Clang|AppleClang|IntelLLVM|CrayClang)$")
+if (CMAKE_CXX_COMPILER_ID IN_LIST Chaste_SUPPORTED_COMPILER_IDS)
     include(CheckCXXCompilerFlag)
     check_cxx_compiler_flag("-march=native" Chaste_COMPILER_SUPPORTS_MARCH_NATIVE)
     set(AGGRESSIVE_OPT_FLAGS "-O3 -ffast-math -DNDEBUG")
@@ -105,7 +105,7 @@ MARK_AS_ADVANCED(
 #  DEBUGOPT for edit-compile-debug workflow #
 #############################################
 
-if (${CMAKE_CXX_COMPILER_ID} MATCHES "^(GNU|Clang|AppleClang|IntelLLVM|CrayClang)$")
+if (CMAKE_CXX_COMPILER_ID IN_LIST Chaste_SUPPORTED_COMPILER_IDS)
     set(DEBUGOPT_OPT_FLAGS "-Og -g")
 else ()
     set(DEBUGOPT_OPT_FLAGS "${CMAKE_CXX_FLAGS_DEBUG}")

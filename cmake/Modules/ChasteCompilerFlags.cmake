@@ -7,16 +7,11 @@ if (Chaste_ERROR_ON_WARNING)
 endif()
 
 set(default_exe_linker_flags "")
-if (UNIX)
-    if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-        set(default_shared_link_flags "-Wl,-undefined,error")
-    else()
-        set(default_shared_link_flags "-Wl,--no-undefined")
-    endif()
+if (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    set(default_shared_link_flags "-Wl,-undefined,error")
+else()
+    set(default_shared_link_flags "-Wl,--no-undefined")
 endif()
-
-# Define a custom project-wide variable for linker flags
-set(Chaste_SHARED_LINKER_FLAGS "${default_shared_link_flags}")
 
 if (Chaste_COVERAGE)
     message(STATUS "adding --coverage to CXX flags for coverage checking")
@@ -41,16 +36,19 @@ if (Chaste_PROFILE_GPERFTOOLS)
     set(default_flags "${default_flags} -O3")
 endif()
 
+# Project-wide linker flags, set after the options above have added to them. The shared ones
+# are a list, as target_link_options would pass a space-separated string as a single argument.
+separate_arguments(Chaste_SHARED_LINKER_FLAGS UNIX_COMMAND "${default_shared_link_flags}")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${default_exe_linker_flags}")
+
 # Allow easier checks in source files for specific compilers. See here for possible
 # values: https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER_ID.html
 add_compile_definitions(Chaste_COMPILER_IS_${CMAKE_CXX_COMPILER_ID})
 
-if (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
-    message(STATUS "\t...for GNU compiler, version ${CMAKE_CXX_COMPILER_VERSION}")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${default_flags} -Wnon-virtual-dtor -Woverloaded-virtual -Wextra -Wno-attributes -Wno-unused-parameter -Wvla")
-    if (NOT (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7))
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wimplicit-fallthrough=2")  # See https://developers.redhat.com/blog/2017/03/10/wimplicit-fallthrough-in-gcc-7/
-    endif (NOT (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7))
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    message(STATUS "\t... for GNU compiler, version ${CMAKE_CXX_COMPILER_VERSION}")
+    # -Wimplicit-fallthrough=2: see https://developers.redhat.com/blog/2017/03/10/wimplicit-fallthrough-in-gcc-7/
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${default_flags} -Wnon-virtual-dtor -Woverloaded-virtual -Wextra -Wno-attributes -Wno-unused-parameter -Wvla -Wimplicit-fallthrough=2")
 
     # The following flags allow us to ignore (in a judicious manner) some spurious GCC warnings about potentially
     # uninitialised c_vectors in Release mode. See https://github.com/Chaste/Chaste/issues/231 for full details.
@@ -65,13 +63,12 @@ if (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
         endif ()
     endif ()
 
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${default_flags}  -Wextra -Wno-unused-parameter -Wvla")
-elseif (${CMAKE_CXX_COMPILER_ID} MATCHES "^(Clang|AppleClang|IntelLLVM|CrayClang)$")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${default_flags} -Wextra -Wno-unused-parameter -Wvla")
+elseif (CMAKE_CXX_COMPILER_ID IN_LIST Chaste_CLANG_FAMILY_COMPILER_IDS)
     message(STATUS "\t... for ${CMAKE_CXX_COMPILER_ID} compiler, version ${CMAKE_CXX_COMPILER_VERSION}")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${default_flags} -Wnon-virtual-dtor -Woverloaded-virtual -Wextra -Wno-unused-parameter -Wno-unused-variable -Wno-undefined-var-template -Wno-unknown-warning-option -Wno-tautological-constant-compare -ftemplate-depth-512")
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${default_flags}  -Wextra -Wno-unused-parameter -Wno-unused-variable -ftemplate-depth-512")
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${default_exe_linker_flags}")
-    if (${CMAKE_CXX_COMPILER_ID} STREQUAL "IntelLLVM")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${default_flags} -Wnon-virtual-dtor -Woverloaded-virtual -Wextra -Wno-unused-parameter -Wno-unused-variable -Wno-undefined-var-template -Wno-unknown-warning-option -Wno-tautological-constant-compare")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${default_flags} -Wextra -Wno-unused-parameter -Wno-unused-variable")
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "IntelLLVM")
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Rno-debug-disables-optimization -Wno-unused-but-set-variable")
         option(Chaste_USE_INTEL_PRECISE_FP_MODEL "Use Intel -fp-model precise" ON)
         if (Chaste_USE_INTEL_PRECISE_FP_MODEL)
@@ -83,7 +80,10 @@ elseif (${CMAKE_CXX_COMPILER_ID} MATCHES "^(Clang|AppleClang|IntelLLVM|CrayClang
         endif ()
     endif ()
 else()
-    message(WARNING "Unknown CXX compiler type ${CMAKE_CXX_COMPILER_ID}")
+    # Unrecognised compiler (ChasteSupportedCompilers has already warned): just the common flags
+    message(STATUS "\t... for unrecognised ${CMAKE_CXX_COMPILER_ID} compiler, version ${CMAKE_CXX_COMPILER_VERSION}")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${default_flags}")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${default_flags}")
 endif()
 
 ################################
@@ -98,8 +98,7 @@ endif()
 # The selected linker is applied via CMake's native linker-selection mechanism
 # (CMAKE_LINKER_TYPE, CMake >= 3.29) or by passing -fuse-ld= flags directly on older
 # CMake / on compilers CMake doesn't document LINKER_TYPE support for (IntelLLVM, CrayClang).
-set(Chaste_FAST_LINKER_COMPILERS "GNU" "Clang" "AppleClang" "IntelLLVM" "CrayClang")
-if (UNIX AND ${CMAKE_CXX_COMPILER_ID} IN_LIST Chaste_FAST_LINKER_COMPILERS)
+if (CMAKE_CXX_COMPILER_ID IN_LIST Chaste_SUPPORTED_COMPILER_IDS)
     set(Chaste_FAST_LINKER "AUTO" CACHE STRING "Linker to use: AUTO, MOLD, LLD, or DEFAULT")
     set_property(CACHE Chaste_FAST_LINKER PROPERTY STRINGS AUTO MOLD LLD DEFAULT)
 
@@ -161,7 +160,7 @@ if (UNIX AND ${CMAKE_CXX_COMPILER_ID} IN_LIST Chaste_FAST_LINKER_COMPILERS)
         endif ()
 
         if (Chaste_LINKER_TYPE)
-            if (CMAKE_VERSION VERSION_GREATER_EQUAL 3.29 AND ${CMAKE_CXX_COMPILER_ID} MATCHES "^(GNU|Clang|AppleClang)$")
+            if (CMAKE_VERSION VERSION_GREATER_EQUAL 3.29 AND CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
                 # Native mechanism: CMake picks the right invocation for the active
                 # compiler/toolchain and applies it to every target's LINKER_TYPE.
                 set(CMAKE_LINKER_TYPE "${Chaste_LINKER_TYPE}")
