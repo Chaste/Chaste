@@ -866,7 +866,7 @@ void TrianglesMeshReader<ELEMENT_DIM, SPACE_DIM>::GetNextItemFromStream(std::ifs
 {
     if (mFilesAreBinary)
     {
-        if (!rDataPacket.empty()) // Avoid MSVC 10 assertion
+        if (!rDataPacket.empty()) // Indexing an empty vector is undefined behaviour
         {
             rFileStream.read((char*)&rDataPacket[0], rDataPacket.size()*sizeof(T_DATA));
         }

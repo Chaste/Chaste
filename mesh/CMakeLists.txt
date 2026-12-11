@@ -42,11 +42,7 @@ set(PREDICATES_FLAGS "")
 set(TETGEN_FLAGS "")
 set(TRIANGLE_FLAGS "")
 
-if (${CMAKE_CXX_COMPILER_ID} STREQUAL "Cray")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -O0")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
+if (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
     # The exact arithmetic geometric predicates in these files need every multiply and add to be
     # rounded separately, in the order written. -ffp-contract=off stops them being fused into FMA
     # instructions, which happens whenever FMA is available (e.g. -march=native, or a compiler
@@ -56,16 +52,12 @@ elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
     set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
     set(TETGEN_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
     set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Clang" OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "AppleClang"  OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "IntelLLVM")
+elseif (${CMAKE_CXX_COMPILER_ID} MATCHES "^(Clang|AppleClang|IntelLLVM|CrayClang)$")
     # See the GNU case above. Clang fuses within expressions even at -O0, so -O0 alone is not enough.
     # -fno-fast-math also overrides icx's default -fp-model=fast.
     set(PREDICATES_FLAGS "-Wno-error -fno-fast-math -ffp-contract=off")
     set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -fno-fast-math -ffp-contract=off")
     set(TRIANGLE_FLAGS "-Wno-error -Wno-unused-but-set-variable -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -O0")
-    set(TRIANGLE_FLAGS "-Wno-error")
 endif()
 
 set_source_files_properties(src/3rdparty/tetgen1.4.2/predicates.cpp PROPERTIES COMPILE_FLAGS "${PREDICATES_FLAGS}")

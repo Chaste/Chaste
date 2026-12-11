@@ -1829,15 +1829,6 @@ double VertexMesh<ELEMENT_DIM, SPACE_DIM>::CalculateAreaOfFace(
 
 
 
-/// Specialization to avoid compiler error about zero-sized arrays
-#if defined(__xlC__)
-template <>
-double VertexMesh<1, 1>::CalculateAreaOfFace(VertexElement<0, 1>* pFace)
-{
-    NEVER_REACHED;
-}
-#endif
-
 // Explicit instantiation
 template class VertexMesh<1, 1>;
 template class VertexMesh<1, 2>;
