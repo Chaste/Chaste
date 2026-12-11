@@ -36,8 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef CELLPROPERTYCOLLECTION_HPP_
 #define CELLPROPERTYCOLLECTION_HPP_
 
-#include <set>
+#include <algorithm>
 #include <boost/shared_ptr.hpp>
+#include <set>
 
 #include "ChasteSerialization.hpp"
 #include <boost/serialization/shared_ptr.hpp>
@@ -126,14 +127,9 @@ public:
     template<typename CLASS>
     bool HasProperty() const
     {
-        for (ConstIteratorType it = mProperties.begin(); it != mProperties.end(); ++it)
-        {
-            if ((*it)->IsType<CLASS>())
-            {
-                return true;
-            }
-        }
-        return false;
+        return std::any_of(mProperties.begin(), mProperties.end(),
+                           [](const boost::shared_ptr<AbstractCellProperty>& pProperty)
+                           { return pProperty->IsType<CLASS>(); });
     }
 
     /**
@@ -145,14 +141,9 @@ public:
     template<typename BASECLASS>
     bool HasPropertyType() const
     {
-        for (ConstIteratorType it = mProperties.begin(); it != mProperties.end(); ++it)
-        {
-            if ((*it)->IsSubType<BASECLASS>())
-            {
-                return true;
-            }
-        }
-        return false;
+        return std::any_of(mProperties.begin(), mProperties.end(),
+                           [](const boost::shared_ptr<AbstractCellProperty>& pProperty)
+                           { return pProperty->IsSubType<BASECLASS>(); });
     }
 
     /**

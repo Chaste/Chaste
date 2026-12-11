@@ -36,6 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef ABSTRACTBOUNDARYCONDITIONSCONTAINERIMPLEMENTATION_HPP_
 #define ABSTRACTBOUNDARYCONDITIONSCONTAINERIMPLEMENTATION_HPP_
 
+#include <algorithm>
+#include <iterator>
+
 #include "AbstractBoundaryConditionsContainer.hpp"
 #include "PetscTools.hpp"
 
@@ -62,15 +65,9 @@ bool AbstractBoundaryConditionsContainer<ELEMENT_DIM,SPACE_DIM,PROBLEM_DIM>::Has
 {
     if (!mCheckedAndCommunicatedIfDirichletBcs)
     {
-        bool i_have_dirichlet=false;
-        for (unsigned i=0; i<PROBLEM_DIM; i++)
-        {
-            if (!mpDirichletMap[i]->empty())
-            {
-                i_have_dirichlet=true;
-                break;
-            }
-        }
+        bool i_have_dirichlet = std::any_of(std::begin(mpDirichletMap), std::end(mpDirichletMap),
+                                            [](const DirichletMapType* pMap)
+                                            { return !pMap->empty(); });
         mHasDirichletBCs = PetscTools::ReplicateBool(i_have_dirichlet);
         mCheckedAndCommunicatedIfDirichletBcs = true;
     }

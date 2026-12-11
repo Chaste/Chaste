@@ -35,6 +35,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "Edge.hpp"
 
+#include <algorithm>
+
 template <unsigned SPACE_DIM>
 Edge<SPACE_DIM>::Edge(unsigned index)
     : mIndex(index),
@@ -139,14 +141,9 @@ unsigned Edge<SPACE_DIM>::GetNumNodes()
 template<unsigned SPACE_DIM>
 bool Edge<SPACE_DIM>::ContainsNode(Node<SPACE_DIM>* pNode) const
 {
-    for (auto p_node : mNodes)
-    {
-        if (p_node->GetIndex() == pNode->GetIndex())
-        {
-            return true;
-        }
-    }
-    return false;
+    return std::any_of(mNodes.begin(), mNodes.end(),
+                       [pNode](const Node<SPACE_DIM>* pThisNode)
+                       { return pThisNode->GetIndex() == pNode->GetIndex(); });
 }
 
 template<unsigned SPACE_DIM>
