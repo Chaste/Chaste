@@ -94,7 +94,7 @@ public:
             boost::shared_ptr<AbstractStimulusFunction> pIntracellularStimulus);
 
     /** Virtual destructor */
-    virtual ~AbstractGeneralizedRushLarsenCardiacCell();
+    ~AbstractGeneralizedRushLarsenCardiacCell() override;
 
     /**
      * Simulates this cell's behaviour between the time interval [tStart, tEnd],
@@ -107,7 +107,7 @@ public:
      * @param tSamp  sampling interval for returned results (defaults to #mDt)
      * @return  the values of each state variable, at intervals of tSamp.
      */
-    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0);
+    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0) override;
 
     /**
      * Simulates this cell's behaviour between the time interval [tStart, tEnd],
@@ -119,7 +119,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void ComputeExceptVoltage(double tStart, double tEnd);
+    void ComputeExceptVoltage(double tStart, double tEnd) override;
 
     /**
      * Simulate this cell's behaviour between the time interval [tStart, tEnd],
@@ -128,7 +128,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void SolveAndUpdateState(double tStart, double tEnd);
+    void SolveAndUpdateState(double tStart, double tEnd) override;
 
 
     /**
@@ -154,7 +154,7 @@ private:
      * @param rY
      * @param rDY
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override
     {
         NEVER_REACHED;
     }

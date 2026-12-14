@@ -94,7 +94,7 @@ private:
      */
     double GetIntegrand(ChastePoint<SPACE_DIM>& rX,
                         c_vector<double,PROBLEM_DIM>& rU,
-                        c_matrix<double,PROBLEM_DIM,SPACE_DIM>& rGradU);
+                        c_matrix<double,PROBLEM_DIM,SPACE_DIM>& rGradU) override;
 
 
     /**
@@ -115,7 +115,7 @@ private:
      * @param rElement  the element of interest
      * @return  whether we should skip this element.
      */
-    bool ShouldSkipThisElement(Element<ELEMENT_DIM,SPACE_DIM>& rElement);
+    bool ShouldSkipThisElement(Element<ELEMENT_DIM,SPACE_DIM>& rElement) override;
 
 public:
 
@@ -141,7 +141,7 @@ public:
     /**
      * Destructor.
      */
-    ~PseudoEcgCalculator();
+    ~PseudoEcgCalculator() override;
 
 
     /**

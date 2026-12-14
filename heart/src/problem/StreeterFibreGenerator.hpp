@@ -108,12 +108,12 @@ protected:
     */
    void Visit(Element<SPACE_DIM, SPACE_DIM>* pElement,
                       unsigned localElementIndex,
-                      c_vector<double, SPACE_DIM*SPACE_DIM>& rData);
+                      c_vector<double, SPACE_DIM*SPACE_DIM>& rData) override;
 
    /**
     * Overridden method to write the header line.
     */
-   void WriteHeaderOnMaster();
+   void WriteHeaderOnMaster() override;
 
    /**
     * Does calculations to generate an orthotropic fibre orientation model of the ventricular mesh provided.
@@ -125,7 +125,7 @@ protected:
     *
     * @param rOutputDirectory Handler for output directory
     */
-   void PreWriteCalculations(OutputFileHandler& rOutputDirectory);
+   void PreWriteCalculations(OutputFileHandler& rOutputDirectory) override;
 
 public:
     /**
@@ -138,7 +138,7 @@ public:
     /**
      * Destructor
      */
-    ~StreeterFibreGenerator();
+    ~StreeterFibreGenerator() override;
 
     /**
      * Uses the names of files defining the different surfaces of the mesh to construct the geometry information class

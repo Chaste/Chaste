@@ -97,7 +97,7 @@ protected:
      * The main assembly method. Protected, should only be called through Assemble(),
      * or AssembleVector() in the parent class.
      */
-    void DoAssemble();
+    void DoAssemble() override;
 
 
     /**
@@ -144,7 +144,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ContinuumMechanicsNeumannBcsAssembler()
+    ~ContinuumMechanicsNeumannBcsAssembler() override
     {
         delete mpQuadRule;
     }

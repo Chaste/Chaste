@@ -115,7 +115,7 @@ protected:
     /**
      * Main assemble method. Users should call Assemble() however
      */
-    void DoAssemble();
+    void DoAssemble() override;
 
 
 public:
@@ -131,7 +131,7 @@ public:
     /**
      * Destructor
      */
-    virtual ~AbstractFeSurfaceIntegralAssembler();
+    ~AbstractFeSurfaceIntegralAssembler() override;
 
     /**
      * Reset the internal boundary conditions container pointer

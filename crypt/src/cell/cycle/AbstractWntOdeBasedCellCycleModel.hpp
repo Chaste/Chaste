@@ -83,7 +83,7 @@ protected:
     /**
      * Call base class UpdateCellCyclePhase, then UpdateCellProliferativeType.
      */
-    void UpdateCellCyclePhase();
+    void UpdateCellCyclePhase() override;
 
     /**
      * Protected copy-constructor for use by CreateCellCycleModel.
@@ -112,7 +112,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractWntOdeBasedCellCycleModel();
+    ~AbstractWntOdeBasedCellCycleModel() override;
 
     /**
      * Resets the Wnt Model to the start of the cell cycle (this model does not cycle naturally)
@@ -121,7 +121,7 @@ public:
      *
      * Should only be called by the Cell::Divide() method.
      */
-    void ResetForDivision();
+    void ResetForDivision() override;
 
     /**
      * Updates the current cell type to reflect whether the
@@ -143,27 +143,27 @@ public:
      * Overridden GetAverageTransitCellCycleTime() method.
      * @return time
      */
-    double GetAverageTransitCellCycleTime();
+    double GetAverageTransitCellCycleTime() override;
 
     /**
      * Overridden GetAverageStemCellCycleTime() method.
      * @return time
      */
-    double GetAverageStemCellCycleTime();
+    double GetAverageStemCellCycleTime() override;
 
     /**
      * Overridden CanCellTerminallyDifferentiate() method.
      * @return whether cell can terminally differentiate
      *
      */
-    virtual bool CanCellTerminallyDifferentiate();
+    bool CanCellTerminallyDifferentiate() override;
 
     /**
      * Overridden OutputCellCycleModelParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 CLASS_IS_ABSTRACT(AbstractWntOdeBasedCellCycleModel)

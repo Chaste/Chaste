@@ -117,7 +117,7 @@ public:
     /*
      * The next public method is a destructor, which calls the base destructor.
      */
-    ~CellHeightTrackingModifier()
+    ~CellHeightTrackingModifier() override
     {}
 
     /*
@@ -126,7 +126,7 @@ public:
      * call the method `UpdateCellData()` on the cell population; this method is
      * defined later in the class definition.
      */
-    void UpdateAtEndOfTimeStep(AbstractCellPopulation<2,2>& rCellPopulation)
+    void UpdateAtEndOfTimeStep(AbstractCellPopulation<2,2>& rCellPopulation) override
     {
         UpdateCellData(rCellPopulation);
     }
@@ -139,7 +139,7 @@ public:
      * `CellData` will not have been fully initialised when we enter
      * the main time loop of the simulation.
      */
-    void SetupSolve(AbstractCellPopulation<2,2>& rCellPopulation, std::string outputDirectory)
+    void SetupSolve(AbstractCellPopulation<2,2>& rCellPopulation, std::string outputDirectory) override
     {
 
         UpdateCellData(rCellPopulation);
@@ -183,7 +183,7 @@ public:
      * no such parameters to output, so we simply call the method defined on the direct
      * parent class (in this case, the abstract class).
      */
-    void OutputSimulationModifierParameters(out_stream& rParamsFile)
+    void OutputSimulationModifierParameters(out_stream& rParamsFile) override
     {
         AbstractCellBasedSimulationModifier<2>::OutputSimulationModifierParameters(rParamsFile);
     }

@@ -85,12 +85,12 @@ public:
 
     AbstractCachedMeshReader(); /**< Constructor */
 
-    virtual ~AbstractCachedMeshReader()
+    ~AbstractCachedMeshReader() override
     {} /**< Destructor. */
 
-    unsigned GetNumElements() const; /**< @return the number of elements in the mesh. */
-    unsigned GetNumNodes() const;    /**< @return the number of nodes in the mesh. */
-    unsigned GetNumFaces() const;    /**< @return the number of faces in the mesh (synonym of GetNumEdges()) */
+    unsigned GetNumElements() const override; /**< @return the number of elements in the mesh. */
+    unsigned GetNumNodes() const override;    /**< @return the number of nodes in the mesh. */
+    unsigned GetNumFaces() const override;    /**< @return the number of faces in the mesh (synonym of GetNumEdges()) */
 
     /**
      *  @return the maximum node index. Used in testing to check that output nodes
@@ -108,16 +108,16 @@ public:
      *  @return a vector of the coordinates of each node in turn, starting with
      *  node 0 the first time it is called followed by nodes 1, 2, ... , mNumNodes-1.
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
-    void Reset(); /**< Resets pointers to beginning*/
+    void Reset() override; /**< Resets pointers to beginning*/
 
     /**
      *  @return a vector of the nodes of each element in turn, starting with
      *  element 0 the first time it is called followed by elements 1, 2, ... ,
      *  mNumElements-1.
      */
-    ElementData GetNextElementData();
+    ElementData GetNextElementData() override;
 
     /**
      *  @return a vector of the nodes of each face in turn, starting with face 0 the
@@ -126,7 +126,7 @@ public:
      *  Is a synonum of GetNextEdge(). The two functions can be used interchangeably,
      *  i.e. they use the same iterator.
      */
-    ElementData GetNextFaceData();
+    ElementData GetNextFaceData() override;
 };
 
 #endif /*ABSTRACTCACHEDMESHREADER_HPP_*/

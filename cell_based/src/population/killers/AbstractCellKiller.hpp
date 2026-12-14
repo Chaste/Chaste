@@ -81,7 +81,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractCellKiller();
+    ~AbstractCellKiller() override;
 
     /**
      * Pure virtual; method which should call StartApoptosisOnCell() on the population

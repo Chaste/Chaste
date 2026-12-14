@@ -61,7 +61,7 @@ protected:
     /**
      * Overridden setUp() method. Initialises singleton classes.
      */
-    void setUp()
+    void setUp() override
     {
         SimulationTime::Instance()->SetStartTime(0.0);
         RandomNumberGenerator::Instance()->Reseed(0);
@@ -73,7 +73,7 @@ protected:
     /**
      * Overridden teardown() method. Clears up singleton classes.
      */
-    void tearDown()
+    void tearDown() override
     {
         SimulationTime::Destroy();
         RandomNumberGenerator::Destroy();

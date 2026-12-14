@@ -96,7 +96,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractVariableSizeTwoBodyInteractionForce();
+    ~AbstractVariableSizeTwoBodyInteractionForce() override;
 
     /**
      * Return a multiplication factor for the spring constant.
@@ -129,7 +129,7 @@ public:
      */
     c_vector<double, SPACE_DIM> CalculateForceBetweenNodes(unsigned nodeAGlobalIndex,
                                                            unsigned nodeBGlobalIndex,
-                                                           AbstractCellPopulation<ELEMENT_DIM,SPACE_DIM>& rCellPopulation);
+                                                           AbstractCellPopulation<ELEMENT_DIM,SPACE_DIM>& rCellPopulation) override;
 
     /**
      * Calculate the force between two linked nodes after overlap/rest length
@@ -189,7 +189,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 TEMPLATED_CLASS_IS_ABSTRACT_2_UNSIGNED(AbstractVariableSizeTwoBodyInteractionForce)

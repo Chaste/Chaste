@@ -93,7 +93,7 @@ public:
     /**
      * Destructor.
      */
-    ~VtkDeformedMeshWriter();
+    ~VtkDeformedMeshWriter() override;
 
     /**
      * Set the new file name to be used the next time WriteDeformedFiles() is called.

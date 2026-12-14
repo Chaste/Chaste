@@ -67,13 +67,13 @@ protected:
      *
      * @return vector term.
      */
-    virtual c_vector<double, 1*(DIM+1)> ComputeVectorTerm(
+    c_vector<double, 1*(DIM+1)> ComputeVectorTerm(
         c_vector<double, DIM+1>& rPhi,
         c_matrix<double, DIM, DIM+1>& rGradPhi,
         ChastePoint<DIM>& rX,
         c_vector<double, 1>& rU,
         c_matrix<double, 1, DIM>& rGradU /* not used */,
-        Element<DIM, DIM>* pElement);
+        Element<DIM, DIM>* pElement) override;
 
     /**
      * The SimpleLinearParabolicSolver version of this method is
@@ -88,18 +88,18 @@ protected:
      *
      * @return The matrix term for the stiffness matrix
      */
-    virtual c_matrix<double, 1*(DIM+1), 1*(DIM+1)> ComputeMatrixTerm(
+    c_matrix<double, 1*(DIM+1), 1*(DIM+1)> ComputeMatrixTerm(
         c_vector<double, DIM+1>& rPhi,
         c_matrix<double, DIM, DIM+1>& rGradPhi,
         ChastePoint<DIM>& rX,
         c_vector<double, 1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<DIM, DIM>* pElement);
+        Element<DIM, DIM>* pElement) override;
 
     /**
      * Overridden ResetInterpolatedQuantities() method.
      */
-    void ResetInterpolatedQuantities();
+    void ResetInterpolatedQuantities() override;
 
     /**
      * Overridden IncrementInterpolatedQuantities() method.
@@ -107,7 +107,7 @@ protected:
      * @param phiI
      * @param pNode
      */
-    void IncrementInterpolatedQuantities(double phiI, const Node<DIM>*);
+    void IncrementInterpolatedQuantities(double phiI, const Node<DIM>*) override;
 
 public:
 
@@ -125,7 +125,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~CellBasedParabolicPdeSolver();
+    ~CellBasedParabolicPdeSolver() override;
 };
 
 #endif /*CELLBASEDPARABOLICPDESOLVER_HPP_*/

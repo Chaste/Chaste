@@ -57,7 +57,7 @@ public:
      : AbstractContractionCellFactory<DIM>()
     {};
 
-    AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement)
+    AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement) override
     {
         AbstractContractionModel* p_model;
 

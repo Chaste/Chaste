@@ -120,7 +120,7 @@ public :
     double VariableSpringConstantMultiplicationFactor(unsigned nodeAGlobalIndex,
                                                       unsigned nodeBGlobalIndex,
                                                       AbstractCellPopulation<ELEMENT_DIM,SPACE_DIM>& rCellPopulation,
-                                                      bool isCloserThanRestLength);
+                                                      bool isCloserThanRestLength) override;
 
     /**
      * @return #mHomotypicLabelledSpringConstantMultiplier.
@@ -151,7 +151,7 @@ public :
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

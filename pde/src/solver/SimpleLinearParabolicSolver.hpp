@@ -69,13 +69,13 @@ protected:
      * @param rGradU The gradient of the unknown as a matrix, rGradU(i,j) = d(u_i)/d(X_j)
      * @param pElement Pointer to the element
      */
-    virtual c_matrix<double, 1*(ELEMENT_DIM+1), 1*(ELEMENT_DIM+1)> ComputeMatrixTerm(
+    c_matrix<double, 1*(ELEMENT_DIM+1), 1*(ELEMENT_DIM+1)> ComputeMatrixTerm(
         c_vector<double, ELEMENT_DIM+1>& rPhi,
         c_matrix<double, SPACE_DIM, ELEMENT_DIM+1>& rGradPhi,
         ChastePoint<SPACE_DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double,1,SPACE_DIM>& rGradU,
-        Element<ELEMENT_DIM,SPACE_DIM>* pElement);
+        Element<ELEMENT_DIM,SPACE_DIM>* pElement) override;
 
     /**
      * @return the term to be added to the element stiffness vector - see AbstractFeVolumeIntegralAssembler
@@ -87,13 +87,13 @@ protected:
      * @param rGradU The gradient of the unknown as a matrix, rGradU(i,j) = d(u_i)/d(X_j)
      * @param pElement Pointer to the element
      */
-    virtual c_vector<double,1*(ELEMENT_DIM+1)> ComputeVectorTerm(
+    c_vector<double,1*(ELEMENT_DIM+1)> ComputeVectorTerm(
         c_vector<double, ELEMENT_DIM+1>& rPhi,
         c_matrix<double, SPACE_DIM, ELEMENT_DIM+1>& rGradPhi,
         ChastePoint<SPACE_DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double,1,SPACE_DIM>& rGradU,
-        Element<ELEMENT_DIM,SPACE_DIM>* pElement);
+        Element<ELEMENT_DIM,SPACE_DIM>* pElement) override;
 
 
     // Note: does not have to provide a ComputeVectorSurfaceTerm for surface integrals,
@@ -107,7 +107,7 @@ protected:
      *  @param computeMatrix Whether to compute the LHS matrix of the linear system
      *   (mainly for dynamic solves).
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         this->SetupGivenLinearSystem(currentSolution, computeMatrix, this->mpLinearSystem);
     }

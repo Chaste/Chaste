@@ -133,7 +133,7 @@ public:
      *
      * @param rVariableName
      */
-    std::vector<double> GetValues(const std::string& rVariableName);
+    std::vector<double> GetValues(const std::string& rVariableName) override;
 
     /**
      * @return the entries for a given variable with fixed dimension.
@@ -141,7 +141,7 @@ public:
      * @param rVariableName
      * @param fixedDimension
      */
-    std::vector<double> GetValues(const std::string& rVariableName, int fixedDimension);
+    std::vector<double> GetValues(const std::string& rVariableName, int fixedDimension) override;
 
     /**
      * @return the entries for a given variable with unlimited dimension.

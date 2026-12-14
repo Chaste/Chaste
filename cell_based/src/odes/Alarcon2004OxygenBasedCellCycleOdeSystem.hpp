@@ -134,7 +134,7 @@ public:
     /**
      * Destructor.
      */
-    ~Alarcon2004OxygenBasedCellCycleOdeSystem();
+    ~Alarcon2004OxygenBasedCellCycleOdeSystem() override;
 
     /**
      * Initialise parameter values.
@@ -151,7 +151,7 @@ public:
      * @param rY value of the solution vector used to evaluate the RHS.
      * @param rDY filled in with the resulting derivatives (using Alarcons et al. (2004) system of equations).
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 
     /**
      * Calculate whether the conditions for the cell cycle to finish have been met.
@@ -161,7 +161,7 @@ public:
      *
      * @return whether or not stopping conditions have been met
      */
-    bool CalculateStoppingEvent(double time, const std::vector<double>& rY);
+    bool CalculateStoppingEvent(double time, const std::vector<double>& rY) override;
 
     /**
      * Set #mIsLabelled.

@@ -77,7 +77,7 @@ private:
     /**
      * Append footers to output files.
      */
-    void WriteFilesFooter();
+    void WriteFilesFooter() override;
 
     /**
      * @return the mode to use when opening files.
@@ -90,12 +90,12 @@ protected:
     /**
      * Create output files and add headers.
      */
-    void CreateFilesWithHeaders();
+    void CreateFilesWithHeaders() override;
 
     /**
      * Append local mesh data to output files.
      */
-    void AppendLocalDataToFiles();
+    void AppendLocalDataToFiles() override;
 
 public:
 
@@ -115,12 +115,12 @@ public:
     /**
      * Write mesh data to files.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 
     /**
      * Destructor.
      */
-    virtual ~MeshalyzerMeshWriter();
+    ~MeshalyzerMeshWriter() override;
 };
 
 #endif //_MESHALYZERMESHWRITER_HPP_

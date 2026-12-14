@@ -75,7 +75,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         unsigned node_index = pNode->GetIndex();
         if (node_index==0)
@@ -106,7 +106,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -121,7 +121,7 @@ public:
     }
 
     AbstractCardiacCell* CreatePurkinjeCellForTissueNode(Node<2>* pNode,
-                                                         AbstractCardiacCellInterface* pCardiacCell)
+                                                         AbstractCardiacCellInterface* pCardiacCell) override
     {
         return new CellDiFrancescoNoble1985FromCellML(mpSolver, mpZeroStimulus);
     }

@@ -49,7 +49,7 @@ public:
      * set low, so that it won't need to be altered again.  We are assuming
      * that the convergence criterion will be met before PdeTimeStep<OdeTimeStep.
      */
-    void SetInitialConvergenceParameters()
+    void SetInitialConvergenceParameters() override
     {
         this->PdeTimeStep = 0.04;
         this->OdeTimeStep = 0.0025;
@@ -58,7 +58,7 @@ public:
     /**
      * Each new run has the #PdeTimeStep halved.
      */
-    void UpdateConvergenceParameters()
+    void UpdateConvergenceParameters() override
     {
         this->PdeTimeStep *= 0.5;
     }
@@ -66,14 +66,14 @@ public:
      * @return true to give up convergence when the PdeTimeStep>=OdeTimeStep requirement is violated.
      * This gives us the option to run with various (reasonable) OdeTimeStep parameters.
      */
-    bool GiveUpConvergence()
+    bool GiveUpConvergence() override
     {
         return (this->PdeTimeStep<this->OdeTimeStep);
     }
     /**
      * @return the #PdeTimeStep as abcissa
      */
-    double Abscissa()
+    double Abscissa() override
     {
         return this->PdeTimeStep;
     }

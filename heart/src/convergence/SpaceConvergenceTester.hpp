@@ -51,7 +51,7 @@ public:
     /**
      * The intial mesh is mesh 0 which has a space-step of 0.05cm on a 0.2cm mesh
      */
-    void SetInitialConvergenceParameters()
+    void SetInitialConvergenceParameters() override
     {
         this->MeshNum=0;
     }
@@ -59,7 +59,7 @@ public:
      * Each new run has an increased the mesh number. This halves the space step and increased
      * the complexity of the simulation by 2^DIM
      */
-    void UpdateConvergenceParameters()
+    void UpdateConvergenceParameters() override
     {
         this->MeshNum++;
 
@@ -68,7 +68,7 @@ public:
      * @return true to give up convergence when the number of unknowns becomes too high (either
      * from memory or CPU perspective).
      */
-    bool GiveUpConvergence()
+    bool GiveUpConvergence() override
     {
         switch(DIM)
         {
@@ -96,7 +96,7 @@ public:
     /**
      * @return the typical step size as the abcissa.
      */
-    double Abscissa()
+    double Abscissa() override
     {
         unsigned mesh_size = SmallPow(2u, this->MeshNum+2); // number of elements in each dimension
         return this->mMeshWidth/(double) mesh_size;

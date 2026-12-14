@@ -76,7 +76,7 @@ public:
     /**
      * Virtual destructor
      */
-    virtual ~Exception() = default;
+    ~Exception() override = default;
 
     /**
      * Get the message associated with the exception with file and line number
@@ -129,7 +129,7 @@ public:
      *
      * @return A pointer to a null-terminated character sequence.
      */
-    virtual const char* what() const noexcept override;
+    const char* what() const noexcept override;
 
 protected:
     /**

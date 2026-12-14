@@ -99,13 +99,13 @@ public:
     /** Destructor
      *  destroys the linear system
      */
-    ~MatrixVentilationProblem();
+    ~MatrixVentilationProblem() override;
 
     /**
      * Tells the solver that the supplied mesh has units in milli metres rather than metres.
      * Overridden so we can scale other quantities in subclasses when working in SI units.
      */
-    void SetMeshInMilliMetres();
+    void SetMeshInMilliMetres() override;
 
     /**
      * Sets a Dirichlet pressure boundary condition for a given node.
@@ -116,7 +116,7 @@ public:
      * @param rNode The node to set the boundary condition for
      * @param pressure The pressure boundary condition in Pascals
      */
-    void SetPressureAtBoundaryNode(const Node<3>& rNode, double pressure);
+    void SetPressureAtBoundaryNode(const Node<3>& rNode, double pressure) override;
 
     /**
      * Gets the most recent flux at the outflow/outlet (mouth)
@@ -133,7 +133,7 @@ public:
      * @param rNode The node to set the boundary condition for
      * @param flux The flux boundary condition in (m^3)/s
      */
-    void SetFluxAtBoundaryNode(const Node<3>& rNode, double flux);
+    void SetFluxAtBoundaryNode(const Node<3>& rNode, double flux) override;
 
     /** Assemble the linear system by writing in
      *  * flux balance at the nodes
@@ -141,7 +141,7 @@ public:
      *
      *  Solve the linear system
      */
-    void Solve();
+    void Solve() override;
 
 
     /**
@@ -152,7 +152,7 @@ public:
      * @param rFluxesOnEdges The component of the mSolution Vec which represents fluxes (this vector is resized)
      * @param rPressuresOnNodes The component of the mSolution Vec which represents pressures (this vector is resized)
      */
-    void GetSolutionAsFluxesAndPressures(std::vector<double>& rFluxesOnEdges, std::vector<double>& rPressuresOnNodes);
+    void GetSolutionAsFluxesAndPressures(std::vector<double>& rFluxesOnEdges, std::vector<double>& rPressuresOnNodes) override;
 };
 
 #endif /* MATRIXVENTILATIONPROBLEM_HPP_ */

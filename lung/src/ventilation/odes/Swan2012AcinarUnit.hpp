@@ -59,14 +59,14 @@ public:
     Swan2012AcinarUnit();
 
     /** Virtual destructor */
-    virtual ~Swan2012AcinarUnit();
+    ~Swan2012AcinarUnit() override;
 
     /**
      * Set the timestep to use for simulating this acinus.
      *
      * @param dt  the timestep
      */
-    void SetTimestep(double dt);
+    void SetTimestep(double dt) override;
 
     /**
      * Simulate this acinar's behaviour between the time interval [tStart, tEnd],
@@ -75,7 +75,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    virtual void SolveAndUpdateState(double tStart, double tEnd);
+    void SolveAndUpdateState(double tStart, double tEnd) override;
 
     /**
      * Simulate this acinar's behaviour between the time interval [tStart, tEnd],
@@ -84,7 +84,7 @@ public:
      * @param tStart The starting time
      * @param tEnd The ending time
      */
-    virtual void ComputeExceptFlow(double tStart, double tEnd);
+    void ComputeExceptFlow(double tStart, double tEnd) override;
 
     /**
      * Update the flow to the acinus across a time interval.
@@ -94,54 +94,54 @@ public:
      * @param tStart The starting time
      * @param tEnd The ending time
      */
-    virtual void UpdateFlow(double tStart, double tEnd);
+    void UpdateFlow(double tStart, double tEnd) override;
 
 
     /** Set the air flow
      * @param flow  new value
      */
-    void SetFlow(double flow);
+    void SetFlow(double flow) override;
 
     /**
      * @return the current value of the airflow, as given
      * in our state variable vector.
      */
-    double GetFlow();
+    double GetFlow() override;
 
     /** Set the air pressure
      * @param pressure new value
      */
-    void SetAirwayPressure(double pressure);
+    void SetAirwayPressure(double pressure) override;
 
     /** Return the airway pressure
      * @return Airway pressure
      */
-    double GetAirwayPressure();
+    double GetAirwayPressure() override;
 
     /** Set the pleural pressure
      * @param pressure new value
      */
-    void SetPleuralPressure(double pressure);
+    void SetPleuralPressure(double pressure) override;
 
     /** Set the resistance of the terminal bronchiole entering the acinar unit
      * @param raw new value
      */
-    void SetTerminalBronchioleResistance(double raw);
+    void SetTerminalBronchioleResistance(double raw) override;
 
     /**
      * @return the current stretch ratio of the acinus
      */
-    double GetStretchRatio();
+    double GetStretchRatio() override;
 
     /**
      * @param lambda The new stretch ratio
      */
-    void SetStretchRatio(double lambda);
+    void SetStretchRatio(double lambda) override;
 
     /**
      * @return the current volume of the acinus
      */
-    double GetVolume();
+    double GetVolume() override;
 
     /**
      * @param v0 The undeformed volume

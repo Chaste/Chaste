@@ -150,7 +150,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractFeAssemblerCommon()
+    ~AbstractFeAssemblerCommon() override
     {
     }
 };

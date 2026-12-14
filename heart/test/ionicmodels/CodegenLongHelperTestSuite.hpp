@@ -263,7 +263,7 @@ protected:
         return special_treatment_models;
     }
 
-    void setUp()
+    void setUp() override
     {
         AddAllModels(models);
         AddEasyModels(easy_models);

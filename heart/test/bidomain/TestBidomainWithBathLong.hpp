@@ -63,7 +63,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         // paranoia - check this is really a tissue node
         assert(HeartRegionCode::IsRegionTissue( pNode->GetRegion() ));

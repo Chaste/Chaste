@@ -78,7 +78,7 @@ public:
      * @return a newly created new cell.
      * @param pNode  pointer to Node object for cell.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         // paranoia - check this is really a tissue node
         assert(HeartRegionCode::IsRegionTissue( pNode->GetRegion() ));

@@ -81,14 +81,14 @@ public:
     /**
      * Destructor.
      */
-    virtual ~NoNumericalMethod();
+    ~NoNumericalMethod() override;
 
     /**
      * Overridden DelegatesToPopulation() method.
      *
      * @return true
      */
-    virtual bool DelegatesToPopulation();
+    bool DelegatesToPopulation() override;
 
     /**
      * Overridden SetUseAdaptiveTimestep() method.
@@ -100,7 +100,7 @@ public:
      *
      * @param useAdaptiveTimestep whether to use an adaptive time step
      */
-    virtual void SetUseAdaptiveTimestep(bool useAdaptiveTimestep);
+    void SetUseAdaptiveTimestep(bool useAdaptiveTimestep) override;
 
     /**
      * Overridden UpdateAllNodePositions() method.
@@ -109,14 +109,14 @@ public:
      *
      * @param dt Time step size
      */
-    void UpdateAllNodePositions(double dt);
+    void UpdateAllNodePositions(double dt) override;
 
     /**
      * Overridden OutputNumericalMethodParameters() method.
      *
      * @param rParamsFile Reference to the parameter output filestream
      */
-    virtual void OutputNumericalMethodParameters(out_stream& rParamsFile);
+    void OutputNumericalMethodParameters(out_stream& rParamsFile) override;
 };
 
 // Serialization for Boost >= 1.36

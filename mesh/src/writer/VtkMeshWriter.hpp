@@ -123,7 +123,7 @@ public:
     /**
      * Write mesh data to files.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 
 
     /**
@@ -212,7 +212,7 @@ public:
      * \todo #1322 Mesh should really be const!
      */
     void WriteFilesUsingMesh(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>& rMesh,
-                                     bool keepOriginalElementIndexing=true);
+                                     bool keepOriginalElementIndexing=true) override;
 
     /**
      * Specify whether the next call to MakeVtkMesh() - which is called when writing with WriteFiles()-
@@ -237,7 +237,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~VtkMeshWriter();
+    ~VtkMeshWriter() override;
 };
 
 #endif /*VTKMESHWRITER_HPP_*/

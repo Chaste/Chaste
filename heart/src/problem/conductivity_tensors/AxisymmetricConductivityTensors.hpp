@@ -53,7 +53,7 @@ public:
      *  Sets constant conductivities for all the elements of the mesh.
      *  @param constantConductivities Longitudinal, Transverse (y axis) and Normal conductivity (z axis)
      */
-     void SetConstantConductivities(c_vector<double, 3> constantConductivities);
+     void SetConstantConductivities(c_vector<double, 3> constantConductivities) override;
 
     /**
      * Set up the tensors.
@@ -62,7 +62,7 @@ public:
      * @param pMesh a pointer to the mesh on which these tensors are to be used
      *
      */
-    void Init(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM> *pMesh);
+    void Init(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM> *pMesh) override;
 };
 
 

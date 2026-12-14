@@ -86,7 +86,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ApoptoticCellProperty();
+    ~ApoptoticCellProperty() override;
 
     /**
      * @return #mColour.

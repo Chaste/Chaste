@@ -59,7 +59,7 @@ public:
     {
     }
 
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -74,7 +74,7 @@ public:
     }
 
     AbstractCardiacCellInterface* CreatePurkinjeCellForTissueNode(Node<2>* pNode,
-                                                                  AbstractCardiacCellInterface* pCardiacCell)
+                                                                  AbstractCardiacCellInterface* pCardiacCell) override
     {
         return new CellDiFrancescoNoble1985FromCellML(mpSolver, mpZeroStimulus);
     }

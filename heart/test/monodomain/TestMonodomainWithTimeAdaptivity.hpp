@@ -59,7 +59,7 @@ class FixedTimeAdaptivityController : public AbstractTimeAdaptivityController
 private:
     double mThresholdTime;
 
-    double ComputeTimeStep(double currentTime, Vec currentSolution)
+    double ComputeTimeStep(double currentTime, Vec currentSolution) override
     {
         if (currentTime < mThresholdTime)
         {

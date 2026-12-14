@@ -183,27 +183,27 @@ public:
     /**
      * Destructor.
      */
-    virtual ~MutableMesh();
+    ~MutableMesh() override;
 
     /**
      * Clear all the data in the mesh.
      */
-    void Clear();
+    void Clear() override;
 
     /**
      * @return the number of nodes that are actually in use.
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of elements that are actually in use.
      */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /**
      * @return the number of boundary elements that are actually in use.
      */
-    unsigned GetNumBoundaryElements() const;
+    unsigned GetNumBoundaryElements() const override;
 
     /// \todo should unsigned GetNumBoundaryNodes() be overloaded too??
 

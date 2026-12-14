@@ -103,7 +103,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~StokesFlowSolver();
+    ~StokesFlowSolver() override;
 
     /**
      * Solve the system.
@@ -123,7 +123,7 @@ public:
      * @return the flow.
      * Note: return_value[i](j) = u_j for node i.
      */
-    std::vector<c_vector<double,DIM> >& rGetSpatialSolution();
+    std::vector<c_vector<double,DIM> >& rGetSpatialSolution() override;
 
     /**
      * @return the flow. Note: return_value[i](j) = u_j for node i. Just

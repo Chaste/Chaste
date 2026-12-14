@@ -152,7 +152,7 @@ public:
     /**
      * Destructor just calls Close.
      */
-    ~Hdf5DataReader();
+    ~Hdf5DataReader() override;
 };
 
 #endif /*HDF5DATAREADER_HPP_*/

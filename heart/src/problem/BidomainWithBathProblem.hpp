@@ -83,7 +83,7 @@ public:
     /**
      * Destructor
      */
-     ~BidomainWithBathProblem();
+     ~BidomainWithBathProblem() override;
 };
 
 #include "SerializationExportWrapper.hpp" // Must be last

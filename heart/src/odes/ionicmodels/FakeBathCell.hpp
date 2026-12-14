@@ -81,7 +81,7 @@ public:
     /**
      * Destructor; does nothing.
      */
-    ~FakeBathCell();
+    ~FakeBathCell() override;
 
     /**
      * This method is pure in a base class, so we need it, but we never use it.
@@ -91,7 +91,7 @@ public:
      * @param rY  unused
      * @param rDY  unused
      */
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override;
 
     /**
      * Fake cells have no transmembrane currents, so this method always returns 0.
@@ -99,7 +99,7 @@ public:
      * @param pStateVariables  unused
      * @return zero
      */
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL);
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override;
 
     /**
      * There isn't really a cell here, so we override this method to do nothing.
@@ -107,7 +107,7 @@ public:
      * @param tStart  unused
      * @param tEnd  unused
      */
-    void ComputeExceptVoltage(double tStart, double tEnd);
+    void ComputeExceptVoltage(double tStart, double tEnd) override;
 
     /**
      * There is really no calcium here, so we override this method to return a dummy value (0)
@@ -115,7 +115,7 @@ public:
      *
      * @return always zero
      */
-    double GetIntracellularCalciumConcentration();
+    double GetIntracellularCalciumConcentration() override;
 };
 
 

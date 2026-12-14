@@ -112,7 +112,7 @@ public:
      * @param time  time at which to return the stimulus
      * @return  Magnitude of stimulus at time 'time'.
      */
-     double GetStimulus(double time);
+     double GetStimulus(double time) override;
 
      /**
       * Allows us to move to the 'next' S2 frequency.

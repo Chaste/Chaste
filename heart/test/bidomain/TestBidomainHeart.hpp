@@ -60,7 +60,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         // Stimulate the apex
         if (pNode->rGetLocation()[0] > 0.94)

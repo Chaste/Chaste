@@ -96,7 +96,7 @@ public:
                                           double                 pressure,
                                           c_matrix<double,2,2>&  rT,
                                           FourthOrderTensor<2,2,2,2>&  rDTdE,
-                                          bool                   computeDTdE);
+                                          bool                   computeDTdE) override;
 
     /**
      * @return  mA.
@@ -111,7 +111,7 @@ public:
     /**
      * @return the pressure corresponding to E=0, i.e. C=identity.
      */
-    double GetZeroStrainPressure();
+    double GetZeroStrainPressure() override;
 };
 
 #endif /* SCHMIDCOSTAEXPONENTIALLAW2D_HPP_*/

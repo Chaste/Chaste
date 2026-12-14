@@ -71,7 +71,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractUpdateRule();
+    ~AbstractUpdateRule() override;
 
     /**
      * Output update rule to file. Call OutputUpdateRuleParameters() to output

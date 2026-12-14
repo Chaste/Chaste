@@ -93,7 +93,7 @@ public:
     /**
      * Destructor.
      */
-    ~DiffusionCaUpdateRule();
+    ~DiffusionCaUpdateRule() override;
 
     /**
      * Calculate the probability of a given move.
@@ -113,7 +113,7 @@ public:
                                CaBasedCellPopulation<DIM>& rCellPopulation,
                                double dt,
                                double deltaX,
-                               CellPtr cell);
+                               CellPtr cell) override;
 
     /**
       * @return mDiffusionParameter
@@ -132,7 +132,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

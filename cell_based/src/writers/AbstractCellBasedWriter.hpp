@@ -83,7 +83,7 @@ public:
     /**
      * Virtual destructor.
      */
-    virtual ~AbstractCellBasedWriter();
+    ~AbstractCellBasedWriter() override;
 
     /**
      * Close mpOutStream.

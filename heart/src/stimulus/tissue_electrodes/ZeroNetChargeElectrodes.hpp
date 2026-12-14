@@ -85,12 +85,12 @@ public:
      *
      * @param pNode the node for which to create the stimulus
      */
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<DIM>* pNode);
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<DIM>* pNode) override;
 
     /**
      * Destructor
      */
-    ~ZeroNetChargeElectrodes();
+    ~ZeroNetChargeElectrodes() override;
 };
 
 #endif /*ZERONETCHARGEELECTRODES_HPP_*/

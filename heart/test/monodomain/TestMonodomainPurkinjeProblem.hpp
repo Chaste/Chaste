@@ -66,7 +66,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -99,7 +99,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -114,7 +114,7 @@ public:
     }
 
     AbstractCardiacCell* CreatePurkinjeCellForTissueNode(Node<2>* pNode,
-                                                         AbstractCardiacCellInterface* pCardiacCell)
+                                                         AbstractCardiacCellInterface* pCardiacCell) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -153,13 +153,13 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpZeroStimulus);
     }
 
     AbstractCardiacCell* CreatePurkinjeCellForTissueNode(Node<2>* pNode,
-                                                         AbstractCardiacCellInterface* pCardiacCell)
+                                                         AbstractCardiacCellInterface* pCardiacCell) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -210,13 +210,13 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpZeroStimulus);
     }
 
     AbstractCardiacCell* CreatePurkinjeCellForTissueNode(Node<2>* pNode,
-                                                         AbstractCardiacCellInterface* pCardiacCell)
+                                                         AbstractCardiacCellInterface* pCardiacCell) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 

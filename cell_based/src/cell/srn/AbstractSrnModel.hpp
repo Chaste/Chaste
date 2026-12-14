@@ -141,7 +141,7 @@ public:
      * does not delete mpCell. Instead, the cell takes responsibility for deleting
      * the SRN model when it is destroyed.
      */
-    virtual ~AbstractSrnModel();
+    ~AbstractSrnModel() override;
 
     /**
      * Gives the SRN model a pointer to its host cell.

@@ -65,7 +65,7 @@ public:
      *
      * @return true (by CxxTest convention)
      */
-    bool setUpWorld()
+    bool setUpWorld() override
     {
         PetscSetupUtils::CommonSetup();
 
@@ -92,7 +92,7 @@ public:
      * Clean up PETSc on the master process after running tests.
      * @return true (by CxxTest convention)
      */
-    bool tearDownWorld()
+    bool tearDownWorld() override
     {
         // Remind PETSc there were originally more processes so MPI is finalized properly.
         PETSC_COMM_WORLD = MPI_COMM_WORLD;

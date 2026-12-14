@@ -75,14 +75,14 @@ private:
      * This carries out the work for UpdateCellProliferativeType();
      * But does not check the current time so it can be used by the initialise method.
      */
-    void ChangeCellProliferativeTypeDueToCurrentBetaCateninLevel();
+    void ChangeCellProliferativeTypeDueToCurrentBetaCateninLevel() override;
 
     /**
      * Adjust any ODE parameters needed before solving until currentTime.
      *
      * @param currentTime  the time up to which the system will be solved.
      */
-    void AdjustOdeParameters(double currentTime);
+    void AdjustOdeParameters(double currentTime) override;
 
 protected:
 
@@ -115,7 +115,7 @@ public:
      *
      * In this case we set up a new ODE system for a daughter cell.
      */
-    void Initialise();
+    void Initialise() override;
 
     /**
      * @return the level of membrane bound beta-catenin. To be used in cell-cell adhesion calculations.
@@ -149,7 +149,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 CLASS_IS_ABSTRACT(AbstractVanLeeuwen2009WntSwatCellCycleModel)

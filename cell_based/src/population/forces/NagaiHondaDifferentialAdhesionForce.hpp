@@ -108,7 +108,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~NagaiHondaDifferentialAdhesionForce();
+    ~NagaiHondaDifferentialAdhesionForce() override;
 
     /**
      * Overridden GetAdhesionParameter() method.
@@ -122,7 +122,7 @@ public:
      *
      * @return the adhesion parameter for this edge.
      */
-    virtual double GetAdhesionParameter(Node<DIM>* pNodeA, Node<DIM>* pNodeB, VertexBasedCellPopulation<DIM>& rVertexCellPopulation);
+    double GetAdhesionParameter(Node<DIM>* pNodeA, Node<DIM>* pNodeB, VertexBasedCellPopulation<DIM>& rVertexCellPopulation) override;
 
     /**
      * @return mNagaiHondaLabelledCellCellAdhesionEnergyParameter
@@ -165,7 +165,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

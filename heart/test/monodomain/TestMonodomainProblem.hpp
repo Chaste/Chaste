@@ -84,7 +84,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         ChastePoint<2> location = pNode->GetPoint();
 
@@ -99,7 +99,7 @@ public:
         }
     }
 
-    void FinaliseCellCreation(std::vector<AbstractCardiacCellInterface*>* pCellsDistributed, unsigned lo, unsigned hi)
+    void FinaliseCellCreation(std::vector<AbstractCardiacCellInterface*>* pCellsDistributed, unsigned lo, unsigned hi) override
     {
         unsigned found_middle_point_reduced;
         MPI_Allreduce(&mFoundMiddlePoint, &found_middle_point_reduced, 1, MPI_UNSIGNED, MPI_SUM, PETSC_COMM_WORLD);
@@ -121,7 +121,7 @@ public:
     {
     }
 
-    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         AbstractCvodeCell* p_cell;
         boost::shared_ptr<AbstractIvpOdeSolver> p_empty_solver;
@@ -150,7 +150,7 @@ private:
     std::vector<double> mVoltageReplicated1d2ms; ///<Used to test differences between tests
 
 public:
-    void setUp()
+    void setUp() override
     {
         HeartConfig::Reset();
     }

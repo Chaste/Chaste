@@ -83,7 +83,7 @@ public:
     /**
      * Default destructor.
      */
-    virtual ~FixedModifier()
+    ~FixedModifier() override
     {
     }
 
@@ -94,7 +94,7 @@ public:
      * @param time  the current simulation time
      * @return  the fixed value (ignores inputs)
      */
-    virtual double Calc(double param, double time);
+    double Calc(double param, double time) override;
 };
 
 #include "SerializationExportWrapper.hpp"

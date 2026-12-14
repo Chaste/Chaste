@@ -139,7 +139,7 @@ protected:
      *  there are any.
      *  @return the newly created intial conditions vector
      */
-    Vec CreateInitialCondition();
+    Vec CreateInitialCondition() override;
 
     /**
      * Annotate bath nodes with the correct region code, if a bath is present.
@@ -155,10 +155,10 @@ protected:
     AbstractBidomainSolver<DIM,DIM>* mpSolver;
 
     /** @return a newly created bidomain PDE object */
-    virtual AbstractCardiacTissue<DIM> *CreateCardiacTissue();
+    AbstractCardiacTissue<DIM> *CreateCardiacTissue() override;
 
     /** @return a newly created suitable bidomain solver */
-    virtual AbstractDynamicLinearPdeSolver<DIM,DIM,2>* CreateSolver();
+    AbstractDynamicLinearPdeSolver<DIM,DIM,2>* CreateSolver() override;
 
 public:
     /**
@@ -207,14 +207,14 @@ public:
      *  Print out time and max/min voltage/phi_e values at current time.
      * @param time  current time.
      */
-    void WriteInfo(double time);
+    void WriteInfo(double time) override;
 
     /**
      * Define what variables are written to the primary results file.
      * Adds the extracellular potential.
      * @param extending  whether we are extending an existing results file
      */
-    virtual void DefineWriterColumns(bool extending);
+    void DefineWriterColumns(bool extending) override;
 
     /**
      * Write one timestep of output data to the primary results file.
@@ -223,13 +223,13 @@ public:
      * @param time  the current time
      * @param voltageVec  the solution vector to write
      */
-    virtual void WriteOneStep(double time, Vec voltageVec);
+    void WriteOneStep(double time, Vec voltageVec) override;
 
     /**
      * Performs a series of checks before solving.
      * Checks that a suitable method of resolving the singularity is being used.
      */
-    void PreSolveChecks();
+    void PreSolveChecks() override;
 
     /**
      *  Called at beginning of each time step in the main time-loop in
@@ -238,7 +238,7 @@ public:
      *
      * @param time  the current time
      */
-    void AtBeginningOfTimestep(double time);
+    void AtBeginningOfTimestep(double time) override;
 
     /**
      *  Called at end of each time step in the main time-loop in
@@ -247,7 +247,7 @@ public:
      *
      * @param time  the current time
      */
-    void OnEndOfTimestep(double time);
+    void OnEndOfTimestep(double time) override;
 
     /**
      * Method to fill in a vector of additional stopping times consisting of the times when
@@ -256,7 +256,7 @@ public:
      * @param rAdditionalStoppingTimes reference to vector that will contain the on and off times
      *  for the electrodes
      */
-    void SetUpAdditionalStoppingTimes(std::vector<double>& rAdditionalStoppingTimes);
+    void SetUpAdditionalStoppingTimes(std::vector<double>& rAdditionalStoppingTimes) override;
 
     /**
      * Used when loading a set of archives written by a parallel simulation onto a single process.
@@ -281,13 +281,13 @@ public:
     /**
      * @return whether this is a bidomain problem with bath or not
      */
-    bool GetHasBath();
+    bool GetHasBath() override;
 
     /**
      *  Set an electrode object (which provides boundary conditions). Only
      *  valid if there is a bath.
      */
-    void SetElectrodes();
+    void SetElectrodes() override;
 };
 
 #include "SerializationExportWrapper.hpp" // Must be last

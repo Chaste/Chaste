@@ -86,7 +86,7 @@ public:
     /**
      * Empty destructor.
      */
-    virtual ~AbstractImmersedBoundaryDivisionRule();
+    ~AbstractImmersedBoundaryDivisionRule() override;
 
     /**
      * Return the vector that will divide the two halves of the existing cell

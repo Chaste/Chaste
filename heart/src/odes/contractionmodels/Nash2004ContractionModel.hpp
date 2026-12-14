@@ -84,7 +84,7 @@ public:
      *  @param rY 1D vector containing Ta
      *  @param rDY 1D vector in which dTa/dt is set
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override
     {
         double epsilon = (mScaledVoltage < 0.05 ? e0ByT0 : 10*e0ByT0);
         rDY[0] = epsilon * (kTa*mScaledVoltage - rY[0]);
@@ -94,7 +94,7 @@ public:
      *  Set the input parameters. Only the voltage is used
      *  @param rInputParameters reference to the input parameters
      */
-    void SetInputParameters(ContractionModelInputParameters& rInputParameters)
+    void SetInputParameters(ContractionModelInputParameters& rInputParameters) override
     {
         assert(rInputParameters.voltage != DOUBLE_UNSET);
         mScaledVoltage = (rInputParameters.voltage+85)/125;
@@ -105,14 +105,14 @@ public:
      *  @param stretch stretch
      *  @param stretchRate stretch rate
      */
-    void SetStretchAndStretchRate(double stretch, double stretchRate)
+    void SetStretchAndStretchRate(double stretch, double stretchRate) override
     {
     }
 
     /**
      *  @return the current active tension
      */
-    double GetActiveTension()
+    double GetActiveTension() override
     {
         return rGetStateVariables()[0];
     }
@@ -121,7 +121,7 @@ public:
      *  @return the active tension corresponding to the temporary stored state variables
      *  produced by calling RunDoNotUpdate (and before calling UpdateStateVariables())
      */
-    double GetNextActiveTension()
+    double GetNextActiveTension() override
     {
         return mTemporaryStateVariables[0];
     }
@@ -130,7 +130,7 @@ public:
     /**
      *  @return whether model is stretch-independent
      */
-    bool IsStretchDependent()
+    bool IsStretchDependent() override
     {
         return false;
     }
@@ -138,7 +138,7 @@ public:
     /**
      *  @return whether model is stretch-rate-independent
      */
-    bool IsStretchRateDependent()
+    bool IsStretchRateDependent() override
     {
         return false;
     }

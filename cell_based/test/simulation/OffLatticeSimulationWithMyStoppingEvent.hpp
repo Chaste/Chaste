@@ -46,7 +46,7 @@ class OffLatticeSimulationWithMyStoppingEvent : public OffLatticeSimulation<2>
 {
 private:
     /** Define a stopping event which says stop if t>3.14 */
-    bool StoppingEventHasOccurred();
+    bool StoppingEventHasOccurred() override;
 
 public:
     OffLatticeSimulationWithMyStoppingEvent(AbstractCellPopulation<2>& rCellPopulation);

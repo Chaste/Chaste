@@ -66,7 +66,7 @@ public:
      *  Set the input parameters (none of which are used in this model)
      *  @param rInputParameters Structure containing voltage, [Ca]_i.
      */
-    void SetInputParameters(ContractionModelInputParameters& rInputParameters)
+    void SetInputParameters(ContractionModelInputParameters& rInputParameters) override
     {
     }
 
@@ -75,7 +75,7 @@ public:
      *  @param stretch stretch in the fibre direction
      *  @param stretchRate rate of change of stretch in the fibre direction (not used in this model).
      */
-    void SetStretchAndStretchRate(double stretch, double stretchRate)
+    void SetStretchAndStretchRate(double stretch, double stretchRate) override
     {
     }
 
@@ -84,7 +84,7 @@ public:
      *  @return the active tension given the current stretch and time
      *  It will return the same value
      */
-    double GetActiveTension()
+    double GetActiveTension() override
     {
         return mConstantActiveTension;
     }
@@ -92,7 +92,7 @@ public:
     /**
      *  @return whether model is stretch-rate-independent
      */
-    bool IsStretchDependent()
+    bool IsStretchDependent() override
     {
         return false;
     }
@@ -100,7 +100,7 @@ public:
     /**
      *  @return whether model is stretch-rate-independent
      */
-    bool IsStretchRateDependent()
+    bool IsStretchRateDependent() override
     {
         return false;
     }

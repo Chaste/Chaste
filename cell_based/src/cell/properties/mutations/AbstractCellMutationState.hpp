@@ -97,7 +97,7 @@ public:
     /**
      * Virtual destructor, to make this class polymorphic.
      */
-    virtual ~AbstractCellMutationState();
+    ~AbstractCellMutationState() override;
 
     /**
      * @return #mColour.

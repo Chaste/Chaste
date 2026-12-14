@@ -288,7 +288,7 @@ public:
      *
      * This frees the cell population if it was created by de-serialization.
      */
-    virtual ~AbstractCellBasedSimulation();
+    ~AbstractCellBasedSimulation() override;
 
     /**
      * Get a node's location (ONLY FOR TESTING).

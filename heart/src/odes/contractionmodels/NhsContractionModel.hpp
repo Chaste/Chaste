@@ -168,14 +168,14 @@ public :
      * @param lambda  current stretch
      * @param dlambdaDt  current stretch rate
      */
-    void SetStretchAndStretchRate(double lambda, double dlambdaDt);
+    void SetStretchAndStretchRate(double lambda, double dlambdaDt) override;
 
     /**
      *  Set the current intracellular calcium concentration
      *
      *  @param rInputParameters input parameters (calcium, voltage, time, of which only calcium is used)
      */
-    void SetInputParameters(ContractionModelInputParameters& rInputParameters);
+    void SetInputParameters(ContractionModelInputParameters& rInputParameters) override;
 
     /**
      *  Directly set the intracellular calcium concentration.
@@ -196,19 +196,19 @@ public :
      * @param rY  current values of the state variables
      * @param rDY  to be filled in with derivatives
      */
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override;
 
     /**
      *  @return the active tension, which is a function of the constants and current state variables. KILOPASCALS
      */
-    double GetActiveTension();
+    double GetActiveTension() override;
 
     /**
      *  @return GetNextActiveTension() normally returns the active tension corresponding to the state variables
      *  that have been computed in RunDoNotUpdate. However, this only applies to when an implicit cardiac
      *  mechanics solver is used, in which case the NhsModelWithBackwardSolver should be used.
      */
-    double GetNextActiveTension()
+    double GetNextActiveTension() override
     {
         EXCEPTION("If using this in an 'explicit manner' call UpdateStateVariables() and then GetActiveTension(), otherwise use NhsModelWithBackwardSolver");
     }
@@ -216,7 +216,7 @@ public :
    /**
     *  @return whether model is stretch-dependent
     */
-    bool IsStretchDependent()
+    bool IsStretchDependent() override
     {
         return true;
     }
@@ -224,7 +224,7 @@ public :
    /**
     *  @return whether model is stretch-rate-dependent
     */
-    bool IsStretchRateDependent()
+    bool IsStretchRateDependent() override
     {
         return true;
     }

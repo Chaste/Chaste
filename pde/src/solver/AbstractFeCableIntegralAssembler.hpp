@@ -89,7 +89,7 @@ protected:
      * AssembleMatrix() or AssembleVector() which set mAssembleMatrix, mAssembleVector
      * accordingly.
      */
-    void DoAssemble();
+    void DoAssemble() override;
 
     /**
      * @return the matrix to be added to element stiffness matrix
@@ -208,7 +208,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractFeCableIntegralAssembler()
+    ~AbstractFeCableIntegralAssembler() override
     {
         delete mpCableQuadRule;
     }

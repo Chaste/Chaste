@@ -55,7 +55,7 @@ public:
     }
 
 private:
-    void Visit(Element<3,3>* pElement, unsigned localElementIndex, c_vector<double, 3>& rData)
+    void Visit(Element<3,3>* pElement, unsigned localElementIndex, c_vector<double, 3>& rData) override
     {
         rData = pElement->CalculateCentroid();
         //Check for a data invariant
@@ -72,7 +72,7 @@ public:
     }
 
 private:
-    void Visit(Element<3,3>* pElement, unsigned localElementIndex, c_vector<double, 4>& rData)
+    void Visit(Element<3,3>* pElement, unsigned localElementIndex, c_vector<double, 4>& rData) override
     {
         c_vector<double,3> centroid = pElement->CalculateCentroid();
         rData[0] = pElement->GetIndex();
@@ -82,7 +82,7 @@ private:
         }
     }
 
-    void WriteElementOnMaster(const c_vector<double, 4>& rData)
+    void WriteElementOnMaster(const c_vector<double, 4>& rData) override
     {
         //Put square bracket on the first piece of data
         (*mpMasterFile)<<"["<<rData[0]<<"]\t";
@@ -93,7 +93,7 @@ private:
         (*mpMasterFile)<<"\n";
     }
 
-    void WriteHeaderOnMaster()
+    void WriteHeaderOnMaster() override
     {
         *(this->mpMasterFile)<<"This one has indices";
     }

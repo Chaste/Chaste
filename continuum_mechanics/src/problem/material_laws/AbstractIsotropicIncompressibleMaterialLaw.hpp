@@ -134,12 +134,12 @@ public:
                                           double                    pressure,
                                           c_matrix<double,DIM,DIM>& rT,
                                           FourthOrderTensor<DIM,DIM,DIM,DIM>&   rDTdE,
-                                          bool                      computeDTdE);
+                                          bool                      computeDTdE) override;
 
     /**
      * Destructor.
      */
-    virtual ~AbstractIsotropicIncompressibleMaterialLaw();
+    ~AbstractIsotropicIncompressibleMaterialLaw() override;
 
     /**
      *  @return the pressure corresponding to E=0, ie corresponding to C=identity
@@ -148,7 +148,7 @@ public:
      *  this is equal to 2*Get_dW_dI1(3,3) + 4*Get_dW_dI2(3,3) in 3D
      *  and 2*Get_dW_dI1(2,0) in 2D.
      */
-    double GetZeroStrainPressure();
+    double GetZeroStrainPressure() override;
 };
 
 #endif /*ABSTRACTISOTROPICINCOMPRESSIBLEMATERIALLAW_HPP_*/

@@ -92,7 +92,7 @@ public:
     /**
      * Destructor.
      */
-    ~RandomCaSwitchingUpdateRule();
+    ~RandomCaSwitchingUpdateRule() override;
 
     /**
       * Calculate the probability of a given switch. Here this is hust
@@ -110,7 +110,7 @@ public:
                                         unsigned neighbourNodeIndex,
                                         CaBasedCellPopulation<DIM>& rCellPopulation,
                                         double dt,
-                                        double deltaX);
+                                        double deltaX) override;
 
     /**
       * @return mSwitchingParameter
@@ -129,7 +129,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

@@ -73,7 +73,7 @@ protected:
                 ChastePoint<SPACE_DIM> &rX /* not used */,
                 c_vector<double,1> &rU,
                 c_matrix<double, 1, SPACE_DIM> &rGradU /* not used */,
-                Element<ELEM_DIM,SPACE_DIM>* pElement);
+                Element<ELEM_DIM,SPACE_DIM>* pElement) override;
 public:
 
     /**

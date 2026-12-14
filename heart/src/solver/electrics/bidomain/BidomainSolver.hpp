@@ -114,7 +114,7 @@ private:
      *  @param currentSolution Solution at current time
      *  @param computeMatrix Whether to compute the matrix of the linear system
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix);
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override;
 
 public:
     /**
@@ -130,14 +130,14 @@ public:
                    BidomainTissue<SPACE_DIM>* pTissue,
                    BoundaryConditionsContainer<ELEMENT_DIM,SPACE_DIM,2>* pBoundaryConditions);
 
-    ~BidomainSolver();
+    ~BidomainSolver() override;
 
     /** Overloaded InitialiseForSolve() which calls base version but also
      *  initialises mMassMatrix and mVecForConstructingRhs
      *
      *  @param initialSolution initial solution
      */
-    void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 };
 
 

@@ -118,7 +118,7 @@ protected:
      * accordingly. Involves looping over elements, and computing
      * integrals and adding them to the vector or matrix
      */
-    void DoAssemble();
+    void DoAssemble() override;
 
 
     /**
@@ -316,7 +316,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractContinuumMechanicsAssembler()
+    ~AbstractContinuumMechanicsAssembler() override
     {
         delete mpQuadRule;
     }

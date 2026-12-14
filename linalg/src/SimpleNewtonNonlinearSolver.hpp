@@ -63,7 +63,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~SimpleNewtonNonlinearSolver();
+    ~SimpleNewtonNonlinearSolver() override;
 
     /**
      * Solve().
@@ -112,7 +112,7 @@ public:
      * In the same file, but outside this class the functions ComputeResidual and
      * ComputeJacobian must sit, using the input arguments specified above.
      */
-    virtual Vec Solve(PetscErrorCode (*pComputeResidual)(SNES,Vec,Vec,void*),
+    Vec Solve(PetscErrorCode (*pComputeResidual)(SNES,Vec,Vec,void*),
 #if (PETSC_VERSION_MAJOR==3 && PETSC_VERSION_MINOR>=5)
                       PetscErrorCode (*pComputeJacobian)(SNES,Vec,Mat,Mat,void*),
 #else
@@ -120,7 +120,7 @@ public:
 #endif
                       Vec initialGuess,
                       unsigned fill,
-                      void* pContext);
+                      void* pContext) override;
 
     /**
      * Set a tolerance other than the default.

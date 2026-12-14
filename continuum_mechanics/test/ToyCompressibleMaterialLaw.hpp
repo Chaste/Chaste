@@ -54,47 +54,47 @@ private:
 
 public:
 
-    double Get_dW_dI1(double I1, double I2, double I3)
+    double Get_dW_dI1(double I1, double I2, double I3) override
     {
         return mC1;
     }
 
-    double Get_dW_dI2(double I1, double I2, double I3)
+    double Get_dW_dI2(double I1, double I2, double I3) override
     {
         return mC2;
     }
 
-    double Get_dW_dI3(double I1, double I2, double I3)
+    double Get_dW_dI3(double I1, double I2, double I3) override
     {
         return mC3;
     }
 
-    double Get_d2W_dI1(double I1, double I2, double I3)
+    double Get_d2W_dI1(double I1, double I2, double I3) override
     {
         return 0.0;
     }
 
-    double Get_d2W_dI2(double I1, double I2, double I3)
+    double Get_d2W_dI2(double I1, double I2, double I3) override
     {
         return 0.0;
     }
 
-    double Get_d2W_dI3(double I1, double I2, double I3)
+    double Get_d2W_dI3(double I1, double I2, double I3) override
     {
         return 0.0;
     }
 
-    double Get_d2W_dI2I3(double I1, double I2, double I3)
+    double Get_d2W_dI2I3(double I1, double I2, double I3) override
     {
         return 0.0;
     }
 
-    double Get_d2W_dI1I3(double I1, double I2, double I3)
+    double Get_d2W_dI1I3(double I1, double I2, double I3) override
     {
         return 0.0;
     }
 
-    double Get_d2W_dI1I2(double I1, double I2, double I3)
+    double Get_d2W_dI1I2(double I1, double I2, double I3) override
     {
         return 0.0;
     }

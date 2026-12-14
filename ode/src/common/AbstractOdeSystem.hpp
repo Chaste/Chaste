@@ -165,7 +165,7 @@ public:
     /**
      * Virtual destructor since we have virtual methods.
      */
-    virtual ~AbstractOdeSystem();
+    ~AbstractOdeSystem() override;
 
     /**
      * Method to evaluate the derivatives of the system.

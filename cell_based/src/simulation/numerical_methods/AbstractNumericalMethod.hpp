@@ -154,7 +154,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractNumericalMethod();
+    ~AbstractNumericalMethod() override;
 
     /**
      * Sets the pointer to the cell population updated by this method

@@ -134,7 +134,7 @@ private:
      * Information on node ownership comes from the distributed vector factory and
      * an element is "owned" if one or more of its nodes are owned
      */
-    void SetElementOwnerships();
+    void SetElementOwnerships() override;
 
 
 public:
@@ -149,21 +149,21 @@ public:
     /**
      * Destructor.
      */
-    virtual ~DistributedTetrahedralMesh();
+    ~DistributedTetrahedralMesh() override;
 
     /**
      * Specify the node distribution across processes.
      *
      * @param pFactory a factory to use for this mesh
      */
-    void SetDistributedVectorFactory(DistributedVectorFactory* pFactory);
+    void SetDistributedVectorFactory(DistributedVectorFactory* pFactory) override;
 
     /**
      * Construct the mesh using a MeshReader.
      *
      * @param rMeshReader the mesh reader
      */
-    virtual void ConstructFromMeshReader(AbstractMeshReader<ELEMENT_DIM,SPACE_DIM>& rMeshReader);
+    void ConstructFromMeshReader(AbstractMeshReader<ELEMENT_DIM,SPACE_DIM>& rMeshReader) override;
 
     /**
      * @return the number of nodes that are entirely owned by the local process.
@@ -180,28 +180,28 @@ public:
      * @return the number of Elements which are owned by this process (have at least one entirely
      * locally-owned node).
      */
-    unsigned GetNumLocalElements() const;
+    unsigned GetNumLocalElements() const override;
 
     /**
      * @return the number of Boundary Elements which are owned by this process (have at least one entirely
      * locally-owned node).
      */
-    unsigned GetNumLocalBoundaryElements() const;
+    unsigned GetNumLocalBoundaryElements() const override;
 
     /**
      * @return the total number of nodes that are actually in use (globally).
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the total number of nodes that are actually in use (globally).
      */
-    unsigned GetNumAllNodes() const;
+    unsigned GetNumAllNodes() const override;
 
     /**
      * @return the total number of elements that are actually in use (globally).
      */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /**
      * @return the type of mesh partitioning that is being used...
@@ -213,13 +213,13 @@ public:
     /**
      * @return the total number of boundary elements that are actually in use (globally).
      */
-    unsigned GetNumBoundaryElements() const;
+    unsigned GetNumBoundaryElements() const override;
 
     /**
      * Utility method to give the functionality of iterating through the halo nodes of a process
      * @param rHaloIndices  A vector to fill with the global indices of the nodes which are locally halos
      */
-    void GetHaloNodeIndices(std::vector<unsigned>& rHaloIndices) const;
+    void GetHaloNodeIndices(std::vector<unsigned>& rHaloIndices) const override;
 
     /**
      * Set the local region of space to be owned by this process
@@ -242,7 +242,7 @@ public:
      * @return true if process is designated owner
      * @param elementIndex is the global index of the element
      */
-    bool CalculateDesignatedOwnershipOfElement( unsigned elementIndex );
+    bool CalculateDesignatedOwnershipOfElement( unsigned elementIndex ) override;
 
     /**
      * Determine whether or not the current process owns node 0 of this boundary element (tie breaker to determine which process writes
@@ -250,7 +250,7 @@ public:
      * @return true if process is designated owner
      * @param faceIndex is the global index of the face
      */
-    bool CalculateDesignatedOwnershipOfBoundaryElement( unsigned faceIndex );
+    bool CalculateDesignatedOwnershipOfBoundaryElement( unsigned faceIndex ) override;
 
     /**
      * Construct a 1D linear grid on [0,width]
@@ -259,7 +259,7 @@ public:
      *
      * @param width  width of the mesh (in the x-direction)
      */
-     void ConstructLinearMesh(unsigned width);
+     void ConstructLinearMesh(unsigned width) override;
 
     /**
      * Construct a 2D rectangular grid on [0,width]x[0,height].
@@ -274,7 +274,7 @@ public:
      * @param height  height of the mesh (in the y-direction)
      * @param stagger  whether the mesh should 'jumble' up the elements (defaults to true)
      */
-    void ConstructRectangularMesh(unsigned width, unsigned height, bool stagger=true);
+    void ConstructRectangularMesh(unsigned width, unsigned height, bool stagger=true) override;
 
     /**
      * Construct a 3D cuboid grid on [0,width]x[0,height]x[0,depth].
@@ -286,7 +286,7 @@ public:
      * @param height  height of the mesh (in the y-direction)
      * @param depth  depth of the mesh (in the z-direction)
      */
-    void ConstructCuboid(unsigned width, unsigned height, unsigned depth);
+    void ConstructCuboid(unsigned width, unsigned height, unsigned depth) override;
     /**
      * Scale the mesh - uses the parent class for scaling the nodes.  This derived specialisation
      * is for scaling halo nodes.
@@ -295,7 +295,7 @@ public:
      * @param yFactor is the scale in the y-direction (defaults to 1.0)
      * @param zFactor is the scale in the z-direction (defaults to 1.0)
      */
-    virtual void Scale(const double xFactor=1.0, const double yFactor=1.0, const double zFactor=1.0);
+    void Scale(const double xFactor=1.0, const double yFactor=1.0, const double zFactor=1.0) override;
 
     /**
      * @return the local pointer to a node which is
@@ -306,7 +306,7 @@ public:
      *
      * @param index the global index of the node
      */
-    Node<SPACE_DIM>* GetNodeOrHaloNode(unsigned index) const;
+    Node<SPACE_DIM>* GetNodeOrHaloNode(unsigned index) const override;
 
     /**
      * Calculate the bounding box (width extremes for all dimensions of the mesh).
@@ -315,7 +315,7 @@ public:
      * @return The minimum and maximum co-ordinates of any node in each dimension
      *
      */
-    virtual ChasteCuboid<SPACE_DIM> CalculateBoundingBox() const;
+    ChasteCuboid<SPACE_DIM> CalculateBoundingBox() const override;
 
     /** GetNearestNodeIndex iterates through all nodes in the mesh and returns the global index
       * with the smallest distance to the provided point.
@@ -325,7 +325,7 @@ public:
       * @param rTestPoint reference to the point
       * @return node index
       */
-    virtual unsigned GetNearestNodeIndex(const ChastePoint<SPACE_DIM>& rTestPoint);
+    unsigned GetNearestNodeIndex(const ChastePoint<SPACE_DIM>& rTestPoint) override;
 
     /**
      * Computes the minimum and maximum lengths of the edges in the mesh.
@@ -335,7 +335,7 @@ public:
      * @return The minimum and maximum edge lengths in the mesh
      *
      */
-    virtual c_vector<double, 2> CalculateMinMaxEdgeLengths();
+    c_vector<double, 2> CalculateMinMaxEdgeLengths() override;
 
     /**
      * Do a general mesh rotation with a positive determinant orthonormal rotation matrix.
@@ -344,7 +344,7 @@ public:
      *
      * @param rotationMatrix is a Ublas rotation matrix of the correct form
      */
-    void Rotate(c_matrix<double , SPACE_DIM, SPACE_DIM> rotationMatrix);
+    void Rotate(c_matrix<double , SPACE_DIM, SPACE_DIM> rotationMatrix) override;
 
     /**
      * Translate the mesh given the displacement vector.
@@ -353,7 +353,7 @@ public:
      *
      * @param rDisplacement is a translation vector of the correct size
      */
-    void Translate(const c_vector<double, SPACE_DIM>& rDisplacement);
+    void Translate(const c_vector<double, SPACE_DIM>& rDisplacement) override;
 
 
 protected:
@@ -363,7 +363,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Overridden solve element mapping method.
@@ -371,7 +371,7 @@ protected:
      * @param index the global index of the element
      * @return local index
      */
-    unsigned SolveElementMapping(unsigned index) const;
+    unsigned SolveElementMapping(unsigned index) const override;
 
     /**
      * Overridden solve boundary element mapping method.
@@ -379,7 +379,7 @@ protected:
      * @param index the global index of the boundary element
      * @return local index
      */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
+    unsigned SolveBoundaryElementMapping(unsigned index) const override;
 private:
 
     /**

@@ -102,14 +102,14 @@ public :
         }
     }
 
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override
     {
     }
 
     ///////////////////////
     // ionic current
     ///////////////////////
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL)
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override
     {
         // We use the next timestep to be consistent with how GetStimulus(time) is called.
 
@@ -128,7 +128,7 @@ public :
         }
     }
 
-    void ComputeExceptVoltage(double tStart, double tEnd)
+    void ComputeExceptVoltage(double tStart, double tEnd) override
     {
     }
 };
@@ -149,7 +149,7 @@ public:
     ///////////////////////
     // stimulus current
     ///////////////////////
-    double GetStimulus(double time)
+    double GetStimulus(double time) override
     {
         if (DIM==1)
         {
@@ -176,7 +176,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         c_vector<double,DIM> x = pNode->rGetLocation();
 

@@ -59,12 +59,12 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpZeroStimulus);
     }
 
-    void FinaliseCellCreation(std::vector<AbstractCardiacCellInterface* >* pCellsDistributed, unsigned lo, unsigned hi)
+    void FinaliseCellCreation(std::vector<AbstractCardiacCellInterface* >* pCellsDistributed, unsigned lo, unsigned hi) override
     {
         /* Here's the list of stimulated cells from the mesh file with tetgen numbering:
 37483   1.95075 0.02458 0.007709

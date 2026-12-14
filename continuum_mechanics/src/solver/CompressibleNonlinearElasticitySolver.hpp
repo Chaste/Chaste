@@ -120,7 +120,7 @@ protected:
      * @param assembleResidual A bool stating whether to assemble the residual vector.
      * @param assembleJacobian A bool stating whether to assemble the Jacobian matrix.
      */
-    void AssembleSystem(bool assembleResidual, bool assembleJacobian);
+    void AssembleSystem(bool assembleResidual, bool assembleJacobian) override;
 
 public:
 
@@ -136,7 +136,7 @@ public:
                                           std::string outputDirectory);
 
     /** Destructor. */
-    virtual ~CompressibleNonlinearElasticitySolver();
+    ~CompressibleNonlinearElasticitySolver() override;
 };
 
 #endif /*COMPRESSIBLENONLINEARELASTICITYSOLVER_HPP_*/

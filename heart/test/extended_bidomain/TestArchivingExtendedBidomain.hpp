@@ -66,7 +66,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         CellLuoRudy1991FromCellML* first_cell;
@@ -93,7 +93,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         CellLuoRudy1991FromCellML* second_cell = new CellLuoRudy1991FromCellML(mpSolver, mpStimulus);
         return second_cell;
@@ -112,7 +112,7 @@ public:
     {
     }
 
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<2>* pNode)
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<2>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
 

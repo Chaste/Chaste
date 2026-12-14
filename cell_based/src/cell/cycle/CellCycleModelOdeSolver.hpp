@@ -84,10 +84,10 @@ public:
     static boost::shared_ptr<CellCycleModelOdeSolver<CELL_CYCLE_MODEL, ODE_SOLVER> > Instance();
 
     /** @return whether the instance in existence and fully set up. */
-    bool IsSetUp();
+    bool IsSetUp() override;
 
     /** Initialise the ODE solver. */
-    void Initialise();
+    void Initialise() override;
 
     /**
      * @return true iff this is an adaptive solver such as CVODE for which it is safe to set the 'timestep'
@@ -96,10 +96,10 @@ public:
      *
      * By default calls the base class version; it is defined here so that specializations can override it.
      */
-    virtual bool IsAdaptive();
+    bool IsAdaptive() override;
 
     /** Reset the instance. */
-    void Reset();
+    void Reset() override;
 };
 
 /** Definition of the instance static member. */
@@ -195,13 +195,13 @@ public:
     static boost::shared_ptr<CellCycleModelOdeSolver<CELL_CYCLE_MODEL, BackwardEulerIvpOdeSolver> > Instance();
 
     /** @return whether the instance in existence and fully set up. */
-    bool IsSetUp();
+    bool IsSetUp() override;
 
     /** Initialise the ODE solver. */
-    void Initialise();
+    void Initialise() override;
 
     /** Reset the instance. */
-    void Reset();
+    void Reset() override;
 };
 
 template<class CELL_CYCLE_MODEL>

@@ -164,7 +164,7 @@ public:
      * @param localIndex the index (in mElements) of pElement
      * @param rData  the double-precision data to write to file (output from the method)
      */
-    void Visit(Element<DIM, DIM>* pElement, unsigned localIndex, c_vector<double, DIM*DIM>& rData)
+    void Visit(Element<DIM, DIM>* pElement, unsigned localIndex, c_vector<double, DIM*DIM>& rData) override
     {
         ///\todo #2223 Note that the localIndex is intended for DistributedQuadraticMesh, but we might need a map instead.
         /// For now, make sure that it's not a distributed mesh i.e. GetNumLocalElements == GetNumElements
@@ -636,7 +636,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractNonlinearElasticitySolver();
+    ~AbstractNonlinearElasticitySolver() override;
 
     /**
      * Solve the problem.
@@ -786,7 +786,7 @@ public:
      * @return the deformed position.
      * Note: return_value[i](j) = x_j for node i.
      */
-    std::vector<c_vector<double,DIM> >& rGetSpatialSolution();
+    std::vector<c_vector<double,DIM> >& rGetSpatialSolution() override;
 
     /**
      * @return the deformed position. Note: return_value[i](j) = x_j for node i. Just

@@ -394,7 +394,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~MutableVertexMesh();
+    ~MutableVertexMesh() override;
 
     /**
      * Set method for mCellRearrangementThreshold.
@@ -516,12 +516,12 @@ public:
     /**
      * @return the number of Nodes in the mesh.
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of VertexElements in the mesh.
      */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /**
      * @return mCheckForInternalIntersections, either to check for edges intersections or not.
@@ -653,7 +653,7 @@ public:
     /**
      * Delete mNodes and mElements.
      */
-    void Clear();
+    void Clear() override;
 
     /**
      * Add a node on the edge between two nodes.

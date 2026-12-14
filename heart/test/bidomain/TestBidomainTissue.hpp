@@ -77,7 +77,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<PROBLEM_DIM>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<PROBLEM_DIM>* pNode) override
     {
         unsigned node_index = pNode->GetIndex();
         if (node_index==0)
@@ -90,7 +90,7 @@ public:
         }
     }
 
-    ~MyCardiacCellFactory(void)
+    ~MyCardiacCellFactory(void) override
     {
     }
 };
@@ -108,7 +108,7 @@ public:
     {
     }
 
-    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex)
+    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex) override
     {
         // Increase by factor of two for element 1
         if (elementIndex == 1)

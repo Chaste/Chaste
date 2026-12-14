@@ -113,7 +113,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~LinearSpringWithVariableSpringConstantsForce();
+    ~LinearSpringWithVariableSpringConstantsForce() override;
 
     /**
      * Set whether to use an edge-based spring constant.
@@ -162,14 +162,14 @@ public:
     double VariableSpringConstantMultiplicationFactor(unsigned nodeAGlobalIndex,
                                                       unsigned nodeBGlobalIndex,
                                                       AbstractCellPopulation<DIM>& rCellPopulation,
-                                                      bool isCloserThanRestLength);
+                                                      bool isCloserThanRestLength) override;
 
     /**
      * Overridden AddForceContribution method.
      *
      * @param rCellPopulation reference to the cell population
      */
-    void AddForceContribution(AbstractCellPopulation<DIM>& rCellPopulation);
+    void AddForceContribution(AbstractCellPopulation<DIM>& rCellPopulation) override;
 
     /**
      * @return mBetaCatSpringScaler
@@ -212,7 +212,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

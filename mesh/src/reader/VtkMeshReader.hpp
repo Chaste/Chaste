@@ -143,27 +143,27 @@ public:
     /**
      * Destructor
      */
-    virtual ~VtkMeshReader();
+    ~VtkMeshReader() override;
 
     /**
      * @return the mNumElements
      */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /**
      * @return the mNumCableElements
      */
-    unsigned GetNumCableElements() const;
+    unsigned GetNumCableElements() const override;
 
     /**
      * @return mNumNodes
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return mNumFaces (synonym of GetNumEdges() method)
      */
-    unsigned GetNumFaces() const;
+    unsigned GetNumFaces() const override;
 
     /**
      * @return mNumFaces (synonym of GetNumFaces() method)
@@ -173,43 +173,43 @@ public:
     /**
      * @return mNumElementAttributes
      */
-    unsigned GetNumElementAttributes() const;
+    unsigned GetNumElementAttributes() const override;
 
     /**
      * @return mNumCableElementAttributes
      */
-    unsigned GetNumCableElementAttributes() const;
+    unsigned GetNumCableElementAttributes() const override;
 
     /**
      * @return mNumFaceAttributes
      */
-    unsigned GetNumFaceAttributes() const;
+    unsigned GetNumFaceAttributes() const override;
 
     /**
      * Resets mNodesRead, mElementsRead, mFacesRead and mBoundaryFacesRead to zero (for another pass through
      * the mesh from the beginning
      */
-    void Reset();
+    void Reset() override;
 
     /**
      * @return a vector of the coordinates of each node in turn
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
     /**
      * @return a vector of the nodes of each element (and any attribute information, if there is any) in turn
      */
-    ElementData GetNextElementData();
+    ElementData GetNextElementData() override;
 
     /**
      * @return a vector of the nodes of each face in turn (synonym of GetNextEdgeData())
      */
-    ElementData GetNextFaceData();
+    ElementData GetNextFaceData() override;
 
     /**
      * @return a vector of the nodes of each face in turn (synonym of GetNextEdgeData())
      */
-    ElementData GetNextCableElementData();
+    ElementData GetNextCableElementData() override;
 
 
     /**

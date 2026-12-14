@@ -85,54 +85,54 @@ public:
     /**
      * Destructor
      */
-    ~GmshMeshReader();
+    ~GmshMeshReader() override;
 
     /** @return the number of elements in the mesh */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /** @return the number of nodes in the mesh */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /** @return the number of faces in the mesh (synonym of GetNumEdges()) */
-    unsigned GetNumFaces() const;
+    unsigned GetNumFaces() const override;
 
     /** @return the number of cable elements in the mesh */
-    unsigned GetNumCableElements() const;
+    unsigned GetNumCableElements() const override;
 
     /** @return the number of attributes in the mesh */
-    unsigned GetNumElementAttributes() const;
+    unsigned GetNumElementAttributes() const override;
 
     /** @return the number of attributes in the mesh */
-    unsigned GetNumFaceAttributes() const;
+    unsigned GetNumFaceAttributes() const override;
 
     /** @return the number of cable element attributes in the mesh */
-    unsigned GetNumCableElementAttributes() const;
+    unsigned GetNumCableElementAttributes() const override;
 
     /** * @return the expected order of the element file (1=linear, 2=quadratic) */
-    unsigned GetOrderOfElements();
+    unsigned GetOrderOfElements() override;
 
     /** @return the expected order of the element file (1=linear, 2=quadratic) */
-    unsigned GetOrderOfBoundaryElements();
+    unsigned GetOrderOfBoundaryElements() override;
 
     /** Resets pointers to beginning*/
-    void Reset();
+    void Reset() override;
 
     /** @return a vector of the coordinates of each node in turn */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
     /** @return a vector of the nodes of each element (and any attribute information, if there is any) in turn */
-    ElementData GetNextElementData();
+    ElementData GetNextElementData() override;
 
     /** @return a vector of the nodes of each face in turn (synonym of GetNextEdgeData()) */
-    ElementData GetNextFaceData();
+    ElementData GetNextFaceData() override;
 
     /** @return a vector of the node indices of each cable element (and any attribute information, if there is any) in turn */
-    ElementData GetNextCableElementData();
+    ElementData GetNextCableElementData() override;
 
     /**
      * @return the vector of node attributes
      */
-    std::vector<double> GetNodeAttributes();
+    std::vector<double> GetNodeAttributes() override;
 
     /**
      *  Normally throws an exception.  Only implemented for tetrahedral mesh reader of binary files.
@@ -140,7 +140,7 @@ public:
      * @param index  The global node index
      * @return a vector of the coordinates of the node
      */
-    std::vector<double> GetNode(unsigned index);
+    std::vector<double> GetNode(unsigned index) override;
 
     /**
      *  Normally throws an exception.  Only implemented for tetrahedral mesh reader of binary files.
@@ -148,7 +148,7 @@ public:
      * @param index  The global element index
      * @return a vector of the node indices of the element (and any attribute information, if there is any)
      */
-    ElementData GetElementData(unsigned index);
+    ElementData GetElementData(unsigned index) override;
 
     /**
      *  Normally throws an exception.  Only implemented for tetrahedral mesh reader of binary files.
@@ -156,7 +156,7 @@ public:
      * @param index  The global face index
      * @return a vector of the node indices of the face (and any attribute/containment information, if there is any)
      */
-    ElementData GetFaceData(unsigned index);
+    ElementData GetFaceData(unsigned index) override;
 
 private:
     /** Read all the header information from the mesh file. */

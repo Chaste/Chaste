@@ -50,7 +50,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         CorriasBuistSMCModified *cell;
         cell = new CorriasBuistSMCModified(mpSolver, mpZeroStimulus);
@@ -68,7 +68,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         CorriasBuistSMCModified *cell;
         cell = new CorriasBuistSMCModified(mpSolver, mpZeroStimulus);

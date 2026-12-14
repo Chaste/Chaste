@@ -113,7 +113,7 @@ public:
 
     /** Overridden set mesh which must take a MixedDimensionMesh
      *  @param pMesh Pointer to the mesh. */
-    void SetMesh(AbstractTetrahedralMesh<ELEMENT_DIM,SPACE_DIM>* pMesh);
+    void SetMesh(AbstractTetrahedralMesh<ELEMENT_DIM,SPACE_DIM>* pMesh) override;
 
     /**
      * @return a newly created cell object for the given node.

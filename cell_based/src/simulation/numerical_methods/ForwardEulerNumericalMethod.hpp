@@ -79,21 +79,21 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ForwardEulerNumericalMethod();
+    ~ForwardEulerNumericalMethod() override;
 
     /**
      * Overridden UpdateAllNodePositions() method.
      *
      * @param dt Time step size
      */
-    void UpdateAllNodePositions(double dt);
+    void UpdateAllNodePositions(double dt) override;
 
     /**
      * Overridden OutputNumericalMethodParameters() method.
      *
      * @param rParamsFile Reference to the parameter output filestream
      */
-    virtual void OutputNumericalMethodParameters(out_stream& rParamsFile);
+    void OutputNumericalMethodParameters(out_stream& rParamsFile) override;
 };
 
 // Serialization for Boost >= 1.36

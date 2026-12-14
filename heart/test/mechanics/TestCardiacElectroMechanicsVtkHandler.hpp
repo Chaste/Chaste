@@ -60,7 +60,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpStimulus);
     }
@@ -80,7 +80,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpStimulus);
     }

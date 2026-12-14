@@ -114,7 +114,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractOdeBasedCellCycleModel();
+    ~AbstractOdeBasedCellCycleModel() override;
 
     /**
      * Get the time at which the ODE stopping event occurred.
@@ -131,28 +131,28 @@ public:
      *
      * @param birthTime the simulation time when the cell was born
      */
-    void SetBirthTime(double birthTime);
+    void SetBirthTime(double birthTime) override;
 
     /**
      * See AbstractCellCycleModel::ResetForDivision()
      *
      * @return whether the cell is ready to divide (enter M phase).
      */
-    virtual bool ReadyToDivide();
+    bool ReadyToDivide() override;
 
     /**
      * For a naturally cycling model this does not need to be overridden in the
      * subclasses. But most models should override this function and then
      * call AbstractOdeBasedCellCycleModel::ResetForDivision() from inside their version.
      */
-    virtual void ResetForDivision();
+    void ResetForDivision() override;
 
     /**
      * Outputs cell cycle model parameters to file.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 CLASS_IS_ABSTRACT(AbstractOdeBasedCellCycleModel)

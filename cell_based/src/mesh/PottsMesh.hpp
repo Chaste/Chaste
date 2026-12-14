@@ -87,7 +87,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Solve element mapping method. This overridden method is required
@@ -199,12 +199,12 @@ public:
     /**
      * Destructor.
      */
-    virtual ~PottsMesh();
+    ~PottsMesh() override;
 
     /**
      * @return the number of Nodes in the mesh.
      */
-    virtual unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of PottsElements in the mesh.

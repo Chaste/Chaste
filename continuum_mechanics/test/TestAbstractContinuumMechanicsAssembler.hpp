@@ -91,7 +91,7 @@ public:
         c_vector<double, NUM_NODES_PER_ELEMENT>& rQuadPhi,
         c_matrix<double, DIM, NUM_NODES_PER_ELEMENT>& rGradQuadPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,SPATIAL_BLOCK_SIZE_ELEMENTAL,SPATIAL_BLOCK_SIZE_ELEMENTAL> ret;
         for (unsigned i=0; i<SPATIAL_BLOCK_SIZE_ELEMENTAL; i++)
@@ -110,7 +110,7 @@ public:
         c_vector<double, NUM_VERTICES_PER_ELEMENT>& rLinearPhi,
         c_matrix<double, DIM, NUM_VERTICES_PER_ELEMENT>& rGradLinearPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,SPATIAL_BLOCK_SIZE_ELEMENTAL,PRESSURE_BLOCK_SIZE_ELEMENTAL> ret;
         for (unsigned i=0; i<SPATIAL_BLOCK_SIZE_ELEMENTAL; i++)
@@ -127,7 +127,7 @@ public:
         c_vector<double, NUM_VERTICES_PER_ELEMENT>& rLinearPhi,
         c_matrix<double, DIM, NUM_VERTICES_PER_ELEMENT>& rGradLinearPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,PRESSURE_BLOCK_SIZE_ELEMENTAL,PRESSURE_BLOCK_SIZE_ELEMENTAL> ret;
         for (unsigned i=0; i<PRESSURE_BLOCK_SIZE_ELEMENTAL; i++)
@@ -145,7 +145,7 @@ public:
         c_vector<double, NUM_NODES_PER_ELEMENT>& rQuadPhi,
         c_matrix<double, DIM, NUM_NODES_PER_ELEMENT>& rGradQuadPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_vector<double,SPATIAL_BLOCK_SIZE_ELEMENTAL> ret;
         for (unsigned i=0; i<SPATIAL_BLOCK_SIZE_ELEMENTAL; i++)
@@ -159,7 +159,7 @@ public:
             c_vector<double, NUM_VERTICES_PER_ELEMENT>& rLinearPhi,
             c_matrix<double, DIM, NUM_VERTICES_PER_ELEMENT>& rGradLinearPhi,
             c_vector<double,DIM>& rX,
-            Element<DIM,DIM>* pElement)
+            Element<DIM,DIM>* pElement) override
     {
         c_vector<double,PRESSURE_BLOCK_SIZE_ELEMENTAL> ret;
         for (unsigned i=0; i<PRESSURE_BLOCK_SIZE_ELEMENTAL; i++)
@@ -182,7 +182,7 @@ public:
         c_vector<double, NUM_NODES_PER_ELEMENT>& rQuadPhi,
         c_matrix<double, 1, NUM_NODES_PER_ELEMENT>& rGradQuadPhi,
         c_vector<double,1>& rX,
-        Element<1,1>* pElement)
+        Element<1,1>* pElement) override
     {
         return zero_vector<double>(SPATIAL_BLOCK_SIZE_ELEMENTAL);
     }
@@ -210,7 +210,7 @@ public:
         c_vector<double, NUM_VERTICES_PER_ELEMENT>& rLinearPhi,
         c_matrix<double, DIM, NUM_VERTICES_PER_ELEMENT>& rGradLinearPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         return outer_prod(rLinearPhi,rLinearPhi);
     }
@@ -218,7 +218,7 @@ public:
         c_vector<double, NUM_NODES_PER_ELEMENT>& rQuadPhi,
         c_matrix<double, DIM, NUM_NODES_PER_ELEMENT>& rGradQuadPhi,
         c_vector<double,DIM>& rX,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         return zero_vector<double>(SPATIAL_BLOCK_SIZE_ELEMENTAL);
     }

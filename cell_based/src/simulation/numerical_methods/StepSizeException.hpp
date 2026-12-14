@@ -78,12 +78,12 @@ public:
      *
      * @return the exception message
      */
-    virtual const char* what() const throw() {
+    const char* what() const throw() override {
         return mMessage.c_str();
     }
 
     /** Destructor. */
-    ~StepSizeException() throw() {}
+    ~StepSizeException() throw() override {}
 
     /**
      * @return mSuggestedNewStep.

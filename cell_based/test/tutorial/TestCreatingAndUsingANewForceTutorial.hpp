@@ -132,7 +132,7 @@ public:
     /* The second public method overrides `AddForceContribution()`.
      * This method takes in one arguments, a reference to the cell population itself.
      */
-    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation)
+    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation) override
     {
         /* Inside the method, we loop over nodes, and add a constant vector to
          * each node, in the negative y-direction and of magnitude `mStrength`.
@@ -156,7 +156,7 @@ public:
      * a method that outputs any member variables to a specified results file `rParamsFile`.
      * In our case, we output the member variable `mStrength`, then call the method on the base class.
      */
-    void OutputForceParameters(out_stream& rParamsFile)
+    void OutputForceParameters(out_stream& rParamsFile) override
     {
         *rParamsFile << "\t\t\t<Strength>" << mStrength << "</Strength>\n";
         AbstractForce<2>::OutputForceParameters(rParamsFile);

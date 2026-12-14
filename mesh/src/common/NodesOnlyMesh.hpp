@@ -230,7 +230,7 @@ public:
     NodesOnlyMesh();
 
     /**  Over-written destructor to delete pointer to BoxCollection. */
-    virtual ~NodesOnlyMesh();
+    ~NodesOnlyMesh() override;
 
     /**
      * Construct the mesh using only nodes. No mesh is created, but the nodes are stored.
@@ -271,7 +271,7 @@ public:
     std::vector<bool>& rGetInitiallyOwnedNodes();
 
     /**  Overridden Clear() method for NodesOnlyMesh.  */
-    void Clear();
+    void Clear() override;
 
     /**
      * Overridden solve node mapping method
@@ -280,7 +280,7 @@ public:
      *
      * @return the local index of the node in mNodes.
      */
-    unsigned SolveNodeMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Overridden method to get node or halo node from the mesh.
@@ -289,7 +289,7 @@ public:
      *
      * @return a pointer to the node.
      */
-    Node<SPACE_DIM>* GetNodeOrHaloNode(unsigned index) const;
+    Node<SPACE_DIM>* GetNodeOrHaloNode(unsigned index) const override;
 
     /**
      * A method to identify whether a location is owned in the parallel space decomposition.
@@ -302,14 +302,14 @@ public:
      * @return the local number of nodes that are actually in use.
      * Does not include halo nodes.
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * Get the largest node global index on this process.
      *
      * @return the maximum node index.
      */
-    virtual unsigned GetMaximumNodeIndex();
+    unsigned GetMaximumNodeIndex() override;
 
     /**
      * Set the maximum node interaction distance.
@@ -329,7 +329,7 @@ public:
      * @param rDimension the dimension along which to get the width.
      * @return the width.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Set whether to calculate node neighbours for the rNodeNeigbours set in CalculateNodePairs. Switch off for efficiency
@@ -359,7 +359,7 @@ public:
      * @param rMap a reference to a NodeMap which associates the indices of the old mesh
      * with the new mesh. It should be large enough to contain all node indices.
      */
-    void ReMesh(NodeMap& rMap);
+    void ReMesh(NodeMap& rMap) override;
 
     /**
      * Set the initial box collection without passing nodes to the mesh. Used for memory efficient construction in parallel.
@@ -439,7 +439,7 @@ public:
      * @param point is the new target location of the node
      * @param concreteMove is set to false if we want to skip the signed area tests in the parent Class Note this should always be false here
      */
-    void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM> point, bool concreteMove = false);
+    void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM> point, bool concreteMove = false) override;
 
     /**
      * Overridden AddNode() method.
@@ -447,7 +447,7 @@ public:
      * @param pNewNode  pointer to the new node.
      * @return index of new node.
      */
-    unsigned AddNode(Node<SPACE_DIM>* pNewNode);
+    unsigned AddNode(Node<SPACE_DIM>* pNewNode) override;
 
     /**
      * Add a node to this process that has moved from another process.
@@ -460,7 +460,7 @@ public:
      *
      * @param index of the node to be deleted
      */
-    void DeleteNode(unsigned index);
+    void DeleteNode(unsigned index) override;
 
     /**
      * Make a clean delete of a node that has moved off this process.
@@ -487,7 +487,7 @@ public:
      *
      * @param rMeshReader the mesh reader for input.
      */
-    void ConstructFromMeshReader(AbstractMeshReader<SPACE_DIM, SPACE_DIM>& rMeshReader);
+    void ConstructFromMeshReader(AbstractMeshReader<SPACE_DIM, SPACE_DIM>& rMeshReader) override;
 
     /**
      * Get all node indices in order of appearance.

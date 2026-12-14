@@ -135,12 +135,12 @@ public:
      * each of those vectors contains the solution for one variable of the ODE
      * system at those times.
      */
-    virtual OdeSolution Solve(AbstractOdeSystem* pAbstractOdeSystem,
+    OdeSolution Solve(AbstractOdeSystem* pAbstractOdeSystem,
                               std::vector<double>& rYValues,
                               double startTime,
                               double endTime,
                               double timeStep,
-                              double timeSampling);
+                              double timeSampling) override;
 
     /**
      * Second version of Solve. Solves a system of ODEs using a specified one-step
@@ -164,16 +164,16 @@ public:
      *                 returned
      * @param timeStep  the time interval to be used by the solver
      */
-    virtual void Solve(AbstractOdeSystem* pAbstractOdeSystem,
+    void Solve(AbstractOdeSystem* pAbstractOdeSystem,
                        std::vector<double>& rYValues,
                        double startTime,
                        double endTime,
-                       double timeStep);
+                       double timeStep) override;
 
     /**
      * Virtual destructor since we have virtual methods.
      */
-    virtual ~AbstractOneStepIvpOdeSolver()
+    ~AbstractOneStepIvpOdeSolver() override
     {}
 };
 

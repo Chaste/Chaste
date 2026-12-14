@@ -55,7 +55,7 @@ protected:
     /**
      * Check consistency of our internal data structures.
      */
-    void Validate();
+    void Validate() override;
 
     /**
      * Overridden AcceptCellWritersAcrossPopulation() method.
@@ -63,7 +63,7 @@ protected:
      * Calls #AcceptCellWriter() across the whole population,
      * iterating in an appropriate way to skip particle nodes.
      */
-    virtual void AcceptCellWritersAcrossPopulation();
+    void AcceptCellWritersAcrossPopulation() override;
 
 private:
 
@@ -121,7 +121,7 @@ public:
      *
      * @param rMap A map between node indices before and after remesh
      */
-    void UpdateParticlesAfterReMesh(NodeMap& rMap);
+    void UpdateParticlesAfterReMesh(NodeMap& rMap) override;
 
     /**
      * IsParticle() method.
@@ -132,7 +132,7 @@ public:
      *
      * @return whether the node is a particle
      */
-    bool IsParticle(unsigned index);
+    bool IsParticle(unsigned index) override;
 
     /**
      * @return the indices of those nodes that are particles.
@@ -149,14 +149,14 @@ public:
      *  mesh-based cell populations
      * @return address of cell as it appears in the cell list (internal of this method uses a copy constructor along the way)
      */
-    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell);
+    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell) override;
 
     /**
      * Overridden WriteVtkResultsToFile() method.
      *
      * @param rDirectory  pathname of the output directory, relative to where Chaste output is stored
      */
-    virtual void WriteVtkResultsToFile(const std::string& rDirectory);
+    void WriteVtkResultsToFile(const std::string& rDirectory) override;
 
     /**
      * Outputs CellPopulation parameters to file
@@ -166,7 +166,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

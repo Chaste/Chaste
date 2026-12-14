@@ -106,7 +106,7 @@ public:
    /*
     * `rCalculateModifiedConductivityTensor` returns a reference to the "processed" conductivity tensor.
     */
-    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex)
+    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex) override
     {
         if (elementIndex == 0)
         {

@@ -59,7 +59,7 @@ public:
     {
     }
     /** Virtual Destructor */
-    virtual ~AbstractIncompressibleMaterialLaw(){}
+    ~AbstractIncompressibleMaterialLaw() override{}
 
     /**
      *  @return the pressure corresponding to zero stress given zero strain.

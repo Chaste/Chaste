@@ -88,7 +88,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractAssemblerSolverHybrid()
+    ~AbstractAssemblerSolverHybrid() override
     {
     }
 

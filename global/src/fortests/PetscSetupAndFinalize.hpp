@@ -56,7 +56,7 @@ public:
      * Standard setup method for PETSc.
      * @return true (by CxxTest convention)
      */
-    bool setUpWorld()
+    bool setUpWorld() override
     {
         PetscSetupUtils::CommonSetup();
         return true;
@@ -65,7 +65,7 @@ public:
      * Clean up PETSc after running all tests.
      * @return true (by CxxTest convention)
      */
-    bool tearDownWorld()
+    bool tearDownWorld() override
     {
         /// Causes memory failure (and seg fault) in PETSc 3.2 with MPICH-1
         PetscSetupUtils::CommonFinalize();

@@ -102,7 +102,7 @@ private:
      *  all gating variables have are within zero and one, and all concentrations
      *  are positive
      */
-    void VerifyStateVariables();
+    void VerifyStateVariables() override;
 
 public:
     /**
@@ -117,7 +117,7 @@ public:
     /**
      * Destructor
      */
-    ~DynamicallyLoadableLr91();
+    ~DynamicallyLoadableLr91() override;
 
     /**
      * Fill in a vector representing the RHS of the Luo-Rudy 1991 system
@@ -128,7 +128,7 @@ public:
      * @param rY  current values of the state variables
      * @param rDY  to be filled in with derivatives
      */
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override;
 
     /**
      * Returns the ionic current
@@ -136,14 +136,14 @@ public:
      * @param pStateVariables  optional state at which to evaluate the current
      * @return the total ionic current
      */
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL);
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override;
 
     /**
      * Get the intracellular calcium concentration
      *
      * @return the intracellular calcium concentration
      */
-    double GetIntracellularCalciumConcentration();
+    double GetIntracellularCalciumConcentration() override;
 };
 
 #include "SerializationExportWrapper.hpp"

@@ -162,12 +162,12 @@ public:
      *
      * @param pNode the node for which to create the stimulus
      */
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<DIM>* pNode);
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<DIM>* pNode) override;
 
     /**
      * Destructor
      */
-    ~ElectrodesStimulusFactory();
+    ~ElectrodesStimulusFactory() override;
 
     /**
      * This method checks whether the users wanted a grounded electrode.
@@ -175,7 +175,7 @@ public:
      *
      * If not, it calls ComputeElectrodeTotalFlux and scales the magnitudes of the electrodes stimuli accordingly
      */
-    void SetCompatibleExtracellularStimulus();
+    void SetCompatibleExtracellularStimulus() override;
 
     /**
      * Allow the user to ground the second electrode

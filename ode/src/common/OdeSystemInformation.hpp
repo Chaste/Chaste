@@ -100,7 +100,7 @@ void OdeSystemInformation<MyNewOdeSystem>::Initialise()
     this->mInitialised = true;
 }
      */
-    void Initialise();
+    void Initialise() override;
 
 public:
 

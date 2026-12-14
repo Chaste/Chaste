@@ -58,7 +58,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         if (pNode->GetPoint()[0] == 0.0)
         {
@@ -75,7 +75,7 @@ class TestMonodomainFitzHughNagumo : public CxxTest::TestSuite
 {
 public:
 
-    void tearDown()
+    void tearDown() override
     {
         HeartConfig::Reset();
     }

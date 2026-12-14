@@ -67,7 +67,7 @@ public:
     {
     }
 
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<3>* pNode)
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<3>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         double y = pNode->rGetLocation()[1];

@@ -82,7 +82,7 @@ public:
      * We need the empty virtual destructor in this class to ensure Boost
      * serialization works correctly with static libraries.
      */
-    virtual ~CellEdgeData();
+    ~CellEdgeData() override;
 
     /**
      * This assigns the cell edge data vector.

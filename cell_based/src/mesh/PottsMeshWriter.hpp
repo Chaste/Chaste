@@ -86,7 +86,7 @@ public:
     /**
      * Destructor.
      */
-    ~PottsMeshWriter();
+    ~PottsMeshWriter() override;
 
     ///\todo Mesh should be const (#1076)
     /**
@@ -99,18 +99,18 @@ public:
     /**
      * @return the coordinates of the next node to be written to file
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
     /**
      * @return the data (indices/attributes) of the next element to be written to file
      */
-    ElementData GetNextElement();
+    ElementData GetNextElement() override;
 
     /**
      * Write mesh data to files.
      * This method must be overridden in concrete classes.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 };
 
 #endif /*POTTSMESHWRITER_HPP_*/

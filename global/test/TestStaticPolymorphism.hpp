@@ -87,36 +87,36 @@ public:
 class DynamicSubclass : public DynamicBaseclass
 {
 public:
-    virtual int Method(int x)
+    int Method(int x) override
     {
         return x+1;
     }
 
-    virtual ~DynamicSubclass()
+    ~DynamicSubclass() override
     {}
 };
 
 class DynamicSubsubclass : public DynamicSubclass
 {
 public:
-    virtual int Method(int x)
+    int Method(int x) override
     {
         return x+2;
     }
 
-    virtual ~DynamicSubsubclass()
+    ~DynamicSubsubclass() override
     {}
 };
 
 class DynamicSubsubsubclass : public DynamicSubsubclass
 {
 public:
-    virtual int Method(int x)
+    int Method(int x) override
     {
         return x+3;
     }
 
-    virtual ~DynamicSubsubsubclass()
+    ~DynamicSubsubsubclass() override
     {}
 };
 
@@ -150,7 +150,7 @@ public:
         return x+1;
     }
 
-    virtual ~StaticSubclass()
+    ~StaticSubclass() override
     {}
 };
 

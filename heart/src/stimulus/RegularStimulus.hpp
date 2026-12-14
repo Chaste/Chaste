@@ -99,7 +99,7 @@ public:
      * @param time  The current time
      * @return  Magnitude of stimulus
      */
-    double GetStimulus(double time);
+    double GetStimulus(double time) override;
 
     /**
      * @return the pacing cycle length or period of the stimulus.

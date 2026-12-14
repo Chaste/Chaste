@@ -116,7 +116,7 @@ protected:
      * AssembleMatrix() or AssembleVector() which set mAssembleMatrix, mAssembleVector
      * accordingly.
      */
-    void DoAssemble();
+    void DoAssemble() override;
 
 protected:
 
@@ -234,7 +234,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractFeVolumeIntegralAssembler()
+    ~AbstractFeVolumeIntegralAssembler() override
     {
         delete mpQuadRule;
     }

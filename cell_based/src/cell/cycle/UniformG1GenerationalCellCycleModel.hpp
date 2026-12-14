@@ -88,7 +88,7 @@ protected:
      * If the cell is differentiated, then the G1 phase duration is set to DBL_MAX,
      * so that the cell will never reach the end of G1 phase.
      */
-    void SetG1Duration();
+    void SetG1Duration() override;
 
     /**
      * Protected copy-constructor for use by CreateCellCycleModel().
@@ -120,14 +120,14 @@ public:
      *
      * @return new cell-cycle model
      */
-    AbstractCellCycleModel* CreateCellCycleModel();
+    AbstractCellCycleModel* CreateCellCycleModel() override;
 
     /**
      * Overridden OutputCellCycleModelParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

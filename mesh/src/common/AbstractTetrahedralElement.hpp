@@ -81,7 +81,7 @@ public:
     /**
      * Virtual destructor, since this class has virtual methods.
      */
-    virtual ~AbstractTetrahedralElement()
+    ~AbstractTetrahedralElement() override
     {}
 
     /**
@@ -171,7 +171,7 @@ public:
     /**
      * Virtual destructor, since this class has virtual methods.
      */
-    virtual ~AbstractTetrahedralElement()
+    ~AbstractTetrahedralElement() override
     {}
 
     /**

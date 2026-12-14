@@ -98,7 +98,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~MemfemMeshReader();
+    ~MemfemMeshReader() override;
 };
 
 #endif //_MEMFEMMESHREADER_HPP_

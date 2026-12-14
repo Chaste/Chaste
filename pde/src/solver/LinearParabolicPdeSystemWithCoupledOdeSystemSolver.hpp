@@ -118,7 +118,7 @@ private:
         ChastePoint<SPACE_DIM>& rX,
         c_vector<double,PROBLEM_DIM>& rU,
         c_matrix<double, PROBLEM_DIM, SPACE_DIM>& rGradU,
-        Element<ELEMENT_DIM, SPACE_DIM>* pElement);
+        Element<ELEMENT_DIM, SPACE_DIM>* pElement) override;
 
     /**
      * @return the term to be added to the element stiffness vector.
@@ -136,12 +136,12 @@ private:
         ChastePoint<SPACE_DIM>& rX,
         c_vector<double,PROBLEM_DIM>& rU,
         c_matrix<double,PROBLEM_DIM,SPACE_DIM>& rGradU,
-        Element<ELEMENT_DIM, SPACE_DIM>* pElement);
+        Element<ELEMENT_DIM, SPACE_DIM>* pElement) override;
 
     /**
      * Reset the member variable mInterpolatedOdeStateVariables.
      */
-    void ResetInterpolatedQuantities();
+    void ResetInterpolatedQuantities() override;
 
     /**
      * Update the member variable mInterpolatedOdeStateVariables by computing the
@@ -150,7 +150,7 @@ private:
      * @param phiI
      * @param pNode pointer to a Node
      */
-    void IncrementInterpolatedQuantities(double phiI, const Node<SPACE_DIM>* pNode);
+    void IncrementInterpolatedQuantities(double phiI, const Node<SPACE_DIM>* pNode) override;
 
     /**
      * Initialise method: sets up the linear system (using the mesh to
@@ -160,7 +160,7 @@ private:
      *
      * @param initialSolution Initial solution (defaults to NULL) for PETSc to use as a template.
      */
-    void InitialiseForSolve(Vec initialSolution=NULL);
+    void InitialiseForSolve(Vec initialSolution=NULL) override;
 
     /**
      * Completely set up the linear system that has to be solved each timestep.
@@ -170,7 +170,7 @@ private:
      * @param computeMatrix Whether to compute the LHS matrix of the linear system
      *   (mainly for dynamic solves).
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix);
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override;
 
 public:
 
@@ -193,7 +193,7 @@ public:
      * Destructor.
      * If an ODE system is present, the pointers to the ODE system objects are deleted here.
      */
-    ~LinearParabolicPdeSystemWithCoupledOdeSystemSolver();
+    ~LinearParabolicPdeSystemWithCoupledOdeSystemSolver() override;
 
     /**
      * Overridden PrepareForSetupLinearSystem() method.
@@ -201,7 +201,7 @@ public:
      *
      * @param currentPdeSolution the solution to the PDE system at the current time
      */
-    void PrepareForSetupLinearSystem(Vec currentPdeSolution);
+    void PrepareForSetupLinearSystem(Vec currentPdeSolution) override;
 
     /**
      * Set mOutputDirectory.

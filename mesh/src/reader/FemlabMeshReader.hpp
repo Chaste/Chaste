@@ -104,7 +104,7 @@ public:
     /**
      * Destructor
      */
-    virtual ~FemlabMeshReader();
+    ~FemlabMeshReader() override;
 };
 
 #endif //_FEMLABMESHREADER_H_

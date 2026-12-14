@@ -41,20 +41,20 @@ template<class CELL, class CARDIAC_PROBLEM, unsigned DIM, unsigned PROBLEM_DIM>
 class KspConvergenceTester : public AbstractConvergenceTester<CELL, CARDIAC_PROBLEM, DIM, PROBLEM_DIM>
 {
 public:
-    void SetInitialConvergenceParameters()
+    void SetInitialConvergenceParameters() override
     {
         HeartConfig::Instance()->SetUseAbsoluteTolerance(1.0);
     }
-    void UpdateConvergenceParameters()
+    void UpdateConvergenceParameters() override
     {
         HeartConfig::Instance()->SetUseAbsoluteTolerance(HeartConfig::Instance()->GetAbsoluteTolerance()*0.1);
 
     }
-    bool GiveUpConvergence()
+    bool GiveUpConvergence() override
     {
         return HeartConfig::Instance()->GetAbsoluteTolerance()<1e-5;
     }
-    double Abscissa()
+    double Abscissa() override
     {
         return HeartConfig::Instance()->GetAbsoluteTolerance();
     }

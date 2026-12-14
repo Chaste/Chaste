@@ -74,7 +74,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         CellLuoRudy1991FromCellML* first_cell;
         double x = pNode->rGetLocation()[0];
@@ -102,7 +102,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         CellLuoRudy1991FromCellML* second_cell = new CellLuoRudy1991FromCellML(mpSolver, mpZeroStimulus);
         return second_cell;
@@ -117,7 +117,7 @@ public:
     {
     }
 
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<3>* pNode)
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<3>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         double y = pNode->rGetLocation()[1];
@@ -142,7 +142,7 @@ class StimulusFactory2D: public AbstractStimulusFactory<2>
 public:
     StimulusFactory2D() : AbstractStimulusFactory<2>()
     {}
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<2>* pNode)
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<2>* pNode) override
     {
         boost::shared_ptr<SimpleStimulus> p_stimulus ( new SimpleStimulus(-428000, 1.0, 0.1) );
         return p_stimulus;
@@ -155,7 +155,7 @@ class StimulusFactory1D: public AbstractStimulusFactory<1>
 public:
     StimulusFactory1D() : AbstractStimulusFactory<1>()
     {}
-    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<1>* pNode)
+    boost::shared_ptr<AbstractStimulusFunction> CreateStimulusForNode(Node<1>* pNode) override
     {
         boost::shared_ptr<SimpleStimulus> p_stimulus ( new SimpleStimulus(-428000, 1.0, 0.1) );
         return p_stimulus;
@@ -175,7 +175,7 @@ public:
     {
     }
 
-    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex)
+    c_matrix<double,2,2>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,2,2>& rOriginalConductivity, unsigned domainIndex) override
     {
         // Increase by factor of two for element 1
         if (elementIndex == 1)

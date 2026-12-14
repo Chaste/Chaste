@@ -70,7 +70,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ParallelColumnDataWriter();
+    ~ParallelColumnDataWriter() override;
 
     /**
      * Write data for a given variable from a PETSc vector to the dataset.
@@ -97,23 +97,23 @@ public:
      * @param dimensionPosition  The position in column (defaults to -1). This is required if
      *      there is a fixed dimension, and will be the position along that dimension
      */
-    void PutVariable(int variableID, double variableValue, long dimensionPosition = -1);
+    void PutVariable(int variableID, double variableValue, long dimensionPosition = -1) override;
 
     /**
      * End the define mode of the DataWriter.
      */
-    void EndDefineMode();
+    void EndDefineMode() override;
 
     /**
      * Advance along the unlimited dimension. Normally this will be called
      * when all variables in a row have been input.
      */
-    void AdvanceAlongUnlimitedDimension();
+    void AdvanceAlongUnlimitedDimension() override;
 
     /**
      * Close any open files.
      */
-    void Close();
+    void Close() override;
 };
 
 #endif /*PARALLELCOLUMNDATAWRITER_HPP_*/

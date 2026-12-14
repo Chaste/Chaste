@@ -99,7 +99,7 @@ public:
      *
      * @param dt the time step
      */
-    virtual void UpdateNodeLocations(double dt);
+    void UpdateNodeLocations(double dt) override;
 
     /**
      * Outputs CellPopulation parameters to file
@@ -109,7 +109,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

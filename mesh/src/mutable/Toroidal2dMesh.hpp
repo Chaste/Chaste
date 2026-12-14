@@ -263,7 +263,7 @@ public:
     /**
      * Destructor.
      */
-    ~Toroidal2dMesh();
+    ~Toroidal2dMesh() override;
 
     /**
      * Overridden ReMesh() method.
@@ -275,7 +275,7 @@ public:
      *
      * @param rMap a reference to a nodemap which should be created with the required number of nodes.
      */
-    void ReMesh(NodeMap& rMap);
+    void ReMesh(NodeMap& rMap) override;
 
     /**
      * Overridden GetVectorFromAtoB() method.
@@ -287,7 +287,7 @@ public:
      * @param rLocation2 the x and y co-ordinates of point 2
      * @return the vector from location1 to location2
      */
-    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2);
+    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2) override;
 
     /**
      * Overridden SetNode() method.
@@ -299,7 +299,7 @@ public:
      * @param point is the new target location of the node
      * @param concreteMove is set to false if we want to skip the signed area tests
      */
-    void SetNode(unsigned index, ChastePoint<2> point, bool concreteMove);
+    void SetNode(unsigned index, ChastePoint<2> point, bool concreteMove) override;
 
     /**
      * Overridden GetWidth() method.
@@ -310,7 +310,7 @@ public:
      * @param rDimension a dimension (0 or 1)
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Overridden AddNode() method.
@@ -318,7 +318,7 @@ public:
      * @param pNewNode the node to be added to the mesh
      * @return the global index of the new node
      */
-    unsigned AddNode(Node<2>* pNewNode);
+    unsigned AddNode(Node<2>* pNewNode) override;
 
     /**
      * @return whether you have mismatched numbers of left and right boundary nodes
@@ -329,7 +329,7 @@ public:
      * Overridden RefreshMesh method. This method moves node backinto domain and
      * calls RefreshJacobianCachedData.
      */
-    void RefreshMesh();
+    void RefreshMesh() override;
 };
 
 namespace boost

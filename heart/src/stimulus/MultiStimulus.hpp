@@ -81,7 +81,7 @@ public:
     /**
      * Destructor - just calls #Clear().
      */
-    ~MultiStimulus();
+    ~MultiStimulus() override;
 
     /**
      * Combine a stimulus with the existing ones.
@@ -96,13 +96,13 @@ public:
      * @param time  time at which to return the stimulus
      * @return  Magnitude of stimulus at time 'time'.
      */
-     virtual double GetStimulus(double time);
+     double GetStimulus(double time) override;
 
      /**
       * Clear is responsible for managing the memory of
       * delegated stimuli
       */
-     void Clear();
+     void Clear() override;
 };
 
 #include "SerializationExportWrapper.hpp"

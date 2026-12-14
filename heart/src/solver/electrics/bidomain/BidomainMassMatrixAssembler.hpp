@@ -88,7 +88,7 @@ protected:
             ChastePoint<DIM> &rX,
             c_vector<double,2> &rU,
             c_matrix<double,2,DIM> &rGradU /* not used */,
-            Element<DIM,DIM>* pElement);
+            Element<DIM,DIM>* pElement) override;
 
 public:
 
@@ -105,7 +105,7 @@ public:
     /**
      * Destructor.
      */
-    ~BidomainMassMatrixAssembler()
+    ~BidomainMassMatrixAssembler() override
     {
     }
 };

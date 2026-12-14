@@ -176,7 +176,7 @@ protected:
                              double timeStep,
                              double time,
                              std::vector<double>& rCurrentYValues,
-                             std::vector<double>& rNextYValues);
+                             std::vector<double>& rNextYValues) override;
 
 public:
 
@@ -190,7 +190,7 @@ public:
     /**
      * Destructor.
      */
-    ~BackwardEulerIvpOdeSolver();
+    ~BackwardEulerIvpOdeSolver() override;
 
     /**
      * Set the epsilon to use in calculating the

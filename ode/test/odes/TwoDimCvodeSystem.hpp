@@ -49,7 +49,7 @@ public:
         Init();
     }
 
-    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY)
+    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY) override
     {
         SetVectorComponent(rDY, 0, GetVectorComponent(rY, 0));
         SetVectorComponent(rDY, 1, GetVectorComponent(rY, 1));

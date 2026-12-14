@@ -97,7 +97,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~CellId();
+    ~CellId() override;
 
     /**
      * This assigns the cell id to be the maximum current cell id.

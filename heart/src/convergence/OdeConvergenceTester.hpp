@@ -48,7 +48,7 @@ public:
     /**
      * Begin with a coarse ODE step (and 2 ODE solves per PDE time-step)
      */
-    void SetInitialConvergenceParameters()
+    void SetInitialConvergenceParameters() override
     {
         this->PdeTimeStep = 2e-2;
         this->OdeTimeStep = 1e-2;
@@ -56,7 +56,7 @@ public:
     /**
      * Each new run has the #OdeTimeStep halved.
      */
-    void UpdateConvergenceParameters()
+    void UpdateConvergenceParameters() override
     {
         this->OdeTimeStep *= 0.5;
 
@@ -64,14 +64,14 @@ public:
     /**
      * @return true to give up convergence when the Ode time-step is unreasonably small.
      */
-    bool GiveUpConvergence()
+    bool GiveUpConvergence() override
     {
         return this->OdeTimeStep<=1e-5;
     }
     /**
      * @return the #OdeTimeStep as abcissa
      */
-    double Abscissa()
+    double Abscissa() override
     {
         return this->OdeTimeStep;
     }

@@ -135,7 +135,7 @@ protected:
      * @param assembleResidual A bool stating whether to assemble the residual vector.
      * @param assembleJacobian A bool stating whether to assemble the Jacobian matrix.
      */
-    void AssembleSystem(bool assembleResidual, bool assembleJacobian);
+    void AssembleSystem(bool assembleResidual, bool assembleJacobian) override;
 
 public:
 
@@ -152,7 +152,7 @@ public:
 
 
     /** Destructor. */
-    virtual ~IncompressibleNonlinearElasticitySolver()
+    ~IncompressibleNonlinearElasticitySolver() override
     {
     }
 };

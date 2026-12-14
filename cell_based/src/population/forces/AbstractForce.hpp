@@ -77,7 +77,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractForce();
+    ~AbstractForce() override;
 
     /**
      * Calculates the force on each node.

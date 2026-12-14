@@ -63,7 +63,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode) override
     {
         unsigned node_index = pNode->GetIndex();
         if (node_index == mNodeNum)

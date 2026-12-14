@@ -151,7 +151,7 @@ public:
     /**
      * Destructor. Closes any open files.
      */
-    virtual ~ColumnDataWriter();
+    ~ColumnDataWriter() override;
 
     /**
      * Define the unlimited dimension, i.e. the dimension that increases as the simulation progresses.
@@ -162,7 +162,7 @@ public:
      * @return The identifier of the variable
      */
     int DefineUnlimitedDimension(const std::string& rDimensionName,
-                                 const std::string& rDimensionUnits);
+                                 const std::string& rDimensionUnits) override;
 
     /**
      * Define the fixed dimension.
@@ -175,7 +175,7 @@ public:
      */
     int DefineFixedDimension(const std::string& rDimensionName,
                              const std::string& rDimensionUnits,
-                             long dimensionSize);
+                             long dimensionSize) override;
 
     /**
      * Define a variable.
@@ -186,7 +186,7 @@ public:
      * @return The identifier of the variable
      */
     int DefineVariable(const std::string& rVariableName,
-                       const std::string& rVariableUnits);
+                       const std::string& rVariableUnits) override;
 
     /**
      * Set a comment to be written in the info file (optional).
@@ -202,12 +202,12 @@ public:
     /**
      * End the define mode of the DataWriter.
      */
-    virtual void EndDefineMode();
+    void EndDefineMode() override;
 
     /**
      *  Dummy function for DoAdvanceAlongUnlimitedDimension.
      */
-    virtual void AdvanceAlongUnlimitedDimension();
+    void AdvanceAlongUnlimitedDimension() override;
 
     /**
      * Input the variable value to the output file or ancillary file.
@@ -217,12 +217,12 @@ public:
      * @param dimensionPosition  The position in column (defaults to -1). This is required if
      *      there is a fixed dimension, and will be the position along that dimension
      */
-    virtual void PutVariable(int variableID, double variableValue, long dimensionPosition = -1);
+    void PutVariable(int variableID, double variableValue, long dimensionPosition = -1) override;
 
     /**
      * Close any open files.
      */
-    virtual void Close();
+    void Close() override;
 
     /**
      * @return the full pathname of the directory where we're writing files.

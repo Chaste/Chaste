@@ -96,7 +96,7 @@ public:
     /**
      * Write the files using a mesh reader.  Called from WriteFilesUsingMeshReader in the base class.
      */
-    void WriteFiles();
+    void WriteFiles() override;
     /**
      * Write the files using mesh -- this allows the parallel distributed case to write only local data.
      * @param rMesh the mesh
@@ -104,7 +104,7 @@ public:
      *                                     Ignored in this derived class
      */
     void WriteFilesUsingMesh(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>& rMesh,
-                             bool keepOriginalElementIndexing=true);
+                             bool keepOriginalElementIndexing=true) override;
 };
 
 #endif /* XDMFMESHWRITER_HPP_ */

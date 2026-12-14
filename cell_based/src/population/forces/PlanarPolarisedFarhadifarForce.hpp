@@ -89,7 +89,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~PlanarPolarisedFarhadifarForce();
+    ~PlanarPolarisedFarhadifarForce() override;
 
     /**
      * Overridden GetLineTensionParameter() method.
@@ -102,7 +102,7 @@ public:
      *
      * @return the line tension parameter for this edge.
      */
-    virtual double GetLineTensionParameter(Node<DIM>* pNodeA, Node<DIM>* pNodeB, VertexBasedCellPopulation<DIM>& rVertexCellPopulation);
+    double GetLineTensionParameter(Node<DIM>* pNodeA, Node<DIM>* pNodeB, VertexBasedCellPopulation<DIM>& rVertexCellPopulation) override;
 
     /**
      * @return mPlanarPolarisedLineTensionMultiplier
@@ -131,7 +131,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

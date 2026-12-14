@@ -152,12 +152,12 @@ public:
     /**
      * Destructor
      */
-    ~CorriasBuistSMCModified();
+    ~CorriasBuistSMCModified() override;
 
     /**
      * Now empty
      */
-    void VerifyStateVariables();
+    void VerifyStateVariables() override;
 
     /**
      * Calculates the ionic current
@@ -165,7 +165,7 @@ public:
      * @param pStateVariables the state variables of this model
      * @return the total ionic current
      */
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL);
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override;
 
     /**
      * Compute the RHS of the FitHugh-Nagumo system of ODEs
@@ -174,7 +174,7 @@ public:
      * @param rY  current values of the state variables
      * @param rDY  to be filled in with derivatives
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 
 
     /**

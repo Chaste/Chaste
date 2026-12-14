@@ -62,7 +62,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 class TestBidomainWithBathProblem : public CxxTest::TestSuite
 {
 public:
-    void tearDown()
+    void tearDown() override
     {
         HeartConfig::Reset();
     }

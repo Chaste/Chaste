@@ -85,7 +85,7 @@ protected:
      *
      * @param numElemX Number of elements in x-direction (also, the width of the final mesh)
      */
-    void ConstructLinearMesh(unsigned numElemX);
+    void ConstructLinearMesh(unsigned numElemX) override;
 
 
     /**
@@ -101,7 +101,7 @@ protected:
      *        stagger = false gives all back-slash diagonals
      *        stagger = true check-boards the diagonals as forward and back slashes
      */
-    void ConstructRectangularMesh(unsigned numElemX, unsigned numElemY, bool stagger=true);
+    void ConstructRectangularMesh(unsigned numElemX, unsigned numElemY, bool stagger=true) override;
 
 
     /**
@@ -114,7 +114,7 @@ protected:
      * @param numElemY Number of elements in y-direction (also, the height of the final mesh)
      * @param numElemZ Number of elements in y-direction (also, the depth of the final mesh)
      */
-    void ConstructCuboid(unsigned numElemX, unsigned numElemY, unsigned numElemZ);
+    void ConstructCuboid(unsigned numElemX, unsigned numElemY, unsigned numElemZ) override;
 
     /**
      * A helper method used in the private structured mesh constructors (ConstructRectangularMesh etc).
@@ -173,7 +173,7 @@ public:
      *
      * @param rMeshReader the mesh reader
      */
-    void ConstructFromMeshReader(AbstractMeshReader<DIM, DIM>& rMeshReader);
+    void ConstructFromMeshReader(AbstractMeshReader<DIM, DIM>& rMeshReader) override;
 
     /**
      * Load a quadratic mesh from a linear mesh file.
@@ -187,7 +187,7 @@ public:
     /**
      *  @return the number of vertices, ie non-internal (non-quadratic), nodes.
      */
-    unsigned GetNumVertices() const;
+    unsigned GetNumVertices() const override;
 };
 
 #include "SerializationExportWrapper.hpp"

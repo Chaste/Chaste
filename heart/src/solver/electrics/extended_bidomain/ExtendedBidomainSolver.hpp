@@ -83,7 +83,7 @@ private:
      *
      *  @param initialSolution initial solution
      */
-    void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 
     /**
      *  Implementation of SetupLinearSystem() which uses the assembler to compute the
@@ -93,7 +93,7 @@ private:
      *  @param currentSolution Solution at current time
      *  @param computeMatrix Whether to compute the matrix of the linear system
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix);
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override;
 
 
 public:
@@ -113,7 +113,7 @@ public:
     /**
      * Destructor
      */
-    ~ExtendedBidomainSolver();
+    ~ExtendedBidomainSolver() override;
 };
 
 

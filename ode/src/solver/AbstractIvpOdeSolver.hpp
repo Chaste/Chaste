@@ -162,7 +162,7 @@ public:
     /**
      * Virtual destructor since we have virtual methods.
      */
-    virtual ~AbstractIvpOdeSolver();
+    ~AbstractIvpOdeSolver() override;
 };
 
 CLASS_IS_ABSTRACT(AbstractIvpOdeSolver)

@@ -234,7 +234,7 @@ public:
     /**
      * Destructor
      */
-    virtual ~ExtendedBidomainTissue();
+    ~ExtendedBidomainTissue() override;
 
     /**
      * Sets the value of the conductivities for the second cell.
@@ -289,7 +289,7 @@ public:
      * @param nextTime  when to simulate the cells until
      * @param updateVoltage (unused here)
      */
-    virtual void SolveCellSystems(Vec existingSolution, double time, double nextTime, bool updateVoltage = false);
+    void SolveCellSystems(Vec existingSolution, double time, double nextTime, bool updateVoltage = false) override;
 
     /**
      * Convenience method for intracellular conductivity tensors creation for the second cell
@@ -315,7 +315,7 @@ public:
      * @return the extracellular conductivity tensor for the given element
      * @param elementIndex  index of the element of interest
      */
-     const c_matrix<double, SPACE_DIM, SPACE_DIM>& rGetExtracellularConductivityTensor(unsigned elementIndex);
+     const c_matrix<double, SPACE_DIM, SPACE_DIM>& rGetExtracellularConductivityTensor(unsigned elementIndex) override;
 
      /**
       * @return the intracellular conductivity tensor for the given element for tehs econd cell

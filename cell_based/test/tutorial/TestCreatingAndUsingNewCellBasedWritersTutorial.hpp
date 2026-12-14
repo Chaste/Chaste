@@ -107,7 +107,7 @@ public:
           mColour(colour)
     {}
 
-    ~MotileCellProperty()
+    ~MotileCellProperty() override
     {}
 
     unsigned GetColour() const
@@ -161,7 +161,7 @@ public:
     /*
      * The next method provides functionality that will be used in future for outputting data to VTK.
      */
-    double GetCellDataForVtkOutput(CellPtr pCell, AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation)
+    double GetCellDataForVtkOutput(CellPtr pCell, AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation) override
     {
         return pCell->HasCellProperty<MotileCellProperty>();
     }
@@ -176,7 +176,7 @@ public:
      * The base class handles writing the timestamp and newline for each simulation timestep, so we
      * don't need to worry about that.
      */
-    void VisitCell(CellPtr pCell, AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation)
+    void VisitCell(CellPtr pCell, AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation) override
     {
         *this->mpOutStream << pCellPopulation->GetLocationIndexUsingCell(pCell) << " ";
 

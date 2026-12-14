@@ -75,7 +75,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~DeltaNotchEdgeInteriorTrackingModifier();
+    ~DeltaNotchEdgeInteriorTrackingModifier() override;
 
     /**
      * Overridden UpdateAtEndOfTimeStep() method.
@@ -84,7 +84,7 @@ public:
      *
      * @param rCellPopulation reference to the cell population
      */
-    virtual void UpdateAtEndOfTimeStep(AbstractCellPopulation<DIM,DIM>& rCellPopulation);
+    void UpdateAtEndOfTimeStep(AbstractCellPopulation<DIM,DIM>& rCellPopulation) override;
 
     /**
      * Overridden SetupSolve() method.
@@ -94,7 +94,7 @@ public:
      * @param rCellPopulation reference to the cell population
      * @param outputDirectory the output directory, relative to where Chaste output is stored
      */
-    virtual void SetupSolve(AbstractCellPopulation<DIM,DIM>& rCellPopulation, std::string outputDirectory);
+    void SetupSolve(AbstractCellPopulation<DIM,DIM>& rCellPopulation, std::string outputDirectory) override;
 
     /**
      * Helper method to compute the mean level of Delta in each cell's neighbours and store these in the CellData.
@@ -113,7 +113,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputSimulationModifierParameters(out_stream& rParamsFile);
+    void OutputSimulationModifierParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

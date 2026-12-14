@@ -123,7 +123,7 @@ public:
     /* The second public method overrides `CheckAndLabelCellsForApoptosisOrDeath()`.
      * This method iterates over all cells in the population, and calls `KillCell()` on
      * any cell whose centre is located outside the ellipse $(\frac{x}{20})^2 + (\frac{y}{10})^2 < 1$. */
-    void CheckAndLabelCellsForApoptosisOrDeath()
+    void CheckAndLabelCellsForApoptosisOrDeath() override
     {
         for (AbstractCellPopulation<2>::Iterator cell_iter = this->mpCellPopulation->Begin();
             cell_iter != this->mpCellPopulation->End();
@@ -147,7 +147,7 @@ public:
      * Nonetheless, we still need to override the method, since it is pure virtual in the base
      * class.
      */
-    void OutputCellKillerParameters(out_stream& rParamsFile)
+    void OutputCellKillerParameters(out_stream& rParamsFile) override
     {
         AbstractCellKiller<2>::OutputCellKillerParameters(rParamsFile);
     }
