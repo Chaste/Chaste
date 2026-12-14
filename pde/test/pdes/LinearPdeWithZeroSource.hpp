@@ -45,17 +45,17 @@ template <int SPACE_DIM>
 class LinearPdeWithZeroSource:public AbstractLinearEllipticPde<SPACE_DIM,SPACE_DIM>
 {
 public:
-    double ComputeConstantInUSourceTerm(const ChastePoint<SPACE_DIM>&, Element<SPACE_DIM,SPACE_DIM>*)
+    double ComputeConstantInUSourceTerm(const ChastePoint<SPACE_DIM>&, Element<SPACE_DIM,SPACE_DIM>*) override
     {
         return 0.0;
     }
 
-    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<SPACE_DIM>&, Element<SPACE_DIM,SPACE_DIM>*)
+    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<SPACE_DIM>&, Element<SPACE_DIM,SPACE_DIM>*) override
     {
         return 0.0;
     }
 
-    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& x)
+    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& x) override
     {
         return identity_matrix<double>(SPACE_DIM);
     }

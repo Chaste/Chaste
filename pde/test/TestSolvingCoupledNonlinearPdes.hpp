@@ -65,12 +65,12 @@ class MySimpleNonlinearCoupledSolver : public AbstractNonlinearAssemblerSolverHy
 {
 private:
     double mLambda;
-    virtual c_matrix<double,2*(DIM+1),2*(DIM+1) > ComputeMatrixTerm(c_vector<double, DIM+1>& rPhi,
+    c_matrix<double,2*(DIM+1),2*(DIM+1) > ComputeMatrixTerm(c_vector<double, DIM+1>& rPhi,
             c_matrix<double, DIM, DIM+1>& rGradPhi,
             ChastePoint<DIM>& rX,
             c_vector<double,2>& rU,
             c_matrix<double,2,DIM>& rGradU,
-            Element<DIM,DIM>* pElement)
+            Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,2*(DIM+1),2*(DIM+1)> ret = zero_matrix<double>(2*(DIM+1), 2*(DIM+1));
 
@@ -91,12 +91,12 @@ private:
     }
 
 
-    virtual c_vector<double,2*(DIM+1)> ComputeVectorTerm(c_vector<double, DIM+1>& rPhi,
+    c_vector<double,2*(DIM+1)> ComputeVectorTerm(c_vector<double, DIM+1>& rPhi,
                                                          c_matrix<double, DIM, DIM+1>& rGradPhi,
                                                          ChastePoint<DIM>& rX,
                                                          c_vector<double,2>& rU,
                                                          c_matrix<double,2,DIM>& rGradU,
-                                                         Element<DIM,DIM>* pElement)
+                                                         Element<DIM,DIM>* pElement) override
     {
         c_vector<double,2*(DIM+1)> ret;
 
@@ -121,7 +121,7 @@ public:
         mLambda = lambda;
     }
 
-    virtual ~MySimpleNonlinearCoupledSolver()
+    ~MySimpleNonlinearCoupledSolver() override
     {
     }
 };
@@ -146,12 +146,12 @@ private:
         return 0;
     }
 
-    virtual c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
+    c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
                                                                c_matrix<double, 2, 2+1>& rGradPhi,
                                                                ChastePoint<2>& rX,
                                                                c_vector<double,2>& rU,
                                                                c_matrix<double,2,2>& rGradU,
-                                                               Element<2,2>* pElement)
+                                                               Element<2,2>* pElement) override
     {
         c_matrix<double,2*(2+1),2*(2+1)> ret;
 
@@ -173,12 +173,12 @@ private:
         return ret;
     }
 
-    virtual c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
+    c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
                                                        c_matrix<double, 2, 2+1>& rGradPhi,
                                                        ChastePoint<2>& rX,
                                                        c_vector<double,2>& rU,
                                                        c_matrix<double,2,2>& rGradU,
-                                                       Element<2,2>* pElement)
+                                                       Element<2,2>* pElement) override
     {
         c_vector<double,2*(2+1)> ret;
 

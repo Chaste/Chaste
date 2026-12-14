@@ -45,7 +45,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 // Very simple toy time-adaptivity controller
 class ToyController : public AbstractTimeAdaptivityController
 {
-    double ComputeTimeStep(double currentTime, Vec currentSolution)
+    double ComputeTimeStep(double currentTime, Vec currentSolution) override
     {
         if (currentTime < 1)
         {

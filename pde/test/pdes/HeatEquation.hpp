@@ -48,17 +48,17 @@ class HeatEquation : public AbstractLinearParabolicPde<SPACE_DIM>
 {
 
 public:
-    double ComputeSourceTerm(const ChastePoint<SPACE_DIM>& , double, Element<SPACE_DIM,SPACE_DIM>* pElement=NULL)
+    double ComputeSourceTerm(const ChastePoint<SPACE_DIM>& , double, Element<SPACE_DIM,SPACE_DIM>* pElement=NULL) override
     {
         return 0.0;
     }
 
-    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& , Element<SPACE_DIM,SPACE_DIM>* pElement=NULL)
+    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& , Element<SPACE_DIM,SPACE_DIM>* pElement=NULL) override
     {
         return identity_matrix<double>(SPACE_DIM);
     }
 
-    double ComputeDuDtCoefficientFunction(const ChastePoint<SPACE_DIM>& )
+    double ComputeDuDtCoefficientFunction(const ChastePoint<SPACE_DIM>& ) override
     {
         return 1;
     }

@@ -46,34 +46,34 @@ class ExampleNasty2dNonlinearEllipticPde:public AbstractNonlinearEllipticPde<2>
 {
 public:
 
-    double ComputeLinearSourceTerm(const ChastePoint<2>& )
+    double ComputeLinearSourceTerm(const ChastePoint<2>& ) override
     {
         return 0;
     }
 
-    double ComputeNonlinearSourceTerm(const ChastePoint<2>& p, double u)
+    double ComputeNonlinearSourceTerm(const ChastePoint<2>& p, double u) override
     {
         double x = p[0];
         double y = p[1];
         return -4*(u*cos(x)*cos(x) + sin(x)*sin(x)*cos(x)*cos(x) + y*y);
     }
 
-    c_matrix<double, 2, 2> ComputeDiffusionTerm(const ChastePoint<2>& , double u)
+    c_matrix<double, 2, 2> ComputeDiffusionTerm(const ChastePoint<2>& , double u) override
     {
         return identity_matrix<double>(2)*u;
     }
 
-    c_matrix<double, 2, 2> ComputeDiffusionTermPrime(const ChastePoint<2>& , double )
+    c_matrix<double, 2, 2> ComputeDiffusionTermPrime(const ChastePoint<2>& , double ) override
     {
         return identity_matrix<double>(2);
     }
 
-    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& p, double )
+    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& p, double ) override
     {
         return -(cos(p[0])*cos(p[0]));
     }
 
-    virtual ~ExampleNasty2dNonlinearEllipticPde()
+    ~ExampleNasty2dNonlinearEllipticPde() override
     {}
 };
 

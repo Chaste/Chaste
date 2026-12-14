@@ -58,7 +58,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         return -mCoefficient*rPhi;
     }
@@ -69,7 +69,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         c_matrix<double, 2, 2> mass_matrix = outer_prod(rPhi, rPhi);
         return mCoefficient*mass_matrix;
@@ -93,7 +93,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         assert(fabs(rU(0)-10.0)<1e-6); // check u has been passed through correctly as 10 - see TestExceptionsAndSetCurrentSolution() below
         return zero_vector<double>(2);
@@ -115,7 +115,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         return zero_matrix<double>(2,2);
     }

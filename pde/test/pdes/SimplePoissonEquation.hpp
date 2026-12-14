@@ -46,17 +46,17 @@ template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 class SimplePoissonEquation : public AbstractLinearEllipticPde<ELEMENT_DIM,SPACE_DIM>
 {
 public:
-    double ComputeConstantInUSourceTerm(const ChastePoint<SPACE_DIM>&, Element<ELEMENT_DIM,SPACE_DIM>* )
+    double ComputeConstantInUSourceTerm(const ChastePoint<SPACE_DIM>&, Element<ELEMENT_DIM,SPACE_DIM>* ) override
     {
         return 1.0;
     }
 
-    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<SPACE_DIM>&, Element<ELEMENT_DIM,SPACE_DIM>* )
+    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<SPACE_DIM>&, Element<ELEMENT_DIM,SPACE_DIM>* ) override
     {
         return 0.0;
     }
 
-    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& )
+    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& ) override
     {
         return identity_matrix<double>(SPACE_DIM);
     }

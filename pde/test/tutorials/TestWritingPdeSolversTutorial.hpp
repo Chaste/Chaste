@@ -195,7 +195,7 @@ private:
                                                ChastePoint<2>& rX           /* physical coordinate of quad point */,
                                                c_vector<double,2>& rU       /* current solution (unused here as a linear static problem */,
                                                c_matrix<double,2,2>& rGradU /* current solution gradient (unused here as a linear static problem */,
-                                               Element<2,2>* pElement)
+                                               Element<2,2>* pElement) override
     {
         /*
          * Set up the matrix, which corresponds to the elemental contribution for the matrix
@@ -230,7 +230,7 @@ private:
                                            ChastePoint<2>& rX,
                                            c_vector<double,2>& rU,
                                            c_matrix<double,2,2>& rGradU,
-                                           Element<2,2>* pElement)
+                                           Element<2,2>* pElement) override
     {
         c_vector<double,2*3> ret;
 
@@ -245,7 +245,7 @@ private:
      * provide the following method, which links the two. Just copy and paste
      * the following.
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         SetupGivenLinearSystem(currentSolution, computeMatrix, this->mpLinearSystem);
     }
@@ -336,7 +336,7 @@ private:
                                                ChastePoint<2>& rX,
                                                c_vector<double,3>& rU,
                                                c_matrix<double,3,2>& rGradU,
-                                               Element<2,2>* pElement)
+                                               Element<2,2>* pElement) override
     {
         c_matrix<double,9,9> ret = zero_matrix<double>(9,9);
 
@@ -375,7 +375,7 @@ private:
                                            ChastePoint<2>& rX,
                                            c_vector<double,3>& rU,
                                            c_matrix<double,3,2>& rGradU,
-                                           Element<2,2>* pElement)
+                                           Element<2,2>* pElement) override
     {
         c_vector<double,3*3> ret;
 
@@ -399,7 +399,7 @@ private:
     }
 
     /* Define this method as before */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         SetupGivenLinearSystem(currentSolution, computeMatrix, this->mpLinearSystem);
     }

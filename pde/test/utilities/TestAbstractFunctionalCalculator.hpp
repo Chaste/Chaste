@@ -59,7 +59,7 @@ class VolumeCalculator : public AbstractFunctionalCalculator<DIM,DIM,1>
 {
     double GetIntegrand(ChastePoint<DIM>& rX,
                         c_vector<double,1>& rU,
-                        c_matrix<double,1,DIM>& rGradU)
+                        c_matrix<double,1,DIM>& rGradU) override
     {
         return 1.0;
     }
@@ -70,7 +70,7 @@ class ExampleFunctionalOne : public AbstractFunctionalCalculator<2,2,2>
 {
     double GetIntegrand(ChastePoint<2>& rX,
                         c_vector<double,2>& rU,
-                        c_matrix<double,2,2>& rGradU)
+                        c_matrix<double,2,2>& rGradU) override
     {
         return rX[0]*rU[0] + rX[1]*rU[1];
     }
@@ -81,7 +81,7 @@ class ExampleFunctionalTwo : public AbstractFunctionalCalculator<2,2,2>
 {
     double GetIntegrand(ChastePoint<2>& rX,
                         c_vector<double,2>& rU,
-                        c_matrix<double,2,2>& rGradU)
+                        c_matrix<double,2,2>& rGradU) override
     {
         return rX[0]*rU[0] + rX[1]*rU[1] + 0.5*(rGradU(0,0)+rGradU(0,1)+rGradU(1,0)+rGradU(1,1));
     }
@@ -91,7 +91,7 @@ class ExampleFunctionalThree : public AbstractFunctionalCalculator<2,2,2>
 {
     double GetIntegrand(ChastePoint<2>& rX,
                         c_vector<double,2>& rU,
-                        c_matrix<double,2,2>& rGradU)
+                        c_matrix<double,2,2>& rGradU) override
     {
         return  rX[0]*rX[1]*rU[1];
     }

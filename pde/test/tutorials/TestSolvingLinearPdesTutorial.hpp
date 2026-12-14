@@ -122,21 +122,21 @@ public:
     /* The first method which has to be implemented returns the constant
      * (not dependent on u) part of the source term, which for our PDE is
      * $x^2 + y^2$. */
-    double ComputeConstantInUSourceTerm(const ChastePoint<2>& rX, Element<2,2>* pElement)
+    double ComputeConstantInUSourceTerm(const ChastePoint<2>& rX, Element<2,2>* pElement) override
     {
         return rX[0]*rX[0] + rX[1]*rX[1];
     }
 
     /* The second method which has to be implemented returns the coefficient in the linear-in-u
      * part of the source term, which for our PDE is just 1.0. */
-    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2>& rX, Element<2,2>* pElement)
+    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2>& rX, Element<2,2>* pElement) override
     {
         return 1.0;
     }
 
     /* The third method returns the diffusion tensor $D$. Note that the diffusion tensor should
      * be symmetric and positive definite for a physical, well-posed problem. */
-    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& rX)
+    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& rX) override
     {
         return mDiffusionTensor;
     }
