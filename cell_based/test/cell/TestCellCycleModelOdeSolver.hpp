@@ -235,6 +235,7 @@ public:
         TS_ASSERT_THROWS_NOTHING(p_solver->SetMaxSteps(1000));
         TS_ASSERT_THROWS_NOTHING(p_solver->SetTolerances(1e-5, 1e-5));
     }
+#endif
 
     void TestArchiving()
     {
