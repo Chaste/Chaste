@@ -45,6 +45,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "Version.hpp"
 #include "Exception.hpp"
 
+#include <algorithm>
 #include <mpi.h> // For MPI_Send, MPI_Recv
 
 const char* MeshEventHandler::EventName[] = { "Tri write","BinTri write","VTK write","PVTK write", "node write", "ele write", "face write", "ncl write", "comm1","comm2","Total"};
@@ -150,10 +151,7 @@ std::vector<double> AbstractTetrahedralMeshWriter<ELEMENT_DIM, SPACE_DIM>::GetNe
         boost::scoped_array<double> raw_coords(new double[SPACE_DIM]);
         MPI_Recv(raw_coords.get(), SPACE_DIM, MPI_DOUBLE, MPI_ANY_SOURCE, mNodeCounterForParallelMesh, PETSC_COMM_WORLD, &status);
         assert(status.MPI_ERROR == MPI_SUCCESS);
-        for (unsigned j=0; j<coords.size(); j++)
-        {
-            coords[j] = raw_coords[j];
-        }
+        std::copy(raw_coords.get(), raw_coords.get() + coords.size(), coords.begin());
 
         mNodeCounterForParallelMesh++;
         return coords;

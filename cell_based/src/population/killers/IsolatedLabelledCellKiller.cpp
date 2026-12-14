@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+
 #include "IsolatedLabelledCellKiller.hpp"
 #include "VertexBasedCellPopulation.hpp"
 #include "CellLabel.hpp"
@@ -72,19 +74,12 @@ void IsolatedLabelledCellKiller<DIM>::CheckAndLabelCellsForApoptosisOrDeath()
                 std::set<unsigned> neighbouring_elem_indices = vertex_mesh.GetNeighbouringElementIndices(elem_index);
 
                 // Check if any of the corresponding cells have the CellLabel property...
-                unsigned num_labelled_neighbours = 0;
-                for (std::set<unsigned>::iterator elem_iter = neighbouring_elem_indices.begin();
-                     elem_iter != neighbouring_elem_indices.end();
-                     ++elem_iter)
-                {
-                    if (this->mpCellPopulation->GetCellUsingLocationIndex(*elem_iter)->template HasCellProperty<CellLabel>())
-                    {
-                        num_labelled_neighbours++;
-                    }
-                }
+                bool has_labelled_neighbour = std::any_of(neighbouring_elem_indices.begin(), neighbouring_elem_indices.end(),
+                                                          [this](unsigned neighbourIndex)
+                                                          { return this->mpCellPopulation->GetCellUsingLocationIndex(neighbourIndex)->template HasCellProperty<CellLabel>(); });
 
                 // ...and if none do, then kill this cell
-                if (num_labelled_neighbours == 0)
+                if (!has_labelled_neighbour)
                 {
                     // Mark the cell as killed and store removal information if required.
                     this->mpCellPopulation->KillCell(*cell_iter, "IsolatedLabelledCellKiller");

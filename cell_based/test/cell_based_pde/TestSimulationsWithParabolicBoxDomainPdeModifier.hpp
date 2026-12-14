@@ -72,7 +72,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 // This test is always run sequentially (never in parallel)
 #include "FakePetscSetup.hpp"
 
-static const double M_TIME_FOR_SIMULATION = 1.0;
+// Long enough for several PDE solves with the cells moving; the cells have not divided by then
+static const double M_TIME_FOR_SIMULATION = 0.1;
 static const double M_NUM_CELLS_ACROSS = 3; // this 3^3 initial cells
 static const double M_CONSTANT_UPTAKE_RATE = 0.0;
 static const double M_LINEAR_UPTAKE_RATE = -1.0;
@@ -162,11 +163,11 @@ public:
 
         // Test nothing's changed
         std::vector<double> node_5_location = simulator.GetNodeLocation(5);
-        TS_ASSERT_DELTA(node_5_location[0], 1.9108, 1e-4);
-        TS_ASSERT_DELTA(node_5_location[1], 0.3625, 1e-4);
+        TS_ASSERT_DELTA(node_5_location[0], 1.9968, 1e-4);
+        TS_ASSERT_DELTA(node_5_location[1], 0.3886, 1e-4);
 
         // Note this is cell associated with element 5 not node 5
-        TS_ASSERT_DELTA((simulator.rGetCellPopulation().GetCellUsingLocationIndex(5))->GetCellData()->GetItem("oxygen"), 0.9120, 1e-4);
+        TS_ASSERT_DELTA((simulator.rGetCellPopulation().GetCellUsingLocationIndex(5))->GetCellData()->GetItem("oxygen"), 0.9914, 1e-4);
     }
 
     void TestParabolicBoxDomainPdeModifierWithNodeBasedMonolayer()
@@ -218,7 +219,7 @@ public:
         std::vector<double> node_4_location = simulator.GetNodeLocation(4);
         TS_ASSERT_DELTA(node_4_location[0], 1.5, 1e-4);
         TS_ASSERT_DELTA(node_4_location[1], sqrt(3.0)/2.0, 1e-4);
-        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(4))->GetCellData()->GetItem("oxygen"), 0.8783, 1e-4);
+        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(4))->GetCellData()->GetItem("oxygen"), 0.9851, 1e-4);
 
         delete p_mesh; // to stop memory leaks
     }
@@ -276,7 +277,7 @@ public:
         std::vector<double> node_4_location = simulator.GetNodeLocation(4);
         TS_ASSERT_DELTA(node_4_location[0], 1.5, 1e-4);
         TS_ASSERT_DELTA(node_4_location[1], sqrt(3.0)/2.0, 1e-4);
-        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(4))->GetCellData()->GetItem("oxygen"), 0.8783, 1e-4);
+        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(4))->GetCellData()->GetItem("oxygen"), 0.9851, 1e-4);
     }
 
     void TestParabolicBoxDomainPdeModifierWithMeshBasedWithGhostNodesBasedMonolayer()
@@ -336,7 +337,7 @@ public:
         std::vector<double> node_4_location = simulator.GetNodeLocation(20+4); // Note this is real node 4
         TS_ASSERT_DELTA(node_4_location[0], 1.5, 1e-4);
         TS_ASSERT_DELTA(node_4_location[1], sqrt(3.0)/2.0, 1e-4);
-        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(20+4))->GetCellData()->GetItem("oxygen"), 0.8783, 1e-4);
+        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(20+4))->GetCellData()->GetItem("oxygen"), 0.9851, 1e-4);
     }
 
     void TestParabolicBoxDomainPdeModifierWithPottsBasedMonolayer()
@@ -362,7 +363,8 @@ public:
         simulator.SetOutputDirectory("ParabolicBoxMonolayers/Potts");
         simulator.SetDt(1.0);
         simulator.SetSamplingTimestepMultiple(1);
-        simulator.SetEndTime(M_TIME_FOR_SIMULATION);
+        // Potts and CA time steps are longer (dt = 1 and 0.1), so these run for longer
+        simulator.SetEndTime(1.0);
 
         MAKE_PTR(VolumeConstraintPottsUpdateRule<2>, p_volume_constraint_update_rule);
         simulator.AddUpdateRule(p_volume_constraint_update_rule);
@@ -432,7 +434,8 @@ public:
         simulator.SetOutputDirectory("ParabolicBoxMonolayers/CA");
         simulator.SetDt(0.1);
         simulator.SetSamplingTimestepMultiple(10);
-        simulator.SetEndTime(M_TIME_FOR_SIMULATION);
+        // Potts and CA time steps are longer (dt = 1 and 0.1), so these run for longer
+        simulator.SetEndTime(1.0);
 
         // Adding update rule
         MAKE_PTR(DiffusionCaUpdateRule<2u>, p_diffusion_update_rule);

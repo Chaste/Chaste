@@ -44,12 +44,7 @@ AbstractConductivityTensors<ELEMENT_DIM,SPACE_DIM>::AbstractConductivityTensors(
       mUseFibreOrientation(false),
       mInitialised(false)
 {
-    double init_data[]={DBL_MAX, DBL_MAX, DBL_MAX};
-
-    for (unsigned dim=0; dim<SPACE_DIM; dim++)
-    {
-         mConstantConductivities[dim] = init_data[dim];
-    }
+    mConstantConductivities = scalar_vector<double>(SPACE_DIM, DBL_MAX);
 }
 
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>

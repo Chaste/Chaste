@@ -102,10 +102,7 @@ void NormallyDistributedTargetAreaModifier<DIM>::UpdateTargetAreaOfCell(CellPtr 
         double time_spent_apoptotic = SimulationTime::Instance()->GetTime() - pCell->GetStartOfApoptosisTime();
 
         cell_target_area *= 1.0 - 0.5/(pCell->GetApoptosisTime())*time_spent_apoptotic;
-        if (cell_target_area < 0)
-        {
-            cell_target_area = 0;
-        }
+        cell_target_area = std::max(cell_target_area, 0.0);
     }
     else
     {

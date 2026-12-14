@@ -35,8 +35,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef FILECOMPARISON_HPP_
 #define FILECOMPARISON_HPP_
 
-#include "AbstractFileComparison.hpp"
+#include <algorithm>
 #include <vector>
+#include "AbstractFileComparison.hpp"
 
 #include <cxxtest/TestSuite.h>
 
@@ -205,18 +206,10 @@ public:
 
             if (mIgnoreCommentLines)
             {
-                bool skip_this_line = false;
-                for (unsigned i=0; i<mCommentLineStarts.size(); i++)
-                {
-                    // Check for lines starting with a comment symbol
-                    size_t found1 = buffer1.find(mCommentLineStarts[i]);
-                    size_t found2 = buffer2.find(mCommentLineStarts[i]);
-                    if (found1 == 0 && found2 == 0)
-                    {
-                        skip_this_line = true;
-                        break;
-                    }
-                }
+                // Check for lines starting with a comment symbol
+                bool skip_this_line = std::any_of(mCommentLineStarts.begin(), mCommentLineStarts.end(),
+                                                  [&](const std::string& rStart)
+                                                  { return buffer1.find(rStart) == 0 && buffer2.find(rStart) == 0; });
                 if (skip_this_line)
                 {
                     continue;
@@ -226,17 +219,12 @@ public:
             // Check for lines containing ignorable text
             if (!mIgnorableContent.empty())
             {
-                bool skip_this_line = false;
-                for (const std::string& rText : mIgnorableContent)
-                {
-                    size_t found1 = buffer1.find(rText);
-                    size_t found2 = buffer2.find(rText);
-                    if (found1 != std::string::npos && found2 != std::string::npos)
-                    {
-                        skip_this_line = true;
-                        break;
-                    }
-                }
+                bool skip_this_line = std::any_of(mIgnorableContent.begin(), mIgnorableContent.end(),
+                                                  [&](const std::string& rText)
+                                                  {
+                                                      return buffer1.find(rText) != std::string::npos
+                                                          && buffer2.find(rText) != std::string::npos;
+                                                  });
                 if (skip_this_line)
                 {
                     continue;

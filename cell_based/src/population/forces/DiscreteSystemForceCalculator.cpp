@@ -35,6 +35,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "DiscreteSystemForceCalculator.hpp"
 
+#include <numeric>
+
 DiscreteSystemForceCalculator::DiscreteSystemForceCalculator(MeshBasedCellPopulation<2>& rCellPopulation,
                                                              std::vector<boost::shared_ptr<AbstractTwoBodyInteractionForce<2> > > forceCollection)
     : mrCellPopulation(rCellPopulation),
@@ -148,16 +150,11 @@ std::vector<double> DiscreteSystemForceCalculator::CalculateFtAndFn(unsigned ind
 
         if (sin(alpha-theta) > DBL_EPSILON)
         {
-            // Initialise a zero force vector between neighbouring nodes
-            c_vector<double,2> force_between_nodes = zero_vector<double>(2);
-
-            // Iterate over vector of forces present and add up forces between nodes
-            for (std::vector<boost::shared_ptr<AbstractTwoBodyInteractionForce<2> > >::iterator force_iter = mForceCollection.begin();
-                 force_iter != mForceCollection.end();
-                 ++force_iter)
-            {
-               force_between_nodes += (*force_iter)->CalculateForceBetweenNodes(index, *iter, mrCellPopulation);
-            }
+            // Add up the forces between neighbouring nodes
+            c_vector<double,2> force_between_nodes = std::accumulate(mForceCollection.begin(), mForceCollection.end(),
+                c_vector<double,2>(zero_vector<double>(2)),
+                [&](const c_vector<double,2>& rTotal, const boost::shared_ptr<AbstractTwoBodyInteractionForce<2> >& pForce)
+                { return c_vector<double,2>(rTotal + pForce->CalculateForceBetweenNodes(index, *iter, mrCellPopulation)); });
 
             unit_vec_between_nodes[0] = cos(alpha);
             unit_vec_between_nodes[1] = sin(alpha);

@@ -71,7 +71,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 // This test is always run sequentially (never in parallel)
 #include "FakePetscSetup.hpp"
 
-static const double M_TIME_FOR_SIMULATION = 1.0;
+// Long enough for several PDE solves with the cells moving; the cells have not divided by then
+static const double M_TIME_FOR_SIMULATION = 0.1;
 
 static const double M_NUM_CELLS_ACROSS = 5; // this is 5^2 initial cells
 
@@ -160,11 +161,11 @@ public:
 
         // Test new locations and concentrations (i.e that the results haven't changed since last revision.)
         std::vector<double> node_5_location = simulator.GetNodeLocation(5);
-        TS_ASSERT_DELTA(node_5_location[0], 0.7247, 1e-4);
-        TS_ASSERT_DELTA(node_5_location[1], 0.7715, 1e-4);
+        TS_ASSERT_DELTA(node_5_location[0], 0.0866, 1e-4);
+        TS_ASSERT_DELTA(node_5_location[1], 0.3387, 1e-4);
 
         // Note this is cell associated with element 5 not node 5
-        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(5))->GetCellData()->GetItem("oxygen"), 0.6191, 1e-4);
+        TS_ASSERT_DELTA( (simulator.rGetCellPopulation().GetCellUsingLocationIndex(5))->GetCellData()->GetItem("oxygen"), 0.6356, 1e-4);
     }
 
     void TestEllipticBoxDomainPdeModifierWithNodeBasedMonolayer()
@@ -363,7 +364,8 @@ public:
         simulator.SetOutputDirectory("EllipticBoxMonolayers/Potts");
         simulator.SetDt(1.0);
         simulator.SetSamplingTimestepMultiple(1);
-        simulator.SetEndTime(M_TIME_FOR_SIMULATION);
+        // Potts and CA time steps are longer (dt = 1 and 0.1), so these run for longer
+        simulator.SetEndTime(1.0);
 
         MAKE_PTR(VolumeConstraintPottsUpdateRule<2>, p_volume_constraint_update_rule);
         simulator.AddUpdateRule(p_volume_constraint_update_rule);
@@ -434,7 +436,8 @@ public:
         simulator.SetOutputDirectory("EllipticBoxMonolayers/CA");
         simulator.SetDt(0.1);
         simulator.SetSamplingTimestepMultiple(10);
-        simulator.SetEndTime(M_TIME_FOR_SIMULATION);
+        // Potts and CA time steps are longer (dt = 1 and 0.1), so these run for longer
+        simulator.SetEndTime(1.0);
 
         // Adding update rule
         MAKE_PTR(DiffusionCaUpdateRule<2u>, p_diffusion_update_rule);

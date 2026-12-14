@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef ABSTRACTCONTINUUMMECHANICSSOLVER_HPP_
 #define ABSTRACTCONTINUUMMECHANICSSOLVER_HPP_
 
+#include <algorithm>
+
 #include "ContinuumMechanicsProblemDefinition.hpp"
 #include "CompressibilityType.hpp"
 #include "LinearSystem.hpp"
@@ -865,10 +867,7 @@ void AbstractContinuumMechanicsSolver<DIM>::AllocateMatrixMemory()
         // for the number of non-zeros for each DOF associated with that node.
 
         int* num_non_zeros_each_row = new int[mNumDofs];
-        for (unsigned i=0; i<mNumDofs; i++)
-        {
-            num_non_zeros_each_row[i] = 0;
-        }
+        std::fill_n(num_non_zeros_each_row, mNumDofs, 0);
 
         for (typename AbstractMesh<DIM,DIM>::NodeIterator iter = mrQuadMesh.GetNodeIteratorBegin();
              iter != mrQuadMesh.GetNodeIteratorEnd();
@@ -940,10 +939,7 @@ void AbstractContinuumMechanicsSolver<DIM>::AllocateMatrixMemory()
                 num_non_zeros_each_row_in_diag[i] = num_non_zeros_each_row[lo+i];
                 num_non_zeros_each_row_off_diag[i] = num_non_zeros_each_row[lo+i];
                 // In the on process ("diagonal block") there cannot be more non-zero columns specified than there are rows
-                if (num_non_zeros_each_row_in_diag[i] > local_size)
-                {
-                    num_non_zeros_each_row_in_diag[i] = local_size;
-                }
+                num_non_zeros_each_row_in_diag[i] = std::min(num_non_zeros_each_row_in_diag[i], static_cast<int>(local_size));
             }
 
             MatSetType(mSystemLhsMatrix, MATMPIAIJ);

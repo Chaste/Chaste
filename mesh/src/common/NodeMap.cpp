@@ -36,7 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "NodeMap.hpp"
 #include "Exception.hpp"
+
 #include <cassert>
+#include <numeric>
 
 ///////////////////////////////////////////////////////////////////////////////////
 // Implementation
@@ -56,10 +58,8 @@ void NodeMap::Resize(unsigned size)
 
 void NodeMap::ResetToIdentity()
 {
-    for (unsigned index=0; index<mMap.size(); index++)
-    {
-        mMap[index] = index;  // This is needed if we later diverge from identity (e.g. delete nodes)
-    }
+    // This is needed if we later diverge from identity (e.g. delete nodes)
+    std::iota(mMap.begin(), mMap.end(), 0u);
     mIsIdentity = true;
 }
 

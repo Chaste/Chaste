@@ -143,6 +143,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), cell_iter->GetCellData()->GetItem("volume"), 1e-4);
         }
 
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
         simulator.SetEndTime(2.0);
 
         // Run simulation
@@ -215,6 +217,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
         simulator.SetEndTime(2.0);
 
         // Run simulation
@@ -288,6 +292,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
         simulator.SetEndTime(2.0);
 
         // Run simulation
@@ -364,6 +370,8 @@ public:
             TS_ASSERT_DELTA(cell_population.GetVolumeOfCell(*cell_iter), (*cell_iter)->GetCellData()->GetItem("volume"), 1e-4);
         }
 
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(500);
         simulator.SetEndTime(2.0);
 
         // Run simulation

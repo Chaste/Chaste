@@ -36,6 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef _BOUNDARYCONDITIONSCONTAINERIMPLEMENTATION_HPP_
 #define _BOUNDARYCONDITIONSCONTAINERIMPLEMENTATION_HPP_
 
+#include <algorithm>
+#include <iterator>
+
 #include "BoundaryConditionsContainer.hpp"
 #include "ConstBoundaryCondition.hpp"
 #include "DistributedVector.hpp"
@@ -424,15 +427,9 @@ void BoundaryConditionsContainer<ELEMENT_DIM,SPACE_DIM,PROBLEM_DIM>::ApplyPeriod
                                                                                                      bool applyToMatrix,
                                                                                                      bool applyToRhsVector)
 {
-    bool has_periodic_bcs = false;
-    for (unsigned i=0; i<PROBLEM_DIM; i++)
-    {
-        if (!mpPeriodicBcMap[i]->empty())
-        {
-            has_periodic_bcs = true;
-            break;
-        }
-    }
+    bool has_periodic_bcs = std::any_of(std::begin(mpPeriodicBcMap), std::end(mpPeriodicBcMap),
+                                        [](const auto* pMap)
+                                        { return !pMap->empty(); });
 
     EXCEPT_IF_NOT(has_periodic_bcs);
 
