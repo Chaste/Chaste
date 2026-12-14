@@ -37,10 +37,11 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define PARALLELCELLSGENERATOR_HPP_
 
 #include <vector>
-#include "Cell.hpp"
-#include "WildTypeCellMutationState.hpp"
 #include "AbstractCellProperty.hpp"
+#include "Cell.hpp"
 #include "NodesOnlyMesh.hpp"
+#include "UblasCustomFunctions.hpp"
+#include "WildTypeCellMutationState.hpp"
 
 /**
  * A helper class for generating a vector of cells and a NodesOnlyMesh from an
@@ -143,12 +144,8 @@ void ParallelCellsGenerator<CELL_CYCLE_MODEL, DIM>::GenerateParallelCells(std::s
 template<class CELL_CYCLE_MODEL, unsigned DIM>
 c_vector<double, 2*DIM> ParallelCellsGenerator<CELL_CYCLE_MODEL, DIM>::GetArchiveBoundingBox(std::string archivePath)
 {
-    c_vector<double, 2*DIM> bounding_box;
-    for (unsigned i=0; i<DIM; i++)
-    {
-        bounding_box[2*i] = DBL_MAX;
-        bounding_box[2*i + 1] = -DBL_MAX;
-    }
+    c_vector<double, DIM> minimum_point = scalar_vector<double>(DIM, DBL_MAX);
+    c_vector<double, DIM> maximum_point = scalar_vector<double>(DIM, -DBL_MAX);
 
     std::ifstream infile(archivePath.c_str());
 
@@ -171,17 +168,24 @@ c_vector<double, 2*DIM> ParallelCellsGenerator<CELL_CYCLE_MODEL, DIM>::GetArchiv
     while (std::getline(infile, line))
     {
         std::stringstream new_iss(line);
+        c_vector<double, DIM> point;
         for (unsigned i=0; i<DIM; i++)
         {
-            double point;
-            new_iss >> point;
-            bounding_box[2*i] = (point < bounding_box[2*i]) ? point : bounding_box[2*i];
-            bounding_box[2*i+1] = (point > bounding_box[2*i+1]) ? point : bounding_box[2*i+1];
+            new_iss >> point[i];
         }
+        minimum_point = ElementwiseMin(minimum_point, point);
+        maximum_point = ElementwiseMax(maximum_point, point);
     }
 
     infile.close();
 
+    // Interleave the corners as (min_0, max_0, min_1, max_1, ...)
+    c_vector<double, 2 * DIM> bounding_box;
+    for (unsigned i = 0; i < DIM; i++)
+    {
+        bounding_box[2 * i] = minimum_point[i];
+        bounding_box[2 * i + 1] = maximum_point[i];
+    }
     return bounding_box;
 }
 #endif /* PARALLELCELLSGENERATOR_HPP_ */
