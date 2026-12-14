@@ -218,7 +218,6 @@ public:
 
     void TestWithCvodeAdaptor()
     {
-#ifdef CHASTE_CVODE
         using CvodeSolver = CellCycleModelOdeSolver<TysonNovakCellCycleModel, CvodeAdaptor>;
 
         // Check we can create an instance
@@ -235,7 +234,6 @@ public:
         TS_ASSERT_THROWS_NOTHING(p_solver->SetMaxSteps(1000));
         TS_ASSERT_THROWS_NOTHING(p_solver->SetTolerances(1e-5, 1e-5));
     }
-#endif
 
     void TestArchiving()
     {
