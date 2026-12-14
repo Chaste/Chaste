@@ -200,8 +200,6 @@ public:
 
         // Coverage
         TS_ASSERT_EQUALS(basic_potts_mesh.SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_potts_mesh.SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_potts_mesh.SolveBoundaryElementMapping(0), 0u);
         TS_ASSERT_EQUALS(basic_potts_mesh.IsMeshChanging(), true);
     }
 
@@ -402,8 +400,6 @@ public:
 
         // Coverage
         TS_ASSERT_EQUALS(basic_potts_mesh.SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_potts_mesh.SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_potts_mesh.SolveBoundaryElementMapping(0), 0u);
         TS_ASSERT_EQUALS(basic_potts_mesh.IsMeshChanging(), true);
     }
 

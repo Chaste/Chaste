@@ -117,24 +117,6 @@ protected:
     unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
-     * Solve element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the element
-     * @return local index
-     */
-    unsigned SolveElementMapping(unsigned index) const;
-
-    /**
-     * Solve boundary element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the boundary element
-     * @return local index
-     */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
-
-    /**
      * Build edges from elements. Populates edges in EdgeHelper class
      * @param rElements from which edges are built
      */

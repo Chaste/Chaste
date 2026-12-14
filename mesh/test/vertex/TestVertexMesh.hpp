@@ -366,8 +366,6 @@ public:
 
         // Coverage of some methods
         TS_ASSERT_EQUALS(mesh_2d.SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(mesh_2d.SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(mesh_2d.SolveBoundaryElementMapping(0), 0u);
     }
 
     void TestBasic3dVertexMesh()
@@ -419,8 +417,6 @@ public:
 
         // Coverage of some methods
         TS_ASSERT_EQUALS(p_mesh->SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(p_mesh->SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(p_mesh->SolveBoundaryElementMapping(0), 0u);
 
         // Avoid memory leaks
         delete p_mesh;

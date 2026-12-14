@@ -57,7 +57,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 class TestImmersedBoundaryMesh : public CxxTest::TestSuite
 {
 public:
-    void TestSolveNodeAndElementMapping()
+    void TestSolveNodeMapping()
     {
         // Create a square test mesh
         std::vector<Node<2>*> nodes;
@@ -73,8 +73,7 @@ public:
 
         ImmersedBoundaryMesh<2,2>* p_mesh = new ImmersedBoundaryMesh<2, 2>(nodes, elems);
 
-        TS_ASSERT_EQUALS(p_mesh->SolveElementMapping(1), 1u);
-        TS_ASSERT_EQUALS(p_mesh->SolveBoundaryElementMapping(1), 1u);
+        TS_ASSERT_EQUALS(p_mesh->SolveNodeMapping(1), 1u);
 
         delete p_mesh;
     }
