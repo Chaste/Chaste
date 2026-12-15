@@ -249,14 +249,14 @@ void ExecutableSupport::GetBuildInfo(std::string& rInfo)
 
     output << "\t\t<Projects>\n";
     {
-        for (const auto& r_project : ChasteBuildInfo::GetProjectRevisions())
+        for (const auto& [r_name, r_revision] : ChasteBuildInfo::GetProjectRevisions())
         {
             // LCOV_EXCL_START
             // No projects are checked out for continuous builds normally!
             output << "\t\t\t<Project>" << std::endl;
-            output << "\t\t\t\t<Name>" << r_project.first << "</Name>" << std::endl;
-            output << "\t\t\t\t<Revision>" << r_project.second.rGetCommit() << "</Revision>" << std::endl;
-            output << "\t\t\t\t<IsWorkingCopyModified>" << (r_project.second.IsModified() ? "True" : "False") << "</IsWorkingCopyModified>" << std::endl;
+            output << "\t\t\t\t<Name>" << r_name << "</Name>" << std::endl;
+            output << "\t\t\t\t<Revision>" << r_revision.rGetCommit() << "</Revision>" << std::endl;
+            output << "\t\t\t\t<IsWorkingCopyModified>" << (r_revision.IsModified() ? "True" : "False") << "</IsWorkingCopyModified>" << std::endl;
             output << "\t\t\t</Project>" << std::endl;
             // LCOV_EXCL_STOP
         }

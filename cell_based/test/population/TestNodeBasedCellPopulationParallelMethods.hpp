@@ -113,11 +113,10 @@ public:
     {
         unsigned node_index = mpNodesOnlyMesh->GetNodeIteratorBegin()->GetIndex();
 
-        std::pair<CellPtr, Node<3>* > pair = mpNodeBasedCellPopulation->GetCellNodePair(node_index);
+        auto [p_returned_cell, p_returned_node] = mpNodeBasedCellPopulation->GetCellNodePair(node_index);
 
-        TS_ASSERT_EQUALS(pair.second->GetIndex(), node_index);
+        TS_ASSERT_EQUALS(p_returned_node->GetIndex(), node_index);
 
-        CellPtr p_returned_cell = pair.first;
         TS_ASSERT_EQUALS(mpNodeBasedCellPopulation->GetLocationIndexUsingCell(p_returned_cell), node_index);
     }
 

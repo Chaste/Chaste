@@ -788,9 +788,9 @@ public:
         std::set< std::pair<unsigned, unsigned> > pairs_returned;
         for (unsigned i=0; i<pairs_returned_vector.size(); i++)
         {
-            std::pair<Node<3>*, Node<3>* > this_pair = pairs_returned_vector[i];
-            unsigned this_pair_first = (this_pair.first)->GetIndex();
-            unsigned this_pair_second = (this_pair.second)->GetIndex();
+            const auto& [p_node_first, p_node_second] = pairs_returned_vector[i];
+            unsigned this_pair_first = p_node_first->GetIndex();
+            unsigned this_pair_second = p_node_second->GetIndex();
             std::pair<unsigned, unsigned> this_pair_indices(this_pair_first, this_pair_second);
 
             pairs_returned.insert(this_pair_indices);
