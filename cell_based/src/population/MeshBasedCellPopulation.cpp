@@ -244,7 +244,7 @@ unsigned MeshBasedCellPopulation<ELEMENT_DIM,SPACE_DIM>::RemoveDeadCells()
                  it1 != this->mMarkedSprings.end();
                  ++it1)
             {
-                auto [p_cell_1, p_cell_2] = *it1;
+                const auto& [p_cell_1, p_cell_2] = *it1;
 
                 for (unsigned i=0; i<2; i++)
                 {
@@ -1136,7 +1136,7 @@ void MeshBasedCellPopulation<ELEMENT_DIM,SPACE_DIM>::CheckCellPointers()
          it1 != this->mMarkedSprings.end();
          ++it1)
     {
-        auto [p_cell_1, p_cell_2] = *it1;
+        const auto& [p_cell_1, p_cell_2] = *it1;
 
         for (unsigned i=0; i<2; i++)
         {
