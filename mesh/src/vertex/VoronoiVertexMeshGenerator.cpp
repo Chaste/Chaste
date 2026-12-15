@@ -34,6 +34,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 #include "VoronoiVertexMeshGenerator.hpp"
+#include <algorithm>
+#include "UblasCustomFunctions.hpp"
+
 #include <boost/make_shared.hpp>
 #include <boost/shared_ptr.hpp>
 
@@ -264,23 +267,14 @@ boost::shared_ptr<Toroidal2dVertexMesh> VoronoiVertexMeshGenerator::GetToroidalM
 
     mpTorMesh->ReMesh();
 
-    c_vector<double, 2> min_x_y;
-    min_x_y[0] = DBL_MAX;
-    min_x_y[1] = DBL_MAX;
+    c_vector<double, 2> min_x_y = scalar_vector<double>(2, DBL_MAX);
 
     // First loop is to calculate the correct offset, min_x_y
     for (unsigned node_idx = 0 ; node_idx < mpTorMesh->GetNumNodes() ; node_idx++)
     {
         const c_vector<double, 2>& r_this_node_location = mpTorMesh->GetNode(node_idx)->rGetLocation();
 
-        if (r_this_node_location[0] < min_x_y[0])
-        {
-            min_x_y[0] = r_this_node_location[0];
-        }
-        if (r_this_node_location[1] < min_x_y[1])
-        {
-            min_x_y[1] = r_this_node_location[1];
-        }
+        min_x_y = ElementwiseMin(min_x_y, r_this_node_location);
     }
 
     // Second loop applies the offset, min_x_y, to each node in the mesh

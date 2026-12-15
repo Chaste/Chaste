@@ -44,6 +44,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "HeartEventHandler.hpp"
 #include "Hdf5DataWriter.hpp"
 
+#include <algorithm>
 #include <iostream>
 
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
@@ -202,14 +203,11 @@ void PostProcessingWriter<ELEMENT_DIM, SPACE_DIM>::WriteOutputDataToHdf5(const s
         writer.EmptyDataset();
     }
 
-    //Determine the maximum number of paces
+    // Determine the maximum number of paces
     unsigned local_max_paces = 0u;
-    for (unsigned node_index = 0; node_index < rDataPayload.size(); ++node_index)
+    for (const std::vector<double>& r_paces : rDataPayload)
     {
-        if (rDataPayload[node_index].size() > local_max_paces)
-        {
-             local_max_paces = rDataPayload[node_index].size();
-        }
+        local_max_paces = std::max(local_max_paces, static_cast<unsigned>(r_paces.size()));
     }
 
     unsigned max_paces = 0u;
