@@ -65,9 +65,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "PetscSetupAndFinalize.hpp"
 
 
-#ifdef CHASTE_VTK
 using MESH_READER3 = VtkMeshReader<3,3>;
-#endif //CHASTE_VTK
 
 class TestVtkMeshReader : public CxxTest::TestSuite
 {

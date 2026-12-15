@@ -167,7 +167,9 @@ void AttractingPlaneBoundaryCondition<ELEMENT_DIM, SPACE_DIM>::ImposeBoundaryCon
     }
     else
     {
-        EXCEPTION("AttractingPlaneBoundaryCondition is not implemented in 1D");
+        // DIM == 1
+        NEVER_REACHED;
+        // AttractingPlaneBoundaryCondition::ImposeBoundaryCondition is not implemented in 1D
     }
 }
 

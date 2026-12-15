@@ -251,7 +251,7 @@ void VtkScene<DIM>::Start()
 
     if (mIsInteractive)
     {
-        mpRenderWindow->Render();
+        mpRenderWindowInteractor->Initialize();
     }
 }
 
