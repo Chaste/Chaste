@@ -74,7 +74,7 @@ public:
      * @param pNode  Pointer to node object.
      * @return An airway wall object parameterised for this airway
      */
-    virtual LambertAirwayWall* CreateAirwayWallForElement(Element<1,3>* pElement);
+    [[nodiscard]] virtual LambertAirwayWall* CreateAirwayWallForElement(Element<1, 3>* pElement);
 
     double GetAlpha0ForGeneration(unsigned generation);
     double GetAlpha0PrimeForGeneration(unsigned generation);

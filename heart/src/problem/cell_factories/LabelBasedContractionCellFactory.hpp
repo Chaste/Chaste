@@ -74,7 +74,7 @@ public:
      * @param pElement  Pointer to the element in the mechanics mesh
      * @return  A contraction model for this element.
      */
-    AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement)
+    [[nodiscard]] AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement)
     {
         switch(mContractionModelName)
         {

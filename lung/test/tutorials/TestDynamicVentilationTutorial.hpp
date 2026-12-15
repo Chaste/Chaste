@@ -96,7 +96,7 @@ public:
      * The user must create, configure and return an Acinar model. The created
      * model is subsequently used in the ventilation simulation.
      */
-    virtual AbstractAcinarUnit* CreateAcinarUnitForNode(Node<3>* pNode)
+    [[nodiscard]] virtual AbstractAcinarUnit* CreateAcinarUnitForNode(Node<3>* pNode)
     {
         /*
          * Here we use the simplest possible acinar model: a linear elastic balloon.

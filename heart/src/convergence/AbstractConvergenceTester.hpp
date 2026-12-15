@@ -119,7 +119,7 @@ public:
      *
      * @param pNode  Pointer to node object
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    [[nodiscard]] AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
     {
         double x = pNode->GetPoint()[0];
         double d_level = x/mStepSize;

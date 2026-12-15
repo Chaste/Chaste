@@ -97,7 +97,7 @@ public:
      *
      * @param pNode  Pointer to node object.
      */
-    virtual AbstractCardiacCellInterface* CreateCardiacCellForNode(Node<SPACE_DIM>* pNode);
+    [[nodiscard]] virtual AbstractCardiacCellInterface* CreateCardiacCellForNode(Node<SPACE_DIM>* pNode);
 
     /**
      * Must be overridden by subclasses to return a cell object for the given node.
@@ -105,7 +105,7 @@ public:
      * @param pNode  Pointer to node object.
      * @return a newly created cell object for the given tissue node.
      */
-    virtual AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode)=0;
+    [[nodiscard]] virtual AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode) = 0;
 
     /**
      * May be overridden by subclasses to perform any necessary work after all cells

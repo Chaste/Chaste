@@ -85,8 +85,8 @@ public:
      * @param pSolver  ODE solver used to simulate the cell
      * @param pStimulus  intracellular stimulus
      */
-    AbstractCardiacCellInterface* CreateCell(boost::shared_ptr<AbstractIvpOdeSolver> pSolver,
-                                             boost::shared_ptr<AbstractStimulusFunction> pStimulus);
+    [[nodiscard]] AbstractCardiacCellInterface* CreateCell(boost::shared_ptr<AbstractIvpOdeSolver> pSolver,
+                                                           boost::shared_ptr<AbstractStimulusFunction> pStimulus);
 
     /**
      * @return the absolute path to the .so file we have loaded

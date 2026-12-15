@@ -345,10 +345,10 @@ protected:
     AbstractExtendedBidomainSolver<DIM,DIM>* mpSolver;
 
     /** @return a newly created bidomain PDE object */
-    virtual AbstractCardiacTissue<DIM> *CreateCardiacTissue();
+    [[nodiscard]] virtual AbstractCardiacTissue<DIM>* CreateCardiacTissue();
 
     /** @return a newly created suitable bidomain solver */
-    virtual AbstractDynamicLinearPdeSolver<DIM,DIM,3>* CreateSolver();
+    [[nodiscard]] virtual AbstractDynamicLinearPdeSolver<DIM, DIM, 3>* CreateSolver();
 
 public:
     /**

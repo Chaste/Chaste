@@ -442,7 +442,7 @@ protected:
      * This class will take responsibility for freeing the object when it is finished with.
      * @return a pointer to the newly created tissue
      */
-    virtual AbstractCardiacTissue<ELEMENT_DIM,SPACE_DIM>* CreateCardiacTissue() =0;
+    [[nodiscard]] virtual AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue() = 0;
 
     /**
      * Subclasses must override this method to create a suitable solver object.
@@ -450,7 +450,7 @@ protected:
      * This class will take responsibility for freeing the object when it is finished with.
      * @return pointer to newly created PDE solver
      */
-    virtual AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, PROBLEM_DIM>* CreateSolver() =0;
+    [[nodiscard]] virtual AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, PROBLEM_DIM>* CreateSolver() = 0;
 
     /**
      * Subclasses must override this method to create a suitable mesh object.
