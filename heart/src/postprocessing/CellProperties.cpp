@@ -52,6 +52,19 @@ enum APPhases
     ABOVETHRESHOLD
 };
 
+CellProperties::CellProperties(const std::vector<double>& rVoltage,
+                               const std::vector<double>& rTime,
+                               const std::vector<double>& rVoltageDerivative,
+                               double threshold)
+        : mrVoltage(rVoltage),
+          mrTime(rTime),
+          mpVoltageDerivative(&rVoltageDerivative),
+          mUnfinishedActionPotentials(false),
+          mThreshold(threshold)
+{
+    CalculateProperties();
+}
+
 void CellProperties::CalculateProperties()
 {
     // Check we have some suitable data to process
@@ -63,6 +76,11 @@ void CellProperties::CalculateProperties()
     if (mrTime.size() != mrVoltage.size())
     {
         EXCEPTION("Time and Voltage series should be the same length. Time.size() = " << mrTime.size() << ", Voltage.size() = " << mrVoltage.size());
+    }
+
+    if (mpVoltageDerivative && mrTime.size() != mpVoltageDerivative->size())
+    {
+        EXCEPTION("Time and Voltage derivative series should be the same length. Time.size() = " << mrTime.size() << ", Voltage derivative.size() = " << mpVoltageDerivative->size());
     }
 
     double max_upstroke_velocity = -DBL_MAX;
@@ -88,6 +106,13 @@ void CellProperties::CalculateProperties()
     double voltage_derivative;
     const double resting_potential_gradient_threshold = 1e-2; /// \todo #1495 a horrible magic number but seems to work OK.
 
+    if (mpVoltageDerivative)
+    {
+        // With exact derivatives available, the first time point is a candidate for the max upstroke too.
+        max_upstroke_velocity = (*mpVoltageDerivative)[0];
+        current_time_of_upstroke_velocity = t;
+    }
+
     for (unsigned i = 1; i <= time_steps; i++)
     {
         v = mrVoltage[i];
@@ -95,9 +120,11 @@ void CellProperties::CalculateProperties()
         voltage_derivative = (t == prev_t) ? 0.0 : (v - prev_v) / (t - prev_t);
 
         // Look for the max upstroke velocity and when it happens (could be below or above threshold).
-        if (voltage_derivative >= max_upstroke_velocity)
+        // Use exact derivatives if we have them, otherwise the finite difference.
+        const double upstroke_velocity = mpVoltageDerivative ? (*mpVoltageDerivative)[i] : voltage_derivative;
+        if (upstroke_velocity >= max_upstroke_velocity)
         {
-            max_upstroke_velocity = voltage_derivative;
+            max_upstroke_velocity = upstroke_velocity;
             current_time_of_upstroke_velocity = t;
         }
 

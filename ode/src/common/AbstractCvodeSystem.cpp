@@ -298,6 +298,63 @@ void AbstractCvodeSystem::Solve(realtype tStart,
 #endif
 }
 
+OdeSolution AbstractCvodeSystem::SolveAndRecordInternalSteps(realtype tStart,
+                                                             realtype tEnd,
+                                                             realtype maxDt)
+{
+    assert(tEnd >= tStart);
+
+    SetupCvode(mStateVariables, tStart, maxDt);
+
+    // This stops CVODE going past the end of where we wanted (the final step is shortened to land on tEnd).
+    int ierr = CVodeSetStopTime(mpCvodeMem, tEnd);
+    assert(ierr == CV_SUCCESS);
+    UNUSED_OPT(ierr); // avoid unused var warning
+
+    // Set up ODE solution
+    OdeSolution solutions;
+    solutions.rGetSolutions().push_back(MakeStdVec(mStateVariables));
+    solutions.rGetTimes().push_back(tStart);
+    solutions.SetOdeSystemInformation(mpSystemInfo);
+
+    // In CV_ONE_STEP mode CVODE's own limit on the number of steps (set in SetupCvode) does not apply,
+    // so we enforce mMaxSteps on the total number of internal steps ourselves.
+    long int num_steps = 0;
+    double cvode_stopped_at = tStart;
+    while (cvode_stopped_at < tEnd)
+    {
+        if (mMaxSteps > 0 && num_steps >= mMaxSteps)
+        {
+            CvodeError(CV_TOO_MUCH_WORK, "CVODE failed to solve system", cvode_stopped_at, tStart, tEnd);
+        }
+
+        ierr = CVode(mpCvodeMem, tEnd, mStateVariables, &cvode_stopped_at, CV_ONE_STEP);
+        if (ierr < 0)
+        {
+            CvodeError(ierr, "CVODE failed to solve system", cvode_stopped_at, tStart, tEnd);
+        }
+        num_steps++;
+#ifndef NDEBUG
+        VerifyStateVariables();
+#endif
+        // Store solution
+        solutions.rGetSolutions().push_back(MakeStdVec(mStateVariables));
+        solutions.rGetTimes().push_back(cvode_stopped_at);
+    }
+    // When CVODE reaches the stop time it reports exactly that time.
+    assert(cvode_stopped_at == tEnd);
+
+    solutions.SetNumberOfTimeSteps(num_steps);
+
+    ierr = CVodeGetLastStep(mpCvodeMem, &mLastInternalStepSize);
+    assert(ierr == CV_SUCCESS);
+    UNUSED_OPT(ierr); // avoid unused var warning
+
+    RecordStoppingPoint(tEnd);
+
+    return solutions;
+}
+
 void AbstractCvodeSystem::SetMaxSteps(long int numSteps)
 {
     mMaxSteps = numSteps;
