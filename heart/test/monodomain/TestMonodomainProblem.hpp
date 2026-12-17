@@ -1604,12 +1604,59 @@ public:
             delete p_monodomain_problem;
         }
 
-        // Compare file (possibly produced in parallel) with the original sequential ordering
+        // Run the same simulation again without interruption, set up exactly as the first stage, to
+        // check that saving and resuming twice reproduces it
+        std::string uninterrupted_dir = "MonodomainProblem2DWithoutArchiving_Parallel";
+        {
+            HeartConfig::Reset();
+            HeartConfig::Instance()->SetIntracellularConductivities(Create_c_vector(0.0005, 0.0005));
+            HeartConfig::Instance()->SetSimulationDuration(1.5); // ms
+            HeartConfig::Instance()->SetMeshFileName("mesh/test/data/2D_0_to_1mm_400_elements");
+            HeartConfig::Instance()->SetOutputDirectory(uninterrupted_dir);
+            HeartConfig::Instance()->SetOutputFilenamePrefix(uninterrupted_dir);
+            HeartConfig::Instance()->SetVisualizeWithMeshalyzer();
+            HeartConfig::Instance()->SetOutputUsingOriginalNodeOrdering(true);
+
+            PlaneStimulusCellFactory<CellLuoRudy1991FromCellML, 2> cell_factory;
+            MonodomainProblem<2> monodomain_problem(&cell_factory);
+            monodomain_problem.Initialise();
+
+            HeartConfig::Instance()->SetSurfaceAreaToVolumeRatio(1.0);
+            HeartConfig::Instance()->SetCapacitance(1.0);
+
+            monodomain_problem.Solve();
+        }
+
         OutputFileHandler handler(output_dir, false);
         std::string file1 = handler.GetOutputDirectoryFullPath() + "/output/" + output_dir + "_V.dat";
-        std::string file2 = "heart/test/data/MonoProblem2dOriginalPermutation/AfterArchivingTwice_V.dat";
-        NumericFileComparison comp_meshalyzer_original_order(file1, file2);
-        TS_ASSERT(comp_meshalyzer_original_order.CompareFiles(1e-3));
+        OutputFileHandler uninterrupted_handler(uninterrupted_dir, false);
+        std::string file_uninterrupted = uninterrupted_handler.GetOutputDirectoryFullPath() + "/output/" + uninterrupted_dir + "_V.dat";
+        std::string file_reference = "heart/test/data/MonoProblem2dOriginalPermutation/AfterArchivingTwice_V.dat";
+
+        /*
+         * In parallel, each linear solve is only accurate to the KSP tolerance, and the block Jacobi
+         * preconditioner depends on how the mesh is partitioned, so results depend slightly on the
+         * partition. They differ by up to about 1e-3 mV, during the upstroke, where the voltage rises
+         * by about 2.2 mV per 0.01 ms time step: 5e-3 mV is a shift of the upstroke of only about 20 ns,
+         * whereas a real error would give differences of many mV.
+         */
+        double parallel_tolerance = 5e-3;
+
+        /*
+         * In sequential, resuming from an archive must reproduce the uninterrupted run exactly. In
+         * parallel, a problem loaded from an archive has its mesh re-partitioned (see the #1199 todo
+         * in DistributedTetrahedralMesh load_construct_data), so results can differ by the partition
+         * dependence above.
+         */
+        NumericFileComparison comp_uninterrupted(file1, file_uninterrupted);
+        TS_ASSERT(comp_uninterrupted.CompareFiles(PetscTools::IsSequential() ? 1e-10 : parallel_tolerance));
+
+        /*
+         * Compare (in the original node ordering) with reference data from a sequential run. The
+         * sequential tolerance absorbs a change in the last written digit, e.g. from FMA (#698).
+         */
+        NumericFileComparison comp_meshalyzer_original_order(file1, file_reference);
+        TS_ASSERT(comp_meshalyzer_original_order.CompareFiles(PetscTools::IsSequential() ? 1e-4 : parallel_tolerance));
     }
 
     /*

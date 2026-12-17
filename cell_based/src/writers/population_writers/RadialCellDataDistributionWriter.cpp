@@ -43,6 +43,11 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "VertexBasedCellPopulation.hpp"
 #include "ImmersedBoundaryCellPopulation.hpp"
 
+#include <algorithm>
+#include <iterator>
+#include <utility>
+#include <vector>
+
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 RadialCellDataDistributionWriter<ELEMENT_DIM, SPACE_DIM>::RadialCellDataDistributionWriter()
     : AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>("radial_dist.dat"),
@@ -57,50 +62,48 @@ void RadialCellDataDistributionWriter<ELEMENT_DIM, SPACE_DIM>::VisitAnyPopulatio
     // Calculate the centre of the cell population
     c_vector<double, SPACE_DIM> centre = pCellPopulation->GetCentroidOfCellPopulation();
 
-    // Calculate the distance between each node and the centre of the cell population, as well as the maximum of these
-    std::map<double, CellPtr> radius_cell_map;
+    // Calculate the distance between each node and the centre of the cell population, as well as the maximum of these.
+    // Store these in a vector rather than a map keyed by distance, so that cells at equal distances are all counted.
+    std::vector<std::pair<double, CellPtr> > radius_cell_pairs;
     double max_distance_from_centre = 0.0;
     for (typename AbstractCellPopulation<SPACE_DIM, SPACE_DIM>::Iterator cell_iter = pCellPopulation->Begin();
          cell_iter != pCellPopulation->End();
          ++cell_iter)
     {
         double distance = norm_2(pCellPopulation->GetLocationOfCellCentre(*cell_iter) - centre);
-        radius_cell_map[distance] = *cell_iter;
-
+        radius_cell_pairs.emplace_back(distance, *cell_iter);
         max_distance_from_centre = std::max(max_distance_from_centre, distance);
     }
 
     // Create vector of radius intervals
-    std::vector<double> radius_intervals;
-    for (unsigned i=0; i<mNumRadialBins; i++)
+    std::vector<double> radius_intervals(mNumRadialBins);
+    for (unsigned i = 0; i < mNumRadialBins; i++)
     {
-        double upper_radius = max_distance_from_centre*((double) i+1)/((double) mNumRadialBins);
-        radius_intervals.push_back(upper_radius);
+        radius_intervals[i] = max_distance_from_centre * static_cast<double>(i + 1) / static_cast<double>(mNumRadialBins);
     }
 
-    // Calculate PDE solution in each radial interval
-    double lower_radius = 0.0;
-    for (unsigned i=0; i<mNumRadialBins; i++)
+    // Calculate the average of the CellData item in each radial interval, in a single pass. A cell belongs to the
+    // first interval whose upper radius is not below its distance, so a cell at the centre is in the first interval.
+    // The last interval also takes the farthest cells if rounding leaves its upper radius just short of the maximum.
+    std::vector<double> average_solutions(mNumRadialBins, 0.0);
+    std::vector<unsigned> counters(mNumRadialBins, 0u);
+    for (const auto& r_radius_cell : radius_cell_pairs)
     {
-        unsigned counter = 0;
-        double average_solution = 0.0;
+        auto p_interval = std::lower_bound(radius_intervals.begin(), radius_intervals.end(), r_radius_cell.first);
+        unsigned interval = std::min(static_cast<unsigned>(std::distance(radius_intervals.begin(), p_interval)), mNumRadialBins - 1);
+        average_solutions[interval] += r_radius_cell.second->GetCellData()->GetItem(mVariableName);
+        counters[interval]++;
+    }
 
-        for (std::map<double, CellPtr>::iterator iter = radius_cell_map.begin(); iter != radius_cell_map.end(); ++iter)
+    for (unsigned i = 0; i < mNumRadialBins; i++)
+    {
+        if (counters[i] != 0)
         {
-            if (iter->first > lower_radius && iter->first <= radius_intervals[i])
-            {
-                average_solution += (iter->second)->GetCellData()->GetItem(mVariableName);
-                counter++;
-            }
-        }
-        if (counter != 0)
-        {
-            average_solution /= (double) counter;
+            average_solutions[i] /= static_cast<double>(counters[i]);
         }
 
         // Write results to file
-        *this->mpOutStream << radius_intervals[i] << " " << average_solution << " ";
-        lower_radius = radius_intervals[i];
+        *this->mpOutStream << radius_intervals[i] << " " << average_solutions[i] << " ";
     }
 }
 
@@ -110,50 +113,48 @@ void RadialCellDataDistributionWriter<ELEMENT_DIM, SPACE_DIM>::Visit(MeshBasedCe
     // Calculate the centre of the cell population
     c_vector<double, SPACE_DIM> centre = pCellPopulation->GetCentroidOfCellPopulation();
 
-    // Calculate the distance between each node and the centre of the cell population, as well as the maximum of these
-    std::map<double, CellPtr> radius_cell_map;
+    // Calculate the distance between each node and the centre of the cell population, as well as the maximum of these.
+    // Store these in a vector rather than a map keyed by distance, so that cells at equal distances are all counted.
+    std::vector<std::pair<double, CellPtr> > radius_cell_pairs;
     double max_distance_from_centre = 0.0;
     for (typename AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::Iterator cell_iter = pCellPopulation->Begin();
          cell_iter != pCellPopulation->End();
          ++cell_iter)
     {
         double distance = norm_2(pCellPopulation->GetLocationOfCellCentre(*cell_iter) - centre);
-        radius_cell_map[distance] = *cell_iter;
-
+        radius_cell_pairs.emplace_back(distance, *cell_iter);
         max_distance_from_centre = std::max(max_distance_from_centre, distance);
     }
 
     // Create vector of radius intervals
-    std::vector<double> radius_intervals;
-    for (unsigned i=0; i<mNumRadialBins; i++)
+    std::vector<double> radius_intervals(mNumRadialBins);
+    for (unsigned i = 0; i < mNumRadialBins; i++)
     {
-        double upper_radius = max_distance_from_centre*((double) i+1)/((double) mNumRadialBins);
-        radius_intervals.push_back(upper_radius);
+        radius_intervals[i] = max_distance_from_centre * static_cast<double>(i + 1) / static_cast<double>(mNumRadialBins);
     }
 
-    // Calculate PDE solution in each radial interval
-    double lower_radius = 0.0;
-    for (unsigned i=0; i<mNumRadialBins; i++)
+    // Calculate the average of the CellData item in each radial interval, in a single pass. A cell belongs to the
+    // first interval whose upper radius is not below its distance, so a cell at the centre is in the first interval.
+    // The last interval also takes the farthest cells if rounding leaves its upper radius just short of the maximum.
+    std::vector<double> average_solutions(mNumRadialBins, 0.0);
+    std::vector<unsigned> counters(mNumRadialBins, 0u);
+    for (const auto& r_radius_cell : radius_cell_pairs)
     {
-        unsigned counter = 0;
-        double average_solution = 0.0;
+        auto p_interval = std::lower_bound(radius_intervals.begin(), radius_intervals.end(), r_radius_cell.first);
+        unsigned interval = std::min(static_cast<unsigned>(std::distance(radius_intervals.begin(), p_interval)), mNumRadialBins - 1);
+        average_solutions[interval] += r_radius_cell.second->GetCellData()->GetItem(mVariableName);
+        counters[interval]++;
+    }
 
-        for (std::map<double, CellPtr>::iterator iter = radius_cell_map.begin(); iter != radius_cell_map.end(); ++iter)
+    for (unsigned i = 0; i < mNumRadialBins; i++)
+    {
+        if (counters[i] != 0)
         {
-            if (iter->first > lower_radius && iter->first <= radius_intervals[i])
-            {
-                average_solution += (iter->second)->GetCellData()->GetItem(mVariableName);
-                counter++;
-            }
-        }
-        if (counter != 0)
-        {
-            average_solution /= (double) counter;
+            average_solutions[i] /= static_cast<double>(counters[i]);
         }
 
         // Write results to file
-        *this->mpOutStream << radius_intervals[i] << " " << average_solution << " ";
-        lower_radius = radius_intervals[i];
+        *this->mpOutStream << radius_intervals[i] << " " << average_solutions[i] << " ";
     }
 }
 
