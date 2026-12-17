@@ -102,6 +102,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestSingleCellRelaxationNagaiHonda");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
@@ -163,6 +165,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestVertexSimulationWithoutMovementRestriction");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
@@ -219,6 +223,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestSingleCellRelaxationWelikyOster");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
@@ -262,6 +268,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestSingleCellDividing");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
@@ -458,6 +466,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestVertexMonolayerWithCellDeath");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(0.5);
 
         // Create a force law and pass it to the simulation
@@ -585,6 +595,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestVertexMonolayerWithTwoMutationStates");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
@@ -643,6 +655,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestVertexMonolayerWithDifferentialAdhesion");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(50);
         simulator.SetEndTime(1.0);
 
         // Set up force law and pass it to the simulation

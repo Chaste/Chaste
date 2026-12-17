@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+
 #include "ImmersedBoundaryCellPopulation.hpp"
 
 #include <iomanip>
@@ -879,19 +881,19 @@ TetrahedralMesh<DIM, DIM>* ImmersedBoundaryCellPopulation<DIM>::GetTetrahedralMe
              edge_iter != tetrahedral_edges.end();
              ++edge_iter)
         {
-            std::pair<unsigned, unsigned> this_edge = *edge_iter;
+            auto [node_first, node_second] = *edge_iter;
 
             // To be a boundary edge both nodes need to be boundary nodes.
             bool is_boundary_edge = false;
-            if (this_edge.first < mpImmersedBoundaryMesh->GetNumNodes() &&
-                this_edge.second < mpImmersedBoundaryMesh->GetNumNodes())
+            if (node_first < mpImmersedBoundaryMesh->GetNumNodes() &&
+                node_second < mpImmersedBoundaryMesh->GetNumNodes())
             {
-                is_boundary_edge = (mpImmersedBoundaryMesh->GetNode(this_edge.first)->IsBoundaryNode() &&
-                                    mpImmersedBoundaryMesh->GetNode(this_edge.second)->IsBoundaryNode() );
+                is_boundary_edge = (mpImmersedBoundaryMesh->GetNode(node_first)->IsBoundaryNode() &&
+                                    mpImmersedBoundaryMesh->GetNode(node_second)->IsBoundaryNode() );
             }
             unsigned is_boundary_edge_unsigned = is_boundary_edge ? 1 : 0;
 
-            (*p_edge_file) << edge_index++ << "\t" << this_edge.first << "\t" << this_edge.second << "\t" << is_boundary_edge_unsigned << std::endl;
+            (*p_edge_file) << edge_index++ << "\t" << node_first << "\t" << node_second << "\t" << is_boundary_edge_unsigned << std::endl;
         }
         p_edge_file->close();
 
@@ -930,16 +932,13 @@ bool ImmersedBoundaryCellPopulation<DIM>::IsPdeNodeAssociatedWithNonApoptoticCel
     {
         std::set<unsigned> containing_element_indices = this->GetNode(pdeNodeIndex)->rGetContainingElementIndices();
 
-        for (auto iter = containing_element_indices.begin();
-             iter != containing_element_indices.end();
-             iter++) //LCOV_EXCL_LINE
-        {
-            if (this->GetCellUsingLocationIndex(*iter)->template HasCellProperty<ApoptoticCellProperty>() )
-            {
-                non_apoptotic_cell_present = false;
-                break;
-            }
-        }
+        non_apoptotic_cell_present =
+            std::none_of(containing_element_indices.begin(), containing_element_indices.end(),
+                         [this](unsigned elemIndex)
+                         {
+                             return this->GetCellUsingLocationIndex(elemIndex)
+                                 ->template HasCellProperty<ApoptoticCellProperty>();
+                         });
     }
     else
     {

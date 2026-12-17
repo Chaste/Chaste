@@ -73,7 +73,7 @@ public:
      * @param pNode  Pointer to node object.
      * @return An airway wall object parameterised for this airway
      */
-    virtual HiornsAirwayWall* CreateAirwayWallForElement(Element<1,3>* pElement);
+    [[nodiscard]] virtual HiornsAirwayWall* CreateAirwayWallForElement(Element<1, 3>* pElement);
 
     /**
      * Creates a new Hiorns airway wall.
@@ -82,7 +82,7 @@ public:
      *
      * @return An airway wall object
      */
-    virtual HiornsAirwayWall* CreateBasicAirwayWall();
+    [[nodiscard]] virtual HiornsAirwayWall* CreateBasicAirwayWall();
 
     /**
      * @param generation The generation number to get the parameter for

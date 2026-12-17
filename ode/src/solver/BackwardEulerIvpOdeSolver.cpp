@@ -130,25 +130,16 @@ void BackwardEulerIvpOdeSolver::ComputeNumericalJacobian(AbstractOdeSystem* pAbs
     double epsilon = mNumericalJacobianEpsilon;
 
     ComputeResidual(pAbstractOdeSystem, timeStep, time, rCurrentYValues, rCurrentGuess);
-    for (unsigned i=0; i<mSizeOfOdeSystem; i++)
-    {
-        residual[i] = mResidual[i];
-    }
+    std::copy(mResidual, mResidual + mSizeOfOdeSystem, residual.begin());
 
     for (unsigned global_column=0; global_column<mSizeOfOdeSystem; global_column++)
     {
-        for (unsigned i=0; i<mSizeOfOdeSystem; i++)
-        {
-            guess_perturbed[i] = rCurrentGuess[i];
-        }
+        std::copy(rCurrentGuess.begin(), rCurrentGuess.begin() + mSizeOfOdeSystem, guess_perturbed.begin());
 
         guess_perturbed[global_column] += epsilon;
 
         ComputeResidual(pAbstractOdeSystem, timeStep, time, rCurrentYValues, guess_perturbed);
-        for (unsigned i=0; i<mSizeOfOdeSystem; i++)
-        {
-            residual_perturbed[i] = mResidual[i];
-        }
+        std::copy(mResidual, mResidual + mSizeOfOdeSystem, residual_perturbed.begin());
 
         // Compute residual_perturbed - residual
         double one_over_eps = 1.0/epsilon;

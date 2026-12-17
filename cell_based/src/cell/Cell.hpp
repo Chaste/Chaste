@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef CELL_HPP_
 #define CELL_HPP_
 
+#include <algorithm>
+
 #include <boost/utility.hpp>
 #include <boost/shared_ptr.hpp>
 #include <boost/enable_shared_from_this.hpp>
@@ -59,7 +61,7 @@ class AbstractSrnModel; // Circular definition (cells need to know about subcell
 class Cell;
 
 /** Cells shouldn't be copied - it doesn't make sense.  So all access is via this pointer type. */
-typedef boost::shared_ptr<Cell> CellPtr;
+using CellPtr = boost::shared_ptr<Cell>;
 
 /**
  * null_deleter means "doesn't delete" rather than "deletes nulls".
@@ -166,7 +168,7 @@ public:
      *      This MUST be allocated using new, and will be deleted when the cell is destroyed.
      *      (Defaults to NULL and is replcaed by a new NullSrnModel in the constructr)
      * @param archiving  whether this constructor is being called by the archiver - do things slightly differently! (defaults to false)
-     * @param cellPropertyCollection the cell property collection (defaults to NULL)
+     * @param cellPropertyCollection the cell property collection (defaults to nullptr)
      */
     Cell(boost::shared_ptr<AbstractCellProperty> pMutationState,
          AbstractCellCycleModel* pCellCycleModel,
@@ -329,22 +331,13 @@ public:
     template<typename CLASS>
     void RemoveCellProperty()
     {
-        bool cell_has_property = false;
+        auto property_iter = std::find_if(mCellPropertyCollection.Begin(), mCellPropertyCollection.End(),
+                                          [](const boost::shared_ptr<AbstractCellProperty>& pProperty)
+                                          { return pProperty->IsType<CLASS>(); });
 
-        for (std::set<boost::shared_ptr<AbstractCellProperty> >::iterator property_iter = mCellPropertyCollection.Begin();
-             property_iter != mCellPropertyCollection.End();
-             ++property_iter)
+        if (property_iter != mCellPropertyCollection.End())
         {
-            if ((*property_iter)->IsType<CLASS>())
-            {
-                cell_has_property = true;
-                (*property_iter)->DecrementCellCount();
-                break;
-            }
-        }
-
-        if (cell_has_property)
-        {
+            (*property_iter)->DecrementCellCount();
             mCellPropertyCollection.RemoveProperty<CLASS>();
         }
     }

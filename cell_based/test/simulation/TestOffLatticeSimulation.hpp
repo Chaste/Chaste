@@ -485,6 +485,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithVariableRestLengths");
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(60);
         simulator.SetEndTime(0.5);
         // Turn off remeshing so we only have the same mesh connectivity over time this is needed to use the variable rest length
         simulator.SetUpdateCellPopulationRule(false);
@@ -582,7 +584,7 @@ public:
         simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
-        typedef LinearSpringForce<2,3> Force;
+        using Force = LinearSpringForce<2,3>;
         MAKE_PTR(Force, p_force);
         p_force->SetCutOffLength(1.5);
         simulator.AddForce(p_force);
@@ -632,7 +634,7 @@ public:
             simulator.SetEndTime(1.0);
 
             // Create a force law and pass it to the simulation
-            typedef LinearSpringForce<2,3> Force;
+            using Force = LinearSpringForce<2,3>;
             MAKE_PTR(Force, p_force);
             p_force->SetCutOffLength(1.5);
             simulator.AddForce(p_force);

@@ -74,7 +74,7 @@ public:
      * @param pElement  Pointer to the element in the mechanics mesh
      * @return  A contraction model for this element.
      */
-    AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement)
+    [[nodiscard]] AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement)
     {
         switch(mContractionModelName)
         {
@@ -112,7 +112,7 @@ public:
             }
         }
 // LCOV_EXCL_START
-        return NULL;  //This is included to appease compilers which analysis the NEVER_REACHED branch as not returning a pointer
+        return nullptr;  //This is included to appease compilers which analysis the NEVER_REACHED branch as not returning a pointer
 // LCOV_EXCL_STOP
     }
 };

@@ -74,7 +74,7 @@ public:
      * of contraction cell.
      *
      */
-    virtual AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement) = 0;
+    [[nodiscard]] virtual AbstractContractionModel* CreateContractionCellForElement(Element<DIM, DIM>* pElement) = 0;
 
     /**
      * Set the mechanics mesh to be used by this cell factory.

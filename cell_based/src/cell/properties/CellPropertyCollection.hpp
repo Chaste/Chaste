@@ -36,8 +36,9 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef CELLPROPERTYCOLLECTION_HPP_
 #define CELLPROPERTYCOLLECTION_HPP_
 
-#include <set>
+#include <algorithm>
 #include <boost/shared_ptr.hpp>
+#include <set>
 
 #include "ChasteSerialization.hpp"
 #include <boost/serialization/shared_ptr.hpp>
@@ -56,13 +57,13 @@ class CellPropertyCollection
 {
 private:
     /** The type of container used to store properties */
-    typedef std::set<boost::shared_ptr<AbstractCellProperty> > CollectionType;
+    using CollectionType = std::set<boost::shared_ptr<AbstractCellProperty> >;
 
     /** Type of a const iterator over the container */
-    typedef CollectionType::const_iterator ConstIteratorType;
+    using ConstIteratorType = CollectionType::const_iterator;
 
     /** Type of an iterator over the container */
-    typedef CollectionType::iterator IteratorType;
+    using IteratorType = CollectionType::iterator;
 
     /** The properties stored in this collection. */
     CollectionType mProperties;
@@ -126,14 +127,9 @@ public:
     template<typename CLASS>
     bool HasProperty() const
     {
-        for (ConstIteratorType it = mProperties.begin(); it != mProperties.end(); ++it)
-        {
-            if ((*it)->IsType<CLASS>())
-            {
-                return true;
-            }
-        }
-        return false;
+        return std::any_of(mProperties.begin(), mProperties.end(),
+                           [](const boost::shared_ptr<AbstractCellProperty>& pProperty)
+                           { return pProperty->IsType<CLASS>(); });
     }
 
     /**
@@ -145,14 +141,9 @@ public:
     template<typename BASECLASS>
     bool HasPropertyType() const
     {
-        for (ConstIteratorType it = mProperties.begin(); it != mProperties.end(); ++it)
-        {
-            if ((*it)->IsSubType<BASECLASS>())
-            {
-                return true;
-            }
-        }
-        return false;
+        return std::any_of(mProperties.begin(), mProperties.end(),
+                           [](const boost::shared_ptr<AbstractCellProperty>& pProperty)
+                           { return pProperty->IsSubType<BASECLASS>(); });
     }
 
     /**
@@ -188,7 +179,7 @@ public:
      * An iterator type over this collection.
      * Don't rely on the particular implementation of the iterator.
      */
-    typedef CollectionType::iterator Iterator;
+    using Iterator = CollectionType::iterator;
 
     /**
      * @return an Iterator to the start of this collection.

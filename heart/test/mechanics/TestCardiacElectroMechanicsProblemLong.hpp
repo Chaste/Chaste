@@ -54,10 +54,9 @@ public:
     {
         PlaneStimulusCellFactory<CellLuoRudy1991FromCellML, 2> cell_factory(-1000*1000);
 
-        // ORIGINAL run to 125 ms - about where the width is at its minimum (see figures
+        // Run to 125 ms - about where the width is at its minimum (see figures
         // in "A numerical method for cardiac mechano–electric simulations", Annals of Biomed. Imaging
-        // UPDATE : fragile test -- falls over after 110ms on some configurations so run for a little less time.
-        HeartConfig::Instance()->SetSimulationDuration(110.0);
+        HeartConfig::Instance()->SetSimulationDuration(125.0);
 
         CardiacElectroMechProbRegularGeom<2> problem(INCOMPRESSIBLE,
                                                      1.0,  /* width */
@@ -70,11 +69,20 @@ public:
                                                      "TestCardiacEmNhs2dLong");
 
         problem.SetNoElectricsOutput();
+
+        /*
+         * Solve each linear system in the Newton iterations directly. The default iterative solver
+         * (GMRES with ILU) converges poorly on this incompressible system, so Newton can stall, and
+         * the time at which that happens depends on the floating point behaviour of the build (#698).
+         * With exact linear solves Newton converges in a few iterations throughout.
+         */
+        problem.Initialise();
+        problem.GetMechanicsSolver()->SetUsePetscDirectSolve();
         problem.Solve();
 
         // test by checking the length of the tissue against hardcoded value
         std::vector<c_vector<double,2> >& r_deformed_position = problem.rGetDeformedPosition();
-        TS_ASSERT_DELTA(r_deformed_position[5](0), 0.8257, 1e-3); // 0.8257 for 125 ms | 0.8256 for 115ms | 0.8261 for 110ms (Your mileage may vary!)
+        TS_ASSERT_DELTA(r_deformed_position[5](0), 0.8255, 1e-3);
 
         MechanicsEventHandler::Headings();
         MechanicsEventHandler::Report();

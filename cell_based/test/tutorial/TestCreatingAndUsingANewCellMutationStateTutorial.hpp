@@ -35,7 +35,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /*
  *
- *  Chaste tutorial - this page gets automatically changed to a wiki page
+ *  Chaste tutorial - this page gets automatically changed to a web page
  *  DO NOT remove the comments below, and if the code has to be changed in
  *  order to run, please check the comments are still accurate
  *
@@ -212,7 +212,7 @@ public:
             TS_ASSERT_EQUALS(p_arch_state->GetCellCount(), 1u);
 
             P53GainOfFunctionCellMutationState* p_real_state = dynamic_cast<P53GainOfFunctionCellMutationState*>(p_arch_state);
-            TS_ASSERT(p_real_state != NULL);
+            TS_ASSERT(p_real_state != nullptr);
             TS_ASSERT_EQUALS(p_real_state->GetColour(), 5u);
 
             delete p_arch_state;
@@ -256,15 +256,22 @@ public:
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithNewMutationState");
         simulator.SetSamplingTimestepMultiple(12);
-        simulator.SetEndTime(10.0);
+        /* We use a short `end_time` here to keep automated testing fast. **To see the simulation run for
+         * a more realistic duration, change this to `10.0`.** */
+        double end_time = 0.3;
+        simulator.SetEndTime(end_time);
 
         /* We create a force law and pass it to the `OffLatticeSimulation`. */
         MAKE_PTR(LinearSpringForce<2>, p_linear_force);
         p_linear_force->SetCutOffLength(3);
         simulator.AddForce(p_linear_force);
 
-        /* To run the simulation, we call `Solve()`. */
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time, and the
+         * mutant cells kept their mutation state.)*/
         simulator.Solve();
+        TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_LESS_THAN_EQUALS(2u, p_state->GetCellCount());
     }
 };
 /*

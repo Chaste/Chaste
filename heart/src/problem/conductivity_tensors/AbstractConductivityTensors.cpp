@@ -39,17 +39,12 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 AbstractConductivityTensors<ELEMENT_DIM,SPACE_DIM>::AbstractConductivityTensors()
-    : mpMesh(NULL),
+    : mpMesh(nullptr),
       mUseNonConstantConductivities(false),
       mUseFibreOrientation(false),
       mInitialised(false)
 {
-    double init_data[]={DBL_MAX, DBL_MAX, DBL_MAX};
-
-    for (unsigned dim=0; dim<SPACE_DIM; dim++)
-    {
-         mConstantConductivities[dim] = init_data[dim];
-    }
+    mConstantConductivities = scalar_vector<double>(SPACE_DIM, DBL_MAX);
 }
 
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>

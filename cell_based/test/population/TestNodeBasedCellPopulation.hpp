@@ -232,7 +232,8 @@ public:
         if (PetscTools::IsSequential()) // This causes nodes to jump to different process in parallel
         {
             mesh.Clear();
-            mesh.ConstructNodesWithoutMesh(generating_mesh, 1e-3);
+            // Smaller than any node spacing (at least 0.7), so no node pairs; a far smaller value builds a huge box grid
+            mesh.ConstructNodesWithoutMesh(generating_mesh, 0.1);
 
             cell_population.Update();
             TS_ASSERT(cell_population.rGetNodePairs().empty());
@@ -463,7 +464,7 @@ public:
             new_cell_location[0] = 1.4;
             new_cell_location[1] = 1.4;
 
-            typedef FixedCentreBasedDivisionRule<2,2> FixedRule;
+            using FixedRule = FixedCentreBasedDivisionRule<2,2>;
             MAKE_PTR_ARGS(FixedRule, p_div_rule, (new_cell_location));
             node_based_cell_population.SetCentreBasedDivisionRule(p_div_rule);
 

@@ -50,6 +50,8 @@ class MixedDimensionMesh;
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 struct MeshWriterIterators;
 
+#include <algorithm>
+
 #include <fstream>
 #include <sstream>
 #include <boost/scoped_array.hpp>
@@ -129,10 +131,7 @@ private:
                  PETSC_COMM_WORLD, &status);
         MeshEventHandler::EndEvent(MeshEventHandler::COMM1);
         // Convert to std::vector
-        for (unsigned j=0; j< rElementData.NodeIndices.size(); j++)
-        {
-            rElementData.NodeIndices[j] = raw_indices[j];
-        }
+        std::copy(raw_indices.get(), raw_indices.get() + rElementData.NodeIndices.size(), rElementData.NodeIndices.begin());
 
         // Attribute value has the same tag (assume that it doesn't overtake the previous message)
         double attribute;

@@ -35,6 +35,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "CmguiMeshWriter.hpp"
 
+#include <numeric>
 #include <string>
 
 #include <boost/shared_ptr.hpp>
@@ -86,10 +87,7 @@ CmguiMeshWriter<ELEMENT_DIM, SPACE_DIM>::CmguiMeshWriter(const std::string& rDir
 
     mNumNodesPerElement = ELEMENT_DIM+1;
     mReordering.resize(mNumNodesPerElement);
-    for (unsigned i=0; i<mNumNodesPerElement; i++)
-    {
-        mReordering[i] = i;
-    }
+    std::iota(mReordering.begin(), mReordering.end(), 0u);
 }
 
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
@@ -307,7 +305,7 @@ void CmguiMeshWriter<ELEMENT_DIM, SPACE_DIM>::AppendLocalDataToFiles()
     //Nodes first
     out_stream p_node_file = OpenNodeFile(true);
 
-    typedef typename AbstractMesh<ELEMENT_DIM,SPACE_DIM>::NodeIterator NodeIterType;
+    using NodeIterType = typename AbstractMesh<ELEMENT_DIM,SPACE_DIM>::NodeIterator;
 
     for (NodeIterType iter = this->mpDistributedMesh->GetNodeIteratorBegin();
          iter != this->mpDistributedMesh->GetNodeIteratorEnd();
@@ -328,7 +326,7 @@ void CmguiMeshWriter<ELEMENT_DIM, SPACE_DIM>::AppendLocalDataToFiles()
     //Now Element files
 
     std::vector<boost::shared_ptr<std::ofstream> > elem_files = OpenElementFiles(true);
-    typedef typename AbstractTetrahedralMesh<ELEMENT_DIM,SPACE_DIM>::ElementIterator ElemIterType;
+    using ElemIterType = typename AbstractTetrahedralMesh<ELEMENT_DIM,SPACE_DIM>::ElementIterator;
 
     for (ElemIterType iter = this->mpDistributedMesh->GetElementIteratorBegin();
          iter != this->mpDistributedMesh->GetElementIteratorEnd();

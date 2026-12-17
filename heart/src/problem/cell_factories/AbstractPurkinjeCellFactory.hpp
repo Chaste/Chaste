@@ -74,8 +74,8 @@ protected:
      * @param pNode  pointer to node object
      * @param pCardiacCell  the cardiac cell that has already been created at this node
      */
-    virtual AbstractCardiacCellInterface* CreatePurkinjeCellForTissueNode(Node<SPACE_DIM>* pNode,
-                                                                          AbstractCardiacCellInterface* pCardiacCell)=0;
+    [[nodiscard]] virtual AbstractCardiacCellInterface* CreatePurkinjeCellForTissueNode(
+        Node<SPACE_DIM>* pNode, AbstractCardiacCellInterface* pCardiacCell) = 0;
 
     /**
      * Create purkinje-ventricular junction between the two cells provided.
@@ -125,8 +125,8 @@ public:
      * @param pNode  pointer to node
      * @param pCardiacCell  the cardiac cell that has already been created at this node
      */
-    AbstractCardiacCellInterface* CreatePurkinjeCellForNode(Node<SPACE_DIM>* pNode,
-                                                            AbstractCardiacCellInterface* pCardiacCell);
+    [[nodiscard]] AbstractCardiacCellInterface* CreatePurkinjeCellForNode(Node<SPACE_DIM>* pNode,
+                                                                          AbstractCardiacCellInterface* pCardiacCell);
 
     /**
      * May be overridden by subclasses to perform any necessary work after all Purkinje cells

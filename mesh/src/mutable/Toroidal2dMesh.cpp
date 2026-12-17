@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+#include <iterator>
 #include <map>
 
 /* These lines are very useful for debugging (visualize with 'showme').
@@ -855,18 +857,15 @@ void Toroidal2dMesh::CorrectCylindricalNonPeriodicMesh()
 
             Element<2,2>* p_corresponding_element = GetElement(corresponding_elem_index);
 
-            bool is_corresponding_node = true;
-
-            for (unsigned i=0; i<3; i++)
-            {
-                if ((corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(0)) &&
-                    (corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(1)) &&
-                    (corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(2)) )
-                {
-                    is_corresponding_node = false;
-                    break;
-                }
-            }
+            // Whether every corresponding node is a node of this element
+            bool is_corresponding_node = std::all_of(std::begin(corresponding_element_node_indices),
+                                                     std::end(corresponding_element_node_indices),
+                                                     [p_corresponding_element](unsigned nodeIndex)
+                                                     {
+                                                         return nodeIndex == p_corresponding_element->GetNodeGlobalIndex(0)
+                                                             || nodeIndex == p_corresponding_element->GetNodeGlobalIndex(1)
+                                                             || nodeIndex == p_corresponding_element->GetNodeGlobalIndex(2);
+                                                     });
 
             if (is_corresponding_node)
             {
@@ -961,18 +960,15 @@ void Toroidal2dMesh::CorrectToroidalNonPeriodicMesh()
 
             Element<2,2>* p_corresponding_element = GetElement(corresponding_elem_index);
 
-            bool is_corresponding_node = true;
-
-            for (unsigned i=0; i<3; i++)
-            {
-                if ((corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(0)) &&
-                    (corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(1)) &&
-                    (corresponding_element_node_indices[i] != p_corresponding_element->GetNodeGlobalIndex(2)) )
-                {
-                    is_corresponding_node = false;
-                    break;
-                }
-            }
+            // Whether every corresponding node is a node of this element
+            bool is_corresponding_node = std::all_of(std::begin(corresponding_element_node_indices),
+                                                     std::end(corresponding_element_node_indices),
+                                                     [p_corresponding_element](unsigned nodeIndex)
+                                                     {
+                                                         return nodeIndex == p_corresponding_element->GetNodeGlobalIndex(0)
+                                                             || nodeIndex == p_corresponding_element->GetNodeGlobalIndex(1)
+                                                             || nodeIndex == p_corresponding_element->GetNodeGlobalIndex(2);
+                                                     });
 
             if (is_corresponding_node)
             {

@@ -48,11 +48,12 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "FileComparison.hpp"
 #include "FixedG1GenerationalCellCycleModel.hpp"
 #include "ForwardEulerNumericalMethod.hpp"
-#include "PathmanathanInteractionForce.hpp"
 #include "HoneycombMeshGenerator.hpp"
 #include "LogFile.hpp"
 #include "NodeBasedCellPopulation.hpp"
+#include "NumericFileComparison.hpp"
 #include "OffLatticeSimulation.hpp"
+#include "PathmanathanInteractionForce.hpp"
 #include "PeriodicNodesOnlyMesh.hpp"
 #include "PlaneBasedCellKiller.hpp"
 #include "PlaneBoundaryCondition.hpp"
@@ -189,7 +190,10 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: this only checks that the simulation runs with a larger box size
+        simulator.SetEndTime(1.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -222,7 +226,9 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(1.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -268,7 +274,10 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -312,7 +321,9 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -342,7 +353,9 @@ public:
         simulator_3.SetOutputDirectory("TestOffLatticeSimulationWith3rdPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_3.SetEndTime(10.0);
+        simulator_3.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_3.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -407,7 +420,10 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -451,7 +467,9 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -481,7 +499,9 @@ public:
         simulator_3.SetOutputDirectory("TestOffLatticeSimulationWith3rdYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_3.SetEndTime(10.0);
+        simulator_3.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_3.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_3.AddForce(p_force);
@@ -548,7 +568,10 @@ public:
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithXYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic bounday influencing the cells
-        simulator.SetEndTime(10.0);
+        // A short run is enough: the translated run below starts with cells across the periodic boundary
+        simulator.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator.SetSamplingTimestepMultiple(120);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -592,7 +615,9 @@ public:
         simulator_2.SetOutputDirectory("TestOffLatticeSimulationWith2ndXYPeriodicNodeBasedCellPopulation");
 
         // Run for long enough to see the periodic boundary influencing the cells
-        simulator_2.SetEndTime(10.0);
+        simulator_2.SetEndTime(2.0);
+        // The output isn't checked, so write it only occasionally
+        simulator_2.SetSamplingTimestepMultiple(120);
 
         // Pass the same force law to the simulation
         simulator_2.AddForce(p_force);
@@ -902,10 +927,17 @@ public:
         FileFinder reference_node_file("cell_based/test/data/TestOffLatticeSimulationWithNodeBasedCellPopulationCellPtrDeath/results.viznodes",RelativeTo::ChasteSourceRoot);
 
         FileComparison type_files(generated_type_file, reference_type_file);
-        FileComparison node_files(generated_node_file, reference_node_file);
-
         TS_ASSERT(type_files.CompareFiles());
-        TS_ASSERT(node_files.CompareFiles());
+
+        /*
+         * Compare node locations numerically. Some coordinates are mathematically zero (forces on
+         * nodes of the symmetric honeycomb cancel), so the solver leaves rounding noise of order
+         * 1e-17 whose value and sign depend on the floating point behaviour of the maths library.
+         * An absolute tolerance far above that noise, but far below the precision locations are
+         * written to, absorbs it while still checking every other value exactly as written.
+         */
+        NumericFileComparison node_files(generated_node_file, reference_node_file);
+        TS_ASSERT(node_files.CompareFiles(1e-10));
     }
 
     /**
@@ -973,11 +1005,12 @@ public:
         FileFinder reference_division_file("cell_based/test/data/TestOffLatticeSimulationWithNodeBasedCellPopulationOutputs/divisions.dat", RelativeTo::ChasteSourceRoot);
         FileFinder reference_removal_file("cell_based/test/data/TestOffLatticeSimulationWithNodeBasedCellPopulationOutputs/removals.dat", RelativeTo::ChasteSourceRoot);
 
-        FileComparison node_files(generated_node_file, reference_node_file);
+        // Compare node locations numerically, to absorb rounding noise in zero coordinates (see TestCellDeath)
+        NumericFileComparison node_files(generated_node_file, reference_node_file);
         FileComparison division_files(generated_division_file, reference_division_file);
         FileComparison removal_files(generated_removal_file, reference_removal_file);
 
-        TS_ASSERT(node_files.CompareFiles());
+        TS_ASSERT(node_files.CompareFiles(1e-10));
         TS_ASSERT(division_files.CompareFiles());
         TS_ASSERT(removal_files.CompareFiles());
     }

@@ -130,7 +130,7 @@ public:
      * `mTimestep`, `mpZeroStimulus` and `mpSolver` which are all
      * members of the base class. The timestep and solver are defined in the base
      * class just so that the user doesn't have to create them here. */
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    [[nodiscard]] AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
     {
         double x = pNode->rGetLocation()[0];
         double y = pNode->rGetLocation()[1];

@@ -35,7 +35,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 /*
  *
- *  Chaste tutorial - this page gets automatically changed to a wiki page
+ *  Chaste tutorial - this page gets automatically changed to a web page
  *  DO NOT remove the comments below, and if the code has to be changed in
  *  order to run, please check the comments are still accurate
  *
@@ -324,7 +324,7 @@ public:
             TS_ASSERT_EQUALS(p_arch_property->GetCellCount(), 1u);
 
             MotileCellProperty* p_real_property = dynamic_cast<MotileCellProperty*>(p_arch_property);
-            TS_ASSERT(p_real_property != NULL);
+            TS_ASSERT(p_real_property != nullptr);
             TS_ASSERT_EQUALS(p_real_property->GetColour(), 7u);
 
             delete p_arch_property;
@@ -380,7 +380,7 @@ public:
                 collection.AddProperty(p_label);
             }
 
-            CellPtr p_cell(new Cell(p_state, p_model, NULL, false, collection));
+            CellPtr p_cell(new Cell(p_state, p_model, nullptr, false, collection));
             p_cell->SetCellProliferativeType(p_diff_type);
 
             /* Now, we define a random birth time, chosen from $[-T,0]$, where
@@ -408,7 +408,10 @@ public:
         OffLatticeSimulation<2> simulator(cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithMotileCellProperty");
         simulator.SetSamplingTimestepMultiple(12);
-        simulator.SetEndTime(10.0);
+        /* We use a short `end_time` here to keep automated testing fast. **To see the simulation run for
+         * a more realistic duration, change this to `10.0`.** */
+        double end_time = 0.3;
+        simulator.SetEndTime(end_time);
 
         /* We create a force law and pass it to the `OffLatticeSimulation`. */
         MAKE_PTR(PathmanathanInteractionForce<2>, p_force);
@@ -419,8 +422,12 @@ public:
         MAKE_PTR(MyMotiveForce, p_motive_force);
         simulator.AddForce(p_motive_force);
 
-        /* To run the simulation, we call `Solve()`. */
+        /* To run the simulation, we call `Solve()`. (The checks after `Solve()` are for test purposes only and are
+         * not part of this tutorial: they confirm that the simulation reached the requested end time, and its cell
+         * count matches the births and deaths it recorded.)*/
         simulator.Solve();
+        TS_ASSERT_DELTA(SimulationTime::Instance()->GetTime(), end_time, 1e-10);
+        TS_ASSERT_EQUALS(cell_population.GetNumRealCells(), 86u + simulator.GetNumBirths() - simulator.GetNumDeaths());
     }
 };
 /*

@@ -33,6 +33,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <numeric>
 
 #include "VertexElementMap.hpp"
 
@@ -54,10 +55,7 @@ void VertexElementMap::Resize(unsigned size)
 
 void VertexElementMap::ResetToIdentity()
 {
-    for (unsigned oldIndex=0; oldIndex<mMap.size(); oldIndex++)
-    {
-        mMap[oldIndex] = oldIndex;
-    }
+    std::iota(mMap.begin(), mMap.end(), 0u);
 }
 
 void VertexElementMap::SetNewIndex(unsigned oldIndex, unsigned newIndex)
