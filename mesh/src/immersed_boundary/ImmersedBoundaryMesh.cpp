@@ -2200,11 +2200,8 @@ void ImmersedBoundaryMesh<ELEMENT_DIM, SPACE_DIM>::UpdateNodeLocationsVoronoiDia
             }
 
             // Next add the additional points
-            for (const auto& pair : halo_ids_and_locations)
+            for (const auto& [node_idx, location] : halo_ids_and_locations)
             {
-                const unsigned node_idx = pair.first;
-                c_vector<double, SPACE_DIM> location = pair.second;
-
                 const int x_coord = ScaleUpToVoronoiCoordinate(location[0]);
                 const int y_coord = ScaleUpToVoronoiCoordinate(location[1]);
 

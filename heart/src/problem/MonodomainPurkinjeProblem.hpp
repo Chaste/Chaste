@@ -75,10 +75,10 @@ protected:
     unsigned mPurkinjeVoltageColumnId;
 
     /** @return newly created our tissue object. */
-    AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue();
+    [[nodiscard]] AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue();
 
     /** @return newly created suitable solver for monodomain problems with Purkinje. */
-    AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 2>* CreateSolver();
+    [[nodiscard]] AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 2>* CreateSolver();
 
     /** Create suitable (MixedDimensionMesh) mesh for monodomain problems with Purkinje. */
     virtual void CreateMeshFromHeartConfig();

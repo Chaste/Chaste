@@ -76,7 +76,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    [[nodiscard]] AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
     {
         double x = pNode->rGetLocation()[0];
         double y = pNode->rGetLocation()[1];

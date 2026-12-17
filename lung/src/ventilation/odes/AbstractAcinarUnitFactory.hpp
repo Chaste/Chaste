@@ -62,7 +62,7 @@ public:
      *
      * @param pNode  Pointer to node object.
      */
-    virtual AbstractAcinarUnit* CreateAcinarUnitForNode(Node<3>* pNode) = 0;
+    [[nodiscard]] virtual AbstractAcinarUnit* CreateAcinarUnitForNode(Node<3>* pNode) = 0;
 
     /**
      * May be overridden by subclasses to perform any necessary work after all acinar

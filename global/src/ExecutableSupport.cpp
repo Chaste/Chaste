@@ -171,7 +171,7 @@ void ExecutableSupport::WriteMachineInfoFile(std::string fileBaseName)
 #ifdef __APPLE__
     *out_file << "\nInformation on number and type processors, and cache and memory sizes (in bytes)\n";
     system_info = popen("sysctl hw.ncpu hw.physicalcpu machdep.cpu.brand_string hw.l1icachesize hw.l1dcachesize hw.l2cachesize hw.l3cachesize hw.memsize", "r");
-    while (fgets(buffer, 100, system_info) != NULL)
+    while (fgets(buffer, 100, system_info) != nullptr)
     {
         *out_file << buffer;
     }
@@ -249,14 +249,14 @@ void ExecutableSupport::GetBuildInfo(std::string& rInfo)
 
     output << "\t\t<Projects>\n";
     {
-        for (const auto& r_project : ChasteBuildInfo::GetProjectRevisions())
+        for (const auto& [r_name, r_revision] : ChasteBuildInfo::GetProjectRevisions())
         {
             // LCOV_EXCL_START
             // No projects are checked out for continuous builds normally!
             output << "\t\t\t<Project>" << std::endl;
-            output << "\t\t\t\t<Name>" << r_project.first << "</Name>" << std::endl;
-            output << "\t\t\t\t<Revision>" << r_project.second.rGetCommit() << "</Revision>" << std::endl;
-            output << "\t\t\t\t<IsWorkingCopyModified>" << (r_project.second.IsModified() ? "True" : "False") << "</IsWorkingCopyModified>" << std::endl;
+            output << "\t\t\t\t<Name>" << r_name << "</Name>" << std::endl;
+            output << "\t\t\t\t<Revision>" << r_revision.rGetCommit() << "</Revision>" << std::endl;
+            output << "\t\t\t\t<IsWorkingCopyModified>" << (r_revision.IsModified() ? "True" : "False") << "</IsWorkingCopyModified>" << std::endl;
             output << "\t\t\t</Project>" << std::endl;
             // LCOV_EXCL_STOP
         }

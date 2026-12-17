@@ -98,10 +98,7 @@ public:
         // Get the division rule back from the population
         boost::shared_ptr<AbstractCentreBasedDivisionRule<1,1> > p_division_rule = cell_population.GetCentreBasedDivisionRule();
 
-        std::pair<c_vector<double, 1>, c_vector<double, 1> > positions = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
-
-        c_vector<double, 1> parent_position = positions.first;
-        c_vector<double, 1> daughter_position = positions.second;
+        auto [parent_position, daughter_position] = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
 
         TS_ASSERT_DELTA(parent_position[0], 0.0, 1e-4);
         TS_ASSERT_DELTA(daughter_position[0], 0.15, 1e-4);
@@ -136,10 +133,7 @@ public:
         // Get the division rule back from the population
         boost::shared_ptr<AbstractCentreBasedDivisionRule<2,2> > p_division_rule = cell_population.GetCentreBasedDivisionRule();
 
-        std::pair<c_vector<double, 2>, c_vector<double, 2> > positions = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
-
-        c_vector<double, 2> parent_position = positions.first;
-        c_vector<double, 2> daughter_position = positions.second;
+        auto [parent_position, daughter_position] = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
 
         TS_ASSERT_DELTA(parent_position[0], 1.0417, 1e-4);
         TS_ASSERT_DELTA(parent_position[1], 1.0275, 1e-4);
@@ -391,7 +385,7 @@ public:
 
             (*p_arch) >> p_division_rule;
 
-            typedef CryptCentreBasedDivisionRule<2,2> CryptRule;
+            using CryptRule = CryptCentreBasedDivisionRule<2,2>;
             TS_ASSERT(dynamic_cast<CryptRule*>(p_division_rule.get()));
         }
     }
@@ -418,7 +412,7 @@ public:
 
             (*p_arch) >> p_division_rule;
 
-            typedef CryptVertexBasedDivisionRule<2> CryptRule;
+            using CryptRule = CryptVertexBasedDivisionRule<2>;
             TS_ASSERT(dynamic_cast<CryptRule*>(p_division_rule.get()));
         }
     }
@@ -450,7 +444,7 @@ public:
             // Restore from the archive
             input_arch >> p_division_rule;
 
-            TS_ASSERT(p_division_rule != NULL);
+            TS_ASSERT(p_division_rule != nullptr);
 
             // Tidy up
             delete p_division_rule;

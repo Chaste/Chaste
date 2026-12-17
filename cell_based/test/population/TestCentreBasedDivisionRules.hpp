@@ -98,8 +98,8 @@ public:
         double angle_variance = 0.0;
         for (unsigned iteration = 0; iteration < 10000; iteration++)
         {
-            std::pair<c_vector<double, 2>, c_vector<double, 2> > positions = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
-            c_vector<double, 2> random_axis = positions.second - positions.first;
+            auto [parent_position, daughter_position] = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
+            c_vector<double, 2> random_axis = daughter_position - parent_position;
 
             // Each random vector should have norm equal to 0.3
             TS_ASSERT_DELTA(norm_2(random_axis), 0.3,1e-6);
@@ -155,7 +155,7 @@ public:
         expected_daughter_location[1] = 3.4;
 
         // Set the division rule for our population to be the random direction division rule
-        typedef FixedCentreBasedDivisionRule<2,2> FixedRule;
+        using FixedRule = FixedCentreBasedDivisionRule<2,2>;
         MAKE_PTR_ARGS(FixedRule, p_division_rule_to_set, (expected_daughter_location));
 
         TS_ASSERT_DELTA(p_division_rule_to_set->rGetDaughterLocation()[0], 1.2, 1e-6);
@@ -167,15 +167,11 @@ public:
         boost::shared_ptr<AbstractCentreBasedDivisionRule<2,2> > p_division_rule = cell_population.GetCentreBasedDivisionRule();
 
         // Check that the division rule returns the correct pair of vectors
-        std::pair<c_vector<double, 2>, c_vector<double, 2> > positions = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
+        auto [parent_location, daughter_location] = p_division_rule->CalculateCellDivisionVector(p_cell0, cell_population);
 
-        c_vector<double, 2> parent_location;
-        parent_location = positions.first;
         TS_ASSERT_DELTA(parent_location[0], expected_parent_location[0], 1e-6);
         TS_ASSERT_DELTA(parent_location[1], expected_parent_location[1], 1e-6);
 
-        c_vector<double, 2> daughter_location;
-        daughter_location = positions.second;
         TS_ASSERT_DELTA(daughter_location[0], expected_daughter_location[0], 1e-6);
         TS_ASSERT_DELTA(daughter_location[1], expected_daughter_location[1], 1e-6);
     }
@@ -202,7 +198,7 @@ public:
 
             (*p_arch) >> p_division_rule;
 
-            typedef RandomDirectionCentreBasedDivisionRule<2,2> RandomRule;
+            using RandomRule = RandomDirectionCentreBasedDivisionRule<2,2>;
             TS_ASSERT(dynamic_cast<RandomRule*>(p_division_rule.get()));
         }
     }
@@ -233,7 +229,7 @@ public:
 
             (*p_arch) >> p_division_rule;
 
-            typedef FixedCentreBasedDivisionRule<2,2> FixedRule;
+            using FixedRule = FixedCentreBasedDivisionRule<2,2>;
             TS_ASSERT(dynamic_cast<FixedRule*>(p_division_rule.get()));
 
             c_vector<double, 2> location;
