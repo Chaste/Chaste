@@ -33,18 +33,6 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
-/*
- * NOTE ON COMPILATION ERRORS:
- *
- * (The following applies to IncompressibleNonlinearElasticityAssembler; possibly/probably holds for this class too).
- *
- * This file won't compile with Intel icpc version 9.1.039, with error message:
- * "Terminate with:
-  (0): internal error: backend signals"
- *
- * Try recompiling with icpc version 10.0.025.
- */
-
 #include "CompressibleNonlinearElasticitySolver.hpp"
 #include "LinearBasisFunction.hpp"
 #include "QuadraticBasisFunction.hpp"
