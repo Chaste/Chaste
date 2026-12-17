@@ -69,7 +69,7 @@ public:
     }
 
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         assert(rY[0] > mA);
 
@@ -106,7 +106,7 @@ public:
     }
 
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         double pleural_pressure = -750 - 250*sin(2*M_PI*(time - 0.25));
 

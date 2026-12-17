@@ -226,7 +226,7 @@ public:
     /**
      * Base class with virtual methods needs a virtual destructor.
      */
-    virtual ~AbstractCellPopulation();
+    ~AbstractCellPopulation() override;
 
     /**
      * Initialise each cell's cell-cycle model.

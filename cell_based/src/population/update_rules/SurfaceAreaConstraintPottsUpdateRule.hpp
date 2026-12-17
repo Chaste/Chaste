@@ -96,7 +96,7 @@ public:
     /**
      * Destructor.
      */
-    ~SurfaceAreaConstraintPottsUpdateRule();
+    ~SurfaceAreaConstraintPottsUpdateRule() override;
 
     /**
      * Overridden EvaluateHamiltonianContribution() method
@@ -112,7 +112,7 @@ public:
      */
     double EvaluateHamiltonianContribution(unsigned currentNodeIndex,
                                            unsigned targetNodeIndex,
-                                           PottsBasedCellPopulation<DIM>& rCellPopulation);
+                                           PottsBasedCellPopulation<DIM>& rCellPopulation) override;
 
     /**
      * @return mDeformationEnergyParameter
@@ -143,7 +143,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

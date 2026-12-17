@@ -96,7 +96,7 @@ public:
      * @param numLocalRows the number of rows of the collection that this process should own.
      * @param isDimPeriodic whether the box collection should be periodic. Defaults to true in x not y.
      */
-    virtual void SetUpBoxCollection(double cutOffLength, c_vector<double, 2*2> domainSize, int numLocalRows = PETSC_DECIDE, c_vector<bool,2> isDimPeriodic = unit_vector<bool>(2,0));
+    void SetUpBoxCollection(double cutOffLength, c_vector<double, 2*2> domainSize, int numLocalRows = PETSC_DECIDE, c_vector<bool,2> isDimPeriodic = unit_vector<bool>(2,0)) override;
 
     /**
      * Overridden GetVectorFromAtoB() method.
@@ -108,7 +108,7 @@ public:
      * @param rLocation2 the x and y co-ordinates of point 2
      * @return the vector from location1 to location2
      */
-    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2);
+    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2) override;
 
     /**
      * Overridden GetWidth() method.
@@ -119,7 +119,7 @@ public:
      * @param rDimension a dimension (0 or 1)
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Overridden SetNode() method.
@@ -131,7 +131,7 @@ public:
      * @param point is the new target location of the node
      * @param concreteMove is set to false if we want to skip the signed area tests in the parent Class Note this should always be false here
      */
-    void SetNode(unsigned nodeIndex, ChastePoint<2> point, bool concreteMove = false);
+    void SetNode(unsigned nodeIndex, ChastePoint<2> point, bool concreteMove = false) override;
 
     /**
      * Overridden AddNode() method.
@@ -139,7 +139,7 @@ public:
      * @param pNewNode  pointer to the new node
      * @return index of new node
      */
-    unsigned AddNode(Node<2>* pNewNode);
+    unsigned AddNode(Node<2>* pNewNode) override;
 
     /**
      * Overridden RefreshMesh() method.
@@ -147,7 +147,7 @@ public:
      * If the location is outside the domain width, move it to
      * within the boundary
      */
-    void RefreshMesh();
+    void RefreshMesh() override;
 };
 
 namespace boost

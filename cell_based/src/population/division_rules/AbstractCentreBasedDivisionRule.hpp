@@ -88,7 +88,7 @@ public:
     /**
      * Empty destructor.
      */
-    virtual ~AbstractCentreBasedDivisionRule();
+    ~AbstractCentreBasedDivisionRule() override;
 
     /**
      * Return a pair of vectors used to position the daughters of a dividing cell.

@@ -60,7 +60,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 class TestHeartConfig : public CxxTest::TestSuite
 {
 private:
-    void setUp()
+    void setUp() override
     {
         HeartConfig::Reset();
     }

@@ -235,7 +235,7 @@ public:
     /**
      * Reset the system's state variables to the default initial conditions.
      */
-    void ResetToInitialConditions();
+    void ResetToInitialConditions() override;
 
     //
     // Parameter methods

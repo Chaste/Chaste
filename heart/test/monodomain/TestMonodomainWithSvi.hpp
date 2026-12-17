@@ -71,7 +71,7 @@ public:
         assert(DIM<3);
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         double y;
@@ -106,7 +106,7 @@ public:
         assert(DIM<3);
     }
 
-    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         double y;
@@ -143,7 +143,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
         if (x < 0.15)
@@ -164,7 +164,7 @@ public:
 
 class TestMonodomainWithSvi : public CxxTest::TestSuite
 {
-    void setUp()
+    void setUp() override
     {
         HeartConfig::Instance()->Reset();
     }

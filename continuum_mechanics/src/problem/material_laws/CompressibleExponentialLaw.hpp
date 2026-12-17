@@ -102,7 +102,7 @@ public:
                                           double pressure,
                                           c_matrix<double,DIM,DIM>& rT,
                                           FourthOrderTensor<DIM,DIM,DIM,DIM>& rDTdE,
-                                          bool computeDTdE);
+                                          bool computeDTdE) override;
 
     /** @return the parameter a */
     double GetA()

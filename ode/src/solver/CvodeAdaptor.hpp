@@ -233,7 +233,7 @@ public:
      * Destructor.
      * Frees memory.
      */
-    ~CvodeAdaptor();
+    ~CvodeAdaptor() override;
 
     /**
      * Set relative and absolute tolerances; both scalars.
@@ -306,7 +306,7 @@ public:
                       double startTime,
                       double endTime,
                       double maxStep,
-                      double timeSampling);
+                      double timeSampling) override;
 
     /**
      * Solve the given ODE system, storing the final result in rYValues.
@@ -322,7 +322,7 @@ public:
                std::vector<double>& rYValues,
                double startTime,
                double endTime,
-               double maxStep);
+               double maxStep) override;
 
     /**
      * Make the solver check for stopping events using CVODE's rootfinding functionality.

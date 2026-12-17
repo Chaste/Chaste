@@ -75,7 +75,7 @@ private:
 
     NodeBasedCellPopulation<3>* mpNodeBasedCellPopulation;
 
-    void setUp()
+    void setUp() override
     {
         AbstractCellBasedTestSuite::setUp();
 
@@ -100,7 +100,7 @@ private:
         }
     }
 
-    void tearDown()
+    void tearDown() override
     {
         delete mpNodeBasedCellPopulation;
         delete mpNodesOnlyMesh;

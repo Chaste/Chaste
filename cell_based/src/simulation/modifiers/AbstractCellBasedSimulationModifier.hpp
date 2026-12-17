@@ -70,7 +70,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractCellBasedSimulationModifier();
+    ~AbstractCellBasedSimulationModifier() override;
 
     /**
      * Specify what to do in the simulation at the end of each timestep.

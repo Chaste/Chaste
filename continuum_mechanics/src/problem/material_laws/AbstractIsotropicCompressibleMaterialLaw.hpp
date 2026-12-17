@@ -166,12 +166,12 @@ public:
                                           double                    pressure,
                                           c_matrix<double,DIM,DIM>& rT,
                                           FourthOrderTensor<DIM,DIM,DIM,DIM>&   rDTdE,
-                                          bool                      computeDTdE);
+                                          bool                      computeDTdE) override;
 
     /**
      * Destructor.
      */
-    virtual ~AbstractIsotropicCompressibleMaterialLaw();
+    ~AbstractIsotropicCompressibleMaterialLaw() override;
 };
 
 #endif /*ABSTRACTISOTROPICCOMPRESSIBLEMATERIALLAW_HPP_*/

@@ -70,7 +70,7 @@ public:
      */
     void AddDataOnNodes(XERCES_CPP_NAMESPACE_QUALIFIER DOMElement* pGridElement,
                         XERCES_CPP_NAMESPACE_QUALIFIER DOMDocument* pDomDocument,
-                        unsigned timeStep);
+                        unsigned timeStep) override;
 };
 
 #endif // HDF5TOXDMFCONVERTER_HPP_

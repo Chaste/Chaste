@@ -78,7 +78,7 @@ public:
     /**
      * Virtual destructor, to make this class polymorphic.
      */
-    virtual ~AbstractCellProperty();
+    ~AbstractCellProperty() override;
 
     /**
      * @return whether this property is a particular class.  This tests for exact

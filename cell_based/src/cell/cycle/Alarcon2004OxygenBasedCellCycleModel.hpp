@@ -72,7 +72,7 @@ private:
      *
      * @param currentTime  the time up to which the system will be solved.
      */
-    void AdjustOdeParameters(double currentTime);
+    void AdjustOdeParameters(double currentTime) override;
 
 protected:
 
@@ -108,7 +108,7 @@ public:
      *
      * Should only be called by the Cell Divide() method.
      */
-    virtual void ResetForDivision();
+    void ResetForDivision() override;
 
     /**
      * Overridden builder method to create new copies of
@@ -117,21 +117,21 @@ public:
      * @return new cell-cycle model
      *
      */
-    AbstractCellCycleModel* CreateCellCycleModel();
+    AbstractCellCycleModel* CreateCellCycleModel() override;
 
     /**
      * Initialise the cell-cycle model at the start of a simulation.
      *
      * This overridden method sets up a new ODE system.
      */
-    void Initialise();
+    void Initialise() override;
 
     /**
      * Overridden OutputCellCycleModelParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 // Declare identifier for the serializer

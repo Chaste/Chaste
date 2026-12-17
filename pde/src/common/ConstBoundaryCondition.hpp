@@ -79,7 +79,7 @@ public:
      * @param rX The point at which this boundary condition is to be evaluated.
      * @return The constant value given in the constructor.
      */
-    double GetValue(const ChastePoint<SPACE_DIM>& rX) const;
+    double GetValue(const ChastePoint<SPACE_DIM>& rX) const override;
 };
 
 #include "SerializationExportWrapper.hpp" // Must be last

@@ -101,7 +101,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~DifferentialAdhesionPottsUpdateRule();
+    ~DifferentialAdhesionPottsUpdateRule() override;
 
     /**
      * Overridden GetCellCellAdhesionEnergy method to implement differential adhesion.
@@ -111,7 +111,7 @@ public:
      *
      * @return The cell cell interaction adhesion energy between the two cells
      */
-    virtual double GetCellCellAdhesionEnergy(CellPtr pCellA, CellPtr pCellB);
+    double GetCellCellAdhesionEnergy(CellPtr pCellA, CellPtr pCellB) override;
 
     /**
      * Overridden GetCellBoundaryAdhesionEnergy method to implement differential adhesion.
@@ -120,7 +120,7 @@ public:
      *
      * @return Cell boundary interaction adhesion energy for the cell
      */
-    virtual double GetCellBoundaryAdhesionEnergy(CellPtr pCell);
+    double GetCellBoundaryAdhesionEnergy(CellPtr pCell) override;
 
     /**
      * @return mLabelledCellLabelledCellAdhesionEnergyParameter
@@ -163,7 +163,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

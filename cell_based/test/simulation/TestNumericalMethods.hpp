@@ -90,7 +90,7 @@ public:
     {
     }
 
-    void CheckForStepSizeException(unsigned nodeIndex, c_vector<double,2>& rDisplacement, double dt)
+    void CheckForStepSizeException(unsigned nodeIndex, c_vector<double,2>& rDisplacement, double dt) override
     {
         throw StepSizeException(0.5*dt, "Non-terminal step size exception for testing.", false);
     }

@@ -89,7 +89,7 @@ public:
     /**
      * Clean the memory used by the nodes in this node list
      */
-    ~ChasteNodesList();
+    ~ChasteNodesList() override;
 
     /** @return the list of nodes in this nodes list */
     const std::vector< Node<SPACE_DIM>*>& rGetNodesList() const;
@@ -99,7 +99,7 @@ public:
      *
      * @param rPointToCheck Point to be checked whether it is a node in the list.
      */
-    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const;
+    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const override;
 
     /**
      * @return the size of the nodes list

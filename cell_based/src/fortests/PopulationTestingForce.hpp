@@ -103,7 +103,7 @@ public:
      * F[j] = 0.01 (j+1) i
      *
      */
-    void AddForceContribution(AbstractCellPopulation<ELEMENT_DIM,SPACE_DIM>& rCellPopulation);
+    void AddForceContribution(AbstractCellPopulation<ELEMENT_DIM,SPACE_DIM>& rCellPopulation) override;
 
     /**
      * Helper method to return the expected step location for ForwardEulerNumericalMethod.
@@ -170,7 +170,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

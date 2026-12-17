@@ -711,21 +711,6 @@ unsigned VertexMesh<ELEMENT_DIM, SPACE_DIM>::SolveNodeMapping(unsigned index) co
 }
 
 template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
-unsigned VertexMesh<ELEMENT_DIM, SPACE_DIM>::SolveElementMapping(unsigned index) const
-{
-    assert(index < this->mElements.size());
-    return index;
-}
-
-template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
-unsigned VertexMesh<ELEMENT_DIM, SPACE_DIM>::SolveBoundaryElementMapping(unsigned index) const
-{
-    ///\todo sort out boundary elements in a vertex mesh (#1263)
-    //    assert(index < this->mBoundaryElements.size() );
-    return index;
-}
-
-template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 unsigned VertexMesh<ELEMENT_DIM, SPACE_DIM>::GetDelaunayNodeIndexCorrespondingToVoronoiElementIndex(unsigned elementIndex)
 {
     unsigned node_index = UNSIGNED_UNSET;

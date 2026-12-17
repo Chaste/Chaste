@@ -176,7 +176,7 @@ protected:
                                             unsigned currentQuadPointGlobalIndex,
                                             c_matrix<double,DIM,DIM>& rT,
                                             FourthOrderTensor<DIM,DIM,DIM,DIM>& rDTdE,
-                                            bool addToDTdE);
+                                            bool addToDTdE) override;
 
 
     /**
@@ -186,14 +186,14 @@ protected:
      *  @param elementIndex element global index
      *  @param currentQuadPointGlobalIndex quad point global index
      */
-    void SetupChangeOfBasisMatrix(unsigned elementIndex, unsigned currentQuadPointGlobalIndex);
+    void SetupChangeOfBasisMatrix(unsigned elementIndex, unsigned currentQuadPointGlobalIndex) override;
 
     /**
      * Sets relevant data at all quadrature points, including whether it is an active region or not.
      *
      * Calls a contraction cell factory to assign a model to each (quadrature point in each) element.
      */
-    void Initialise();
+    void Initialise() override;
 
     /**
      *  Pure method called in AbstractCardiacMechanicsSolver::AddActiveStressAndStressDerivative(), which needs to provide
@@ -228,7 +228,7 @@ public:
     /**
      *  Destructor
      */
-    virtual ~AbstractCardiacMechanicsSolver();
+    ~AbstractCardiacMechanicsSolver() override;
 
     /**
      * Sets the fine-coarse mesh pair object so that the solver knows about electrics too.
@@ -237,16 +237,16 @@ public:
      *
      * @param pMeshPair the FineCoarseMeshPair object to be set
      */
-    void SetFineCoarseMeshPair(FineCoarseMeshPair<DIM>* pMeshPair);
+    void SetFineCoarseMeshPair(FineCoarseMeshPair<DIM>* pMeshPair) override;
 
     /** @return the total number of quad points in the mesh. Pure, implemented in concrete solver */
-    unsigned GetTotalNumQuadPoints()
+    unsigned GetTotalNumQuadPoints() override
     {
         return mTotalQuadPoints;
     }
 
     /** @return the quadrature rule used in the elements. */
-    virtual GaussianQuadratureRule<DIM>* GetQuadratureRule()
+    GaussianQuadratureRule<DIM>* GetQuadratureRule() override
     {
         return this->mpQuadratureRule;
     }
@@ -266,7 +266,7 @@ public:
      *  @param rFibreSheetMatrix The fibre-sheet-normal matrix (fibre dir the first column, normal-to-fibre-in sheet in second
      *  column, sheet-normal in third column).
      */
-    void SetConstantFibreSheetDirections(const c_matrix<double,DIM,DIM>& rFibreSheetMatrix);
+    void SetConstantFibreSheetDirections(const c_matrix<double,DIM,DIM>& rFibreSheetMatrix) override;
 
     /**
      *  Set a variable fibre-sheet-normal direction (matrices), from file.
@@ -279,7 +279,7 @@ public:
      *  @param definedPerQuadraturePoint whether the fibre-sheet definitions are for each quadrature point in the mesh
      *   (if not, one for each element is assumed).
      */
-    void SetVariableFibreSheetDirections(const FileFinder& rOrthoFile, bool definedPerQuadraturePoint);
+    void SetVariableFibreSheetDirections(const FileFinder& rOrthoFile, bool definedPerQuadraturePoint) override;
 
     /**
      *  Set the intracellular Calcium concentrations and voltages at each quad point. Pure.
@@ -294,7 +294,7 @@ public:
      *  @param rVoltages Reference to a vector of voltages at each quadrature point
      */
     void SetCalciumAndVoltage(std::vector<double>& rCalciumConcentrations,
-                              std::vector<double>& rVoltages);
+                              std::vector<double>& rVoltages) override;
 
     /**
      *  Solve for the deformation, integrating the contraction model ODEs.
@@ -303,7 +303,7 @@ public:
      *  @param nextTime the next time
      *  @param odeTimestep the ODE timestep
      */
-    virtual void Solve(double time, double nextTime, double odeTimestep)=0;
+    void Solve(double time, double nextTime, double odeTimestep) override = 0;
 
     /**
      *  Compute the deformation gradient, and stretch in the fibre direction, for each element in the mesh.
@@ -325,7 +325,7 @@ public:
      *  Must be allocated prior to being passed in.
      */
     void ComputeDeformationGradientAndStretchInEachElement(std::vector<c_matrix<double,DIM,DIM> >& rDeformationGradients,
-                                                           std::vector<double>& rStretches);
+                                                           std::vector<double>& rStretches) override;
 };
 
 

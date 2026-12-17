@@ -133,7 +133,7 @@ private:
     }
 
     /* We override the `SetG1Duration()` method as follows. */
-    void SetG1Duration()
+    void SetG1Duration() override
     {
         /* As we will access the cell type of the cell associated with this cell
          * cycle model, we should assert that this cell exists. */
@@ -193,7 +193,7 @@ public:
      * the new cell-cycle model; this occurs when the associated cell has called its
      * `Divide()` method.
      */
-    AbstractCellCycleModel* CreateCellCycleModel()
+    AbstractCellCycleModel* CreateCellCycleModel() override
     {
         MyCellCycleModel* p_model = new MyCellCycleModel();
 

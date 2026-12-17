@@ -104,14 +104,14 @@ public:
     /**
      * Destructor.
      */
-    virtual ~MutableElement();
+    ~MutableElement() override;
 
     /**
      * Overridden RegisterWithNodes() method.
      *
      * Informs all nodes forming this element that they are in this element.
      */
-    void RegisterWithNodes();
+    void RegisterWithNodes() override;
 
     /**
      * Overridden MarkAsDeleted() method.
@@ -119,7 +119,7 @@ public:
      * Mark an element as having been removed from the mesh.
      * Also notify nodes in the element that it has been removed.
      */
-    void MarkAsDeleted();
+    void MarkAsDeleted() override;
 
     /**
      * Reset the global index of the element and update its nodes.
@@ -134,7 +134,7 @@ public:
      * @param rIndex is an local index to which node to change
      * @param pNode is a pointer to the replacement node
      */
-    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode);
+    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode) override;
 
     /**
      * Delete a node with given local index.
@@ -281,7 +281,7 @@ public:
     /**
      * Virtual destructor, since this class has virtual methods.
      */
-    virtual ~MutableElement();
+    ~MutableElement() override;
 
     /**
      * Update node at the given index.
@@ -289,14 +289,14 @@ public:
      * @param rIndex is an local index to which node to change
      * @param pNode is a pointer to the replacement node
      */
-    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode);
+    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode) override;
 
     /**
      * Overridden RegisterWithNodes() method.
      *
      * Informs all nodes forming this element that they are in this element.
      */
-    void RegisterWithNodes();
+    void RegisterWithNodes() override;
 
     /**
      * Overridden MarkAsDeleted() method.
@@ -304,7 +304,7 @@ public:
      * Mark an element as having been removed from the mesh.
      * Also notify nodes in the element that it has been removed.
      */
-    void MarkAsDeleted();
+    void MarkAsDeleted() override;
 
     /**
      * Reset the global index of the element and update its nodes.

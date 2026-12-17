@@ -48,7 +48,7 @@ public:
     /**
      * Set the ODE and PDE time-steps to be the same (coarse).
      */
-    void SetInitialConvergenceParameters()
+    void SetInitialConvergenceParameters() override
     {
         this->OdeTimeStep = 1e-2;
         this->PdeTimeStep = this->OdeTimeStep;
@@ -57,7 +57,7 @@ public:
      * Each new run has the #PdeTimeStep and #OdeTimeStep halved.
      * (There is always one ODE step per PDE step.)
      */
-    void UpdateConvergenceParameters()
+    void UpdateConvergenceParameters() override
     {
         this->OdeTimeStep *= 0.5;
         this->PdeTimeStep = this->OdeTimeStep;
@@ -65,7 +65,7 @@ public:
     /**
      * @return true to give up when the time-steps become unreasonably small
      */
-    bool GiveUpConvergence()
+    bool GiveUpConvergence() override
     {
         assert( this->PdeTimeStep == this->OdeTimeStep);
 
@@ -75,7 +75,7 @@ public:
     /**
      * @return the ODE/PDE time-step as abcissa
      */
-    double Abscissa()
+    double Abscissa() override
     {
         return this->OdeTimeStep;
     }

@@ -71,7 +71,7 @@ class TestModifiers : public CxxTest::TestSuite
 private:
     AbstractCardiacCellWithModifiers<AbstractCardiacCell >* p_shannon;
 
-    void setUp()
+    void setUp() override
     {
            if(!p_shannon){
                       boost::shared_ptr<ZeroStimulus> p_stimulus(new ZeroStimulus());
@@ -94,7 +94,7 @@ private:
 
 public:
 
-    ~TestModifiers()
+    ~TestModifiers() override
     {
         delete p_shannon;
     }

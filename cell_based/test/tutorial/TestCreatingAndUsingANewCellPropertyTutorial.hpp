@@ -135,7 +135,7 @@ public:
     }
 
     /* We then define a destructor and a get method for the member variable `mColour`. */
-    ~MotileCellProperty()
+    ~MotileCellProperty() override
     {}
 
     unsigned GetColour() const
@@ -199,7 +199,7 @@ public:
     /* The second public method overrides `AddForceContribution()`.
      * This method takes in one argument, a reference to the cell population itself.
      */
-    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation)
+    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation) override
     {
         /* Inside the method, we loop over cells, and add a vector to
          * each node associated with cells with the `MotileCellProperty`, which is proportional (with constant `mStrength`) to the negative of the position. Causing
@@ -226,7 +226,7 @@ public:
      * a method that outputs any member variables to a specified results file `rParamsFile`.
      * In our case, we output the member variable `mStrength`, then call the method on the base class.
      */
-    void OutputForceParameters(out_stream& rParamsFile)
+    void OutputForceParameters(out_stream& rParamsFile) override
     {
         *rParamsFile << "\t\t\t<Strength>" << mStrength << "</Strength>\n";
         AbstractForce<2>::OutputForceParameters(rParamsFile);

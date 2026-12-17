@@ -88,7 +88,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Overridden solve element mapping method.
@@ -96,7 +96,7 @@ protected:
      * @param index the global index of the element
      * @return local index
      */
-    unsigned SolveElementMapping(unsigned index) const;
+    unsigned SolveElementMapping(unsigned index) const override;
 
     /**
      * Overridden solve boundary element mapping method.
@@ -104,7 +104,7 @@ protected:
      * @param index the global index of the boundary element
      * @return local index
      */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
+    unsigned SolveBoundaryElementMapping(unsigned index) const override;
 
     /** Vector storing the weighted direction for each element in the mesh. */
     std::vector< c_vector<double, SPACE_DIM> > mElementWeightedDirections;
@@ -188,14 +188,14 @@ public:
      *
      * @param rMeshReader the mesh reader
      */
-    void ConstructFromMeshReader(AbstractMeshReader<ELEMENT_DIM,SPACE_DIM>& rMeshReader);
+    void ConstructFromMeshReader(AbstractMeshReader<ELEMENT_DIM,SPACE_DIM>& rMeshReader) override;
 
     /**
      * Read in the number of nodes per processor from file.
      *
      * @param rNodesPerProcessorFile the name of the file
      */
-    void ReadNodesPerProcessorFile(const std::string& rNodesPerProcessorFile);
+    void ReadNodesPerProcessorFile(const std::string& rNodesPerProcessorFile) override;
 
     /**
      * Check whether mesh is conforming
@@ -225,13 +225,13 @@ public:
     /**
      * Overridden RefreshMesh method. This method calls RefreshJacobianCachedData.
      */
-    void RefreshMesh();
+    void RefreshMesh() override;
 
     /**
      * Permute the nodes randomly so that they appear in a different order in mNodes
      * (and their mIndex's are altered accordingly).
      */
-    void PermuteNodes();
+    void PermuteNodes() override;
 
     /**
      * Permute the nodes so that they appear in a different order in mNodes
@@ -302,7 +302,7 @@ public:
      * @param rJacobianDeterminant the determinant of the Jacobian matrix (returned)
      * @param rInverseJacobian the inverse Jacobian matrix (returned)
      */
-    virtual void GetInverseJacobianForElement(unsigned elementIndex, c_matrix<double, SPACE_DIM, ELEMENT_DIM>& rJacobian, double& rJacobianDeterminant, c_matrix<double, ELEMENT_DIM, SPACE_DIM>& rInverseJacobian) const;
+    void GetInverseJacobianForElement(unsigned elementIndex, c_matrix<double, SPACE_DIM, ELEMENT_DIM>& rJacobian, double& rJacobianDeterminant, c_matrix<double, ELEMENT_DIM, SPACE_DIM>& rInverseJacobian) const override;
 
     /**
      * Returns the weighted direction and the determinant of the Jacobian for a given element (via arguments).
@@ -320,7 +320,7 @@ public:
      * @param rWeightedDirection the weighted direction (returned)
      * @param rJacobianDeterminant the determinant of the Jacobian matrix (returned)
      */
-    virtual void GetWeightedDirectionForBoundaryElement(unsigned elementIndex, c_vector<double, SPACE_DIM>& rWeightedDirection, double& rJacobianDeterminant) const;
+    void GetWeightedDirectionForBoundaryElement(unsigned elementIndex, c_vector<double, SPACE_DIM>& rWeightedDirection, double& rJacobianDeterminant) const override;
 
     /**
      * Iterator over edges in the mesh.

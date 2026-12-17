@@ -57,12 +57,12 @@ public:
         mAlpha = 100;
     }
 
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override
     {
         rDY[0] = mAlpha*rY[0]*(1-rY[0]);
     }
 
-    void AnalyticJacobian(const std::vector<double>& rSolutionGuess, double** jacobian, double time, double timeStep)
+    void AnalyticJacobian(const std::vector<double>& rSolutionGuess, double** jacobian, double time, double timeStep) override
     {
         jacobian[0][0] = 1.0 - timeStep*mAlpha + 2.0*timeStep*mAlpha*rSolutionGuess[0];
     }

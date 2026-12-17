@@ -171,7 +171,7 @@ private:
      * Common code used by constructors
      *
      */
-    void Initialise();
+    void Initialise() override;
 
 
 public: ///\todo #2300
@@ -204,20 +204,20 @@ public:
     /** Destructor
      *  destroys the linear system
      */
-    ~VentilationProblem();
+    ~VentilationProblem() override;
 
     /** Sets the pressure at the outflow/root of the tree
      *
      * @param pressure  The pressure value in Pascals
      */
-    void SetOutflowPressure(double pressure);
+    void SetOutflowPressure(double pressure) override;
 
     /**
      * Sets the flux at outflow/trachea/top of the tree
      * Flux is "volumetric flow rate"
      * @param flux  The flux value in (m^3)/s
      */
-    void SetOutflowFlux(double flux);
+    void SetOutflowFlux(double flux) override;
 
     /**
      * Sets a Dirichlet pressure boundary condition for a given node.
@@ -228,7 +228,7 @@ public:
      * @param rNode The node to set the boundary condition for
      * @param pressure The pressure boundary condition in Pascals
      */
-    void SetPressureAtBoundaryNode(const Node<3>& rNode, double pressure);
+    void SetPressureAtBoundaryNode(const Node<3>& rNode, double pressure) override;
 
     /**
      * Gets the most recent flux at the outflow/outlet (mouth)
@@ -245,21 +245,21 @@ public:
      * @param rNode The node to set the boundary condition for
      * @param flux The flux boundary condition in (m^3)/s
      */
-    void SetFluxAtBoundaryNode(const Node<3>& rNode, double flux);
+    void SetFluxAtBoundaryNode(const Node<3>& rNode, double flux) override;
 
     /**
      *  Solve the system either
      *   * directly from fluxes
      *   * iteratively from pressures
      */
-    void Solve();
+    void Solve() override;
 
 
     /**
      * @param rFluxesOnEdges The fluxes ordered by edge index (this vector is resized)
      * @param rPressuresOnNodes The pressures ordered by node index  (this vector is resized)
      */
-    void GetSolutionAsFluxesAndPressures(std::vector<double>& rFluxesOnEdges, std::vector<double>& rPressuresOnNodes);
+    void GetSolutionAsFluxesAndPressures(std::vector<double>& rFluxesOnEdges, std::vector<double>& rPressuresOnNodes) override;
 };
 
 

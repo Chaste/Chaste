@@ -89,7 +89,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractLinearParabolicPde()
+    ~AbstractLinearParabolicPde() override
     {}
 
     /**

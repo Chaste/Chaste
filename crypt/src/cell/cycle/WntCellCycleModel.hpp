@@ -82,14 +82,14 @@ private:
      * does not check the current time, so can also be called by
      * Initialise().
      */
-    void ChangeCellProliferativeTypeDueToCurrentBetaCateninLevel();
+    void ChangeCellProliferativeTypeDueToCurrentBetaCateninLevel() override;
 
     /**
      * Adjust any ODE parameters needed before solving until currentTime.
      *
      * @param currentTime  the time up to which the system will be solved.
      */
-    void AdjustOdeParameters(double currentTime);
+    void AdjustOdeParameters(double currentTime) override;
 
 protected:
 
@@ -118,14 +118,14 @@ public:
     WntCellCycleModel(boost::shared_ptr<AbstractCellCycleModelOdeSolver> pOdeSolver = boost::shared_ptr<AbstractCellCycleModelOdeSolver>());
 
     /** Empty virtual destructor so archiving works with static libraries. */
-    ~WntCellCycleModel();
+    ~WntCellCycleModel() override;
 
     /**
      * Overridden builder method to create new copies of
      * this cell-cycle model.
      * @return the new cell-cycle model
      */
-    AbstractCellCycleModel* CreateCellCycleModel();
+    AbstractCellCycleModel* CreateCellCycleModel() override;
 
     /**
      * Initialise the cell-cycle model at the start of a simulation.
@@ -134,14 +134,14 @@ public:
      * and sets the cell type according to the current beta catenin
      * level.
      */
-    void Initialise();
+    void Initialise() override;
 
     /**
      * Overridden OutputCellCycleModelParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 // Declare identifier for the serializer

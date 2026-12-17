@@ -128,9 +128,9 @@ public:
     /**
      * Destructor.
      */
-    ~TrapezoidEdgeVertexMeshWriter();
+    ~TrapezoidEdgeVertexMeshWriter() override;
 
-    void WriteFiles();
+    void WriteFiles() override;
 };
 
 #endif /*TRAPEZOIDEDGEVERTEXMESHWRITER_HPP_*/

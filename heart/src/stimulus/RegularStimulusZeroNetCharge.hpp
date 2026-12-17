@@ -93,7 +93,7 @@ public:
      * @param time  The current time
      * @return  Magnitude of stimulus at time 'time'.
      */
-    double GetStimulus(double time);
+    double GetStimulus(double time) override;
 };
 
 #include "SerializationExportWrapper.hpp"

@@ -121,7 +121,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ImmersedBoundaryKinematicFeedbackForce() = default;
+    ~ImmersedBoundaryKinematicFeedbackForce() override = default;
 
     /**
      * Overridden AddImmersedBoundaryForceContribution() method.
@@ -134,14 +134,14 @@ public:
      */
     void AddImmersedBoundaryForceContribution(
         std::vector<std::pair<Node<DIM>*, Node<DIM>*> >& rNodePairs,
-        ImmersedBoundaryCellPopulation<DIM>& rCellPopulation);
+        ImmersedBoundaryCellPopulation<DIM>& rCellPopulation) override;
 
     /**
      * Overridden OutputImmersedBoundaryForceParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputImmersedBoundaryForceParameters(out_stream& rParamsFile);
+    void OutputImmersedBoundaryForceParameters(out_stream& rParamsFile) override;
 
     /** @return mSpringConst */
     double GetSpringConst() const;

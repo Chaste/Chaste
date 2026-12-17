@@ -87,7 +87,7 @@ public:
     /**
      * Destructor.
      */
-    ~PottsElement();
+    ~PottsElement() override;
 
     /**
      * Add node to element. Note that we don't care about ordering in a Potts

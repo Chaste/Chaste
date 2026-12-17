@@ -87,25 +87,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
-
-    /**
-     * Solve element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the element
-     * @return local index
-     */
-    unsigned SolveElementMapping(unsigned index) const;
-
-    /**
-     * Solve boundary element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the boundary element
-     * @return local index
-     */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /** Needed for serialization. */
     friend class boost::serialization::access;
@@ -199,12 +181,12 @@ public:
     /**
      * Destructor.
      */
-    virtual ~PottsMesh();
+    ~PottsMesh() override;
 
     /**
      * @return the number of Nodes in the mesh.
      */
-    virtual unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of PottsElements in the mesh.

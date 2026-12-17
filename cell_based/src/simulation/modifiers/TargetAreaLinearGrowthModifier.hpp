@@ -108,14 +108,14 @@ public:
     /**
      * Destructor.
      */
-    virtual ~TargetAreaLinearGrowthModifier();
+    ~TargetAreaLinearGrowthModifier() override;
 
     /**
      * Helper method to update the target area property of an individual cell.
      *
      * @param pCell pointer to a cell
      */
-    void UpdateTargetAreaOfCell(const CellPtr pCell);
+    void UpdateTargetAreaOfCell(const CellPtr pCell) override;
 
     /**
      * @return #mAgeToStartGrowing.
@@ -147,7 +147,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputSimulationModifierParameters(out_stream& rParamsFile);
+    void OutputSimulationModifierParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

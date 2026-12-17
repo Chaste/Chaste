@@ -95,7 +95,7 @@ public:
      * The following method definition changes to return an `AbstractCvodeCell`
      * instead of an `AbstractCardiacCell`.
      */
-    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         AbstractCvodeCell* p_cell;
         /*

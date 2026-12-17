@@ -121,7 +121,7 @@ public :
      *  @param endTime
      *  @param timestep
      */
-    void RunDoNotUpdate(double startTime, double endTime, double timestep);
+    void RunDoNotUpdate(double startTime, double endTime, double timestep) override;
 
     /**
      *  @return the active tension corresponding to the stored state variables computed
@@ -130,7 +130,7 @@ public :
      *  state variables and return the active tension at the last time, if
      *  RunDoNotUpdate() has been called but UpdateStateVariables() has not
      */
-    double GetNextActiveTension();
+    double GetNextActiveTension() override;
 
     /**
      *  Overload the RunAndUpdate() method too, as that would use the base class's default (euler) solver
@@ -139,7 +139,7 @@ public :
      *  @param endTime
      *  @param timestep
      */
-    void RunAndUpdate(double startTime, double endTime, double timestep);
+    void RunAndUpdate(double startTime, double endTime, double timestep) override;
 };
 
 #endif /*NHSMODELWITHBACKWARDSOLVER_HPP_*/

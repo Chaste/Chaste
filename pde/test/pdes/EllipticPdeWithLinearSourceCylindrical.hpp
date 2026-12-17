@@ -59,17 +59,17 @@ public:
         mConstant = constant;
     }
 
-    double ComputeConstantInUSourceTerm(const ChastePoint<2u>& rX, Element<2u,2u>*)
+    double ComputeConstantInUSourceTerm(const ChastePoint<2u>& rX, Element<2u,2u>*) override
     {
         return rX[0]*mConstant;
     }
 
-    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2u>& rX, Element<2u,2u>*)
+    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2u>& rX, Element<2u,2u>*) override
     {
         return rX[0]*mCoeffOfU;
     }
 
-    c_matrix<double, 2u, 2u> ComputeDiffusionTerm(const ChastePoint<2u>& rX)
+    c_matrix<double, 2u, 2u> ComputeDiffusionTerm(const ChastePoint<2u>& rX) override
     {
         return rX[0]*identity_matrix<double>(2u);
     }

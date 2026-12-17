@@ -97,31 +97,31 @@ public:
      *  @param rY 1D vector containing lc
      *  @param rDY 1D vector in which dlc/dt is set
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 
     /**
      *  Set the input parameters. The calcium concentration is not used. If the voltage is such that activation
      *  has occured (gone above mActivationVoltage), the state is set to active and the time saved as the activation time.
      *  @param rInputParameters reference to the input parameters
      */
-    void SetInputParameters(ContractionModelInputParameters& rInputParameters);
+    void SetInputParameters(ContractionModelInputParameters& rInputParameters) override;
 
     /**
      *  Take the stretch and compute the sarcomere length (stretch rate is not used).
      *  @param stretch stretch
      *  @param stretchRate stretch rate
      */
-    void SetStretchAndStretchRate(double stretch, double stretchRate);
+    void SetStretchAndStretchRate(double stretch, double stretchRate) override;
 
     /**
      *  @return the active tension (note: actually a stress), ie kPa
      */
-    double GetActiveTension();
+    double GetActiveTension() override;
 
     /**
      *  @return whether model is stretch-dependent
      */
-    bool IsStretchDependent()
+    bool IsStretchDependent() override
     {
         return true;
     }
@@ -129,7 +129,7 @@ public:
     /**
      *  @return whether model is stretch-rate-independent
      */
-    bool IsStretchRateDependent()
+    bool IsStretchRateDependent() override
     {
         return false;
     }
@@ -138,7 +138,7 @@ public:
      *  @return the active tension corresponding to the temporary stored state variables
      *  produced by calling RunDoNotUpdate (and before calling UpdateStateVariables())
      */
-    double GetNextActiveTension();
+    double GetNextActiveTension() override;
 };
 
 

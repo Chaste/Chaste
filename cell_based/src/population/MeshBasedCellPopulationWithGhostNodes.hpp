@@ -111,7 +111,7 @@ private:
      * It is called after cells are added or removed from MeshBasedCellPopulation
      * as it is an overridden virtual method.
      */
-    void Validate();
+    void Validate() override;
 
 protected:
     /**
@@ -120,7 +120,7 @@ protected:
      * Calls #AcceptCellWriter across the whole population,
      * iterating in an appropriate way to skip ghost nodes.
      */
-    virtual void AcceptCellWritersAcrossPopulation();
+    void AcceptCellWritersAcrossPopulation() override;
 
 public:
 
@@ -159,7 +159,7 @@ public:
     /**
      * Empty destructor so archiving works with static libraries.
      */
-    virtual ~MeshBasedCellPopulationWithGhostNodes();
+    ~MeshBasedCellPopulationWithGhostNodes() override;
 
     /**
      * Overridden GetTetrahedralMeshForPdeModifier() method.
@@ -168,7 +168,7 @@ public:
      *
      * This method is called by AbstractGrowingDomainPdeModifier.
      */
-    virtual TetrahedralMesh<DIM, DIM>* GetTetrahedralMeshForPdeModifier();
+    TetrahedralMesh<DIM, DIM>* GetTetrahedralMeshForPdeModifier() override;
 
     /**
      * Overridden GetNeighbouringLocationIndices() method.
@@ -178,7 +178,7 @@ public:
      * @param pCell a cell
      * @return the set of neighbouring location indices.
      */
-    std::set<unsigned> GetNeighbouringLocationIndices(CellPtr pCell);
+    std::set<unsigned> GetNeighbouringLocationIndices(CellPtr pCell) override;
 
     /**
      * Set the ghost nodes by taking in a set of which nodes indices are ghost nodes.
@@ -208,7 +208,7 @@ public:
      *
      * @return whether the node is a ghost node
      */
-    bool IsGhostNode(unsigned index);
+    bool IsGhostNode(unsigned index) override;
 
     /**
      * @return the indices of those nodes that are ghost nodes.
@@ -225,7 +225,7 @@ public:
      *
      * @param rMap A map between node indices before and after remesh
      */
-    void UpdateGhostNodesAfterReMesh(NodeMap& rMap);
+    void UpdateGhostNodesAfterReMesh(NodeMap& rMap) override;
 
     /**
      * This method is used to calculate the force between GHOST nodes.
@@ -247,7 +247,7 @@ public:
      *  mesh-based cell populations
      * @return address of cell as it appears in the cell list (internal of this method uses a copy constructor along the way)
      */
-    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell);
+    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell) override;
 
     /**
      * Overridden OpenWritersFiles() method.
@@ -256,14 +256,14 @@ public:
      *
      * @param rOutputFileHandler handler for the directory in which to open this file.
      */
-    virtual void OpenWritersFiles(OutputFileHandler& rOutputFileHandler);
+    void OpenWritersFiles(OutputFileHandler& rOutputFileHandler) override;
 
     /**
      * Overridden WriteVtkResultsToFile() method.
      *
      * @param rDirectory  pathname of the output directory, relative to where Chaste output is stored
      */
-    virtual void WriteVtkResultsToFile(const std::string& rDirectory);
+    void WriteVtkResultsToFile(const std::string& rDirectory) override;
 
     /**
      * Outputs CellPopulation parameters to file
@@ -273,7 +273,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 };
 
 

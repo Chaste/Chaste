@@ -155,7 +155,7 @@ public:
     HeartConfigRelatedCellFactory();
 
     /** Destructor*/
-    ~HeartConfigRelatedCellFactory();
+    ~HeartConfigRelatedCellFactory() override;
 
     /**
      * @return a newly created correct tissue cell for a given region in the mesh
@@ -173,12 +173,12 @@ public:
      * determined in the CreateCellWithIntracellularStimulus method
      * @param pNode pointer to the node.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode);
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode) override;
 
     /**
      * Helper method to calculate and fill in the heterogeneities areas (mCellHeterogeneityAreas)
      */
-    void FillInCellularTransmuralAreas();
+    void FillInCellularTransmuralAreas() override;
 
     /**
      * Set parameters of a cell based on heterogeneity definitions in HeartConfig.

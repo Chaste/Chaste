@@ -106,7 +106,7 @@ private:
      * @param rDirectory  pathname of the output directory, relative to where
      *     Chaste output is stored
      */
-    virtual void WriteVtkResultsToFile(const std::string& rDirectory);
+    void WriteVtkResultsToFile(const std::string& rDirectory) override;
 
     friend class boost::serialization::access;
     /**
@@ -152,7 +152,7 @@ private:
      * Check the consistency of internal data structures. Each
      * ImmersedBoundaryElement must have a CellPtr associated with it.
      */
-    void Validate();
+    void Validate() override;
 
 public:
     /**
@@ -187,7 +187,7 @@ public:
     /**
      * Destructor, which frees any memory allocated by the constructor.
      */
-    virtual ~ImmersedBoundaryCellPopulation();
+    ~ImmersedBoundaryCellPopulation() override;
 
     /**
      * Overridden GetDampingConstant() method.
@@ -195,7 +195,7 @@ public:
      * @param nodeIndex the global index of this node
      * @return the average damping constant of the cells surrounding the node.
      */
-    double GetDampingConstant(unsigned nodeIndex);
+    double GetDampingConstant(unsigned nodeIndex) override;
 
     /**
      * @return reference to mrMesh.
@@ -242,7 +242,7 @@ public:
      *
      * @return the number of nodes in the cell population.
      */
-    unsigned GetNumNodes();
+    unsigned GetNumNodes() override;
 
     /**
      * Sets the maximum distance over which cell boundary nodes will interact via forces.
@@ -285,7 +285,7 @@ public:
      * @return the location of the centre of mass of the element corresponding
      *     to this cell.
      */
-    c_vector<double, DIM> GetLocationOfCellCentre(CellPtr pCell);
+    c_vector<double, DIM> GetLocationOfCellCentre(CellPtr pCell) override;
 
     /**
      * Overridden GetNode() method.
@@ -294,7 +294,7 @@ public:
      *
      * @return a pointer to the node.
      */
-    Node<DIM>* GetNode(unsigned index);
+    Node<DIM>* GetNode(unsigned index) override;
 
     /**
      * Overridden GetNeighbouringLocationIndices() method. Given a cell, returns
@@ -306,7 +306,7 @@ public:
      *
      * @return the set of neighbouring location indices.
      */
-    std::set<unsigned> GetNeighbouringLocationIndices(CellPtr pCell);
+    std::set<unsigned> GetNeighbouringLocationIndices(CellPtr pCell) override;
 
     /**
      * Overridden AddNode() method. Add a new node to the cell population.
@@ -315,14 +315,14 @@ public:
      *
      * @return global index of new node in cell population
      */
-    unsigned AddNode(Node<DIM>* pNewNode);
+    unsigned AddNode(Node<DIM>* pNewNode) override;
 
     /**
      * Overridden UpdateNodeLocations() method.
      *
      * @param dt the time step
      */
-    void UpdateNodeLocations(double dt);
+    void UpdateNodeLocations(double dt) override;
 
     /**
      * Overridden SetNode() method. Move the node with a given index to a new
@@ -332,7 +332,7 @@ public:
      *
      * @param rNewLocation the new target location of the node
      */
-    void SetNode(unsigned index, ChastePoint<DIM>& rNewLocation);
+    void SetNode(unsigned index, ChastePoint<DIM>& rNewLocation) override;
 
     /**
      * Get a pointer to the element corresponding to a given CellPtr.
@@ -355,7 +355,7 @@ public:
      * @return address of cell as it appears in the cell list (internal of this
      *     method uses a copy constructor along the way)
      */
-    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell = CellPtr());
+    CellPtr AddCell(CellPtr pNewCell, CellPtr pParentCell = CellPtr()) override;
 
     /**
      * Remove all cells labelled as dead. Note that after calling this method
@@ -365,7 +365,7 @@ public:
      *
      * @return number of cells removed
      */
-    unsigned RemoveDeadCells();
+    unsigned RemoveDeadCells() override;
 
     /**
      * Overridden IsCellAssociatedWithADeletedLocation() method.
@@ -373,7 +373,7 @@ public:
      * @param pCell the cell
      * @return whether a given cell is associated with a deleted element.
      */
-    bool IsCellAssociatedWithADeletedLocation(CellPtr pCell);
+    bool IsCellAssociatedWithADeletedLocation(CellPtr pCell) override;
 
     /**
      * Remove the ImmersedBoundaryElements which have been marked as deleted,
@@ -383,7 +383,7 @@ public:
      * @param hasHadBirthsOrDeaths - a bool saying whether cell population has
      *     had Births Or Deaths
      */
-    void Update(bool hasHadBirthsOrDeaths = true);
+    void Update(bool hasHadBirthsOrDeaths = true) override;
 
     /**
      * Overridden OpenWritersFiles() method. Open all files in
@@ -392,31 +392,31 @@ public:
      * @param rOutputFileHandler handler for the directory in which to open this
      *     file.
      */
-    virtual void OpenWritersFiles(OutputFileHandler& rOutputFileHandler);
+    void OpenWritersFiles(OutputFileHandler& rOutputFileHandler) override;
 
     /**
      * Overridden AcceptPopulationWriter() method.
      *
      * @param pPopulationWriter the population writer.
      */
-    virtual void AcceptPopulationWriter(
-        boost::shared_ptr<AbstractCellPopulationWriter<DIM, DIM> > pPopulationWriter);
+    void AcceptPopulationWriter(
+        boost::shared_ptr<AbstractCellPopulationWriter<DIM, DIM> > pPopulationWriter) override;
 
     /**
      * Overridden AcceptPopulationWriter() method.
      *
      * @param pPopulationEventWriter the population event writer.
      */
-    virtual void AcceptPopulationEventWriter(
-        boost::shared_ptr<AbstractCellPopulationEventWriter<DIM, DIM> > pPopulationEventWriter);
+    void AcceptPopulationEventWriter(
+        boost::shared_ptr<AbstractCellPopulationEventWriter<DIM, DIM> > pPopulationEventWriter) override;
 
     /**
      * Overridden AcceptPopulationCountWriter() method.
      *
      * @param pPopulationCountWriter the population count writer.
      */
-    virtual void AcceptPopulationCountWriter(
-        boost::shared_ptr<AbstractCellPopulationCountWriter<DIM, DIM> > pPopulationCountWriter);
+    void AcceptPopulationCountWriter(
+        boost::shared_ptr<AbstractCellPopulationCountWriter<DIM, DIM> > pPopulationCountWriter) override;
 
     /**
      * Overridden AcceptCellWriter() method.
@@ -424,9 +424,9 @@ public:
      * @param pCellWriter the population writer.
      * @param pCell the cell whose data are being written.
      */
-    virtual void AcceptCellWriter(
+    void AcceptCellWriter(
         boost::shared_ptr<AbstractCellWriter<DIM, DIM> > pCellWriter,
-        CellPtr pCell);
+        CellPtr pCell) override;
 
     /**
      * Overridden GetVolumeOfCell() method.
@@ -435,14 +435,14 @@ public:
      *
      * @return volume via associated mesh element
      */
-    double GetVolumeOfCell(CellPtr pCell);
+    double GetVolumeOfCell(CellPtr pCell) override;
 
     /**
      * Overridden OutputCellPopulationParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 
     /**
      * Overridden GetWidth() method.
@@ -454,7 +454,7 @@ public:
      *
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension);
+    double GetWidth(const unsigned& rDimension) override;
 
     /**
      * Overridden GetNeighbouringNodeIndices() method.
@@ -463,7 +463,7 @@ public:
      *
      * @return the set of neighbouring node indices.
      */
-    std::set<unsigned> GetNeighbouringNodeIndices(unsigned index);
+    std::set<unsigned> GetNeighbouringNodeIndices(unsigned index) override;
 
     /**
      * Overridden GetTetrahedralMeshForPdeModifier() method.
@@ -474,7 +474,7 @@ public:
      *
      * This method is called by AbstractGrowingDomainPdeModifier.
      */
-    virtual TetrahedralMesh<DIM, DIM>* GetTetrahedralMeshForPdeModifier();
+    TetrahedralMesh<DIM, DIM>* GetTetrahedralMeshForPdeModifier() override;
 
     /**
      * Overridden IsPdeNodeAssociatedWithNonApoptoticCell() method.
@@ -486,7 +486,7 @@ public:
      *         with a PDE modifier, is associated with a non-apoptotic cell.
      * This method can be called by PDE classes.
      */
-    virtual bool IsPdeNodeAssociatedWithNonApoptoticCell(unsigned pdeNodeIndex);
+    bool IsPdeNodeAssociatedWithNonApoptoticCell(unsigned pdeNodeIndex) override;
 
     /**
      * Overridden GetCellDataItemAtPdeNode() method.
@@ -505,10 +505,10 @@ public:
      *
      * This method can be called by PDE modifier classes.
      */
-    virtual double GetCellDataItemAtPdeNode(unsigned pdeNodeIndex,
+    double GetCellDataItemAtPdeNode(unsigned pdeNodeIndex,
                                             std::string& rVariableName,
                                             bool dirichletBoundaryConditionApplies = false,
-                                            double dirichletBoundaryValue = 0.0);
+                                            double dirichletBoundaryValue = 0.0) override;
 
     /**
      * @return The division rule that is currently being used.
@@ -560,7 +560,7 @@ public:
      * can be reset by calling SetDt() on the simulation object used to simulate
      * the cell population.
      */
-    virtual double GetDefaultTimeStep();
+    double GetDefaultTimeStep() override;
 };
 
 #include "SerializationExportWrapper.hpp"

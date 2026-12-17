@@ -318,7 +318,7 @@ protected:
      *  there are any.
      *  @return the newly created intial conditions vector
      */
-    Vec CreateInitialCondition();
+    Vec CreateInitialCondition() override;
 
     /**
      * Annotate bath nodes with the correct region code, if a bath is present.
@@ -345,10 +345,10 @@ protected:
     AbstractExtendedBidomainSolver<DIM,DIM>* mpSolver;
 
     /** @return a newly created bidomain PDE object */
-    virtual AbstractCardiacTissue<DIM> *CreateCardiacTissue();
+    AbstractCardiacTissue<DIM> *CreateCardiacTissue() override;
 
     /** @return a newly created suitable bidomain solver */
-    virtual AbstractDynamicLinearPdeSolver<DIM,DIM,3>* CreateSolver();
+    AbstractDynamicLinearPdeSolver<DIM,DIM,3>* CreateSolver() override;
 
 public:
     /**
@@ -371,7 +371,7 @@ public:
     /**
      * Destructor
      */
-    virtual ~ExtendedBidomainProblem();
+    ~ExtendedBidomainProblem() override;
 
     /**
      *  Set the nodes at which phi_e (the extracellular potential) is fixed to
@@ -443,7 +443,7 @@ public:
      *
      * @param time  current time.
      */
-    void WriteInfo(double time);
+    void WriteInfo(double time) override;
 
     /**
      * Define what variables are written to the primary results file.
@@ -453,7 +453,7 @@ public:
      *
      * @param extending  whether we are extending an existing results file
      */
-    virtual void DefineWriterColumns(bool extending);
+    void DefineWriterColumns(bool extending) override;
 
     /**
      * Write one timestep of output data to the primary results file.
@@ -470,18 +470,18 @@ public:
      * @param time  the current time
      * @param voltageVec  the solution vector to write
      */
-    virtual void WriteOneStep(double time, Vec voltageVec);
+    void WriteOneStep(double time, Vec voltageVec) override;
 
     /**
      * Performs a series of checks before solving.
      * Checks that a suitable method of resolving the singularity is being used.
      */
-    void PreSolveChecks();
+    void PreSolveChecks() override;
 
     /**
      * @return whether this is a problem with bath or not
      */
-    bool GetHasBath();
+    bool GetHasBath() override;
 
     /**
      * Set whether there is a bath or not.

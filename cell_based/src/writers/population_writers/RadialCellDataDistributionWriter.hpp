@@ -99,7 +99,7 @@ public:
      *
      * @param pCellPopulation a pointer to the MeshBasedCellPopulation to visit.
      */
-    virtual void Visit(MeshBasedCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation);
+    void Visit(MeshBasedCellPopulation<ELEMENT_DIM, SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Visit the population and write the average radial distribution of the CellData item,
@@ -113,7 +113,7 @@ public:
      *
      * @param pCellPopulation a pointer to the CaBasedCellPopulation to visit.
      */
-    virtual void Visit(CaBasedCellPopulation<SPACE_DIM>* pCellPopulation);
+    void Visit(CaBasedCellPopulation<SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Visit the population and write the average radial distribution of the CellData item,
@@ -127,7 +127,7 @@ public:
      *
      * @param pCellPopulation a pointer to the NodeBasedCellPopulation to visit.
      */
-    virtual void Visit(NodeBasedCellPopulation<SPACE_DIM>* pCellPopulation);
+    void Visit(NodeBasedCellPopulation<SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Visit the population and write the average radial distribution of the CellData item,
@@ -141,7 +141,7 @@ public:
      *
      * @param pCellPopulation a pointer to the PottsBasedCellPopulation to visit.
      */
-    virtual void Visit(PottsBasedCellPopulation<SPACE_DIM>* pCellPopulation);
+    void Visit(PottsBasedCellPopulation<SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Visit the population and write the average radial distribution of the CellData item,
@@ -155,7 +155,7 @@ public:
      *
      * @param pCellPopulation a pointer to the VertexBasedCellPopulation to visit.
      */
-    virtual void Visit(VertexBasedCellPopulation<SPACE_DIM>* pCellPopulation);
+    void Visit(VertexBasedCellPopulation<SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Visit the population and write the average radial distribution of the CellData item,
@@ -169,7 +169,7 @@ public:
      *
      * @param pCellPopulation a pointer to the ImmersedBoundaryCellPopulation to visit.
      */
-    virtual void Visit(ImmersedBoundaryCellPopulation<SPACE_DIM>* pCellPopulation);
+    void Visit(ImmersedBoundaryCellPopulation<SPACE_DIM>* pCellPopulation) override;
 
     /**
      * Set mVariableName.

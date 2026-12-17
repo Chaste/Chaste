@@ -59,7 +59,7 @@ protected:
     /**
      * Resets interpolated state variables and ionic current.
      */
-    void ResetInterpolatedQuantities( void );
+    void ResetInterpolatedQuantities( void ) override;
 
     /**
      *  Vector of bools, one bool per element, representing whether each
@@ -75,7 +75,7 @@ protected:
      * @param phiI
      * @param pNode
      */
-    void IncrementInterpolatedQuantities(double phiI, const Node<SPACE_DIM>* pNode);
+    void IncrementInterpolatedQuantities(double phiI, const Node<SPACE_DIM>* pNode) override;
 
     /**
      * @return true if we should assemble the correction term for this element.
@@ -84,7 +84,7 @@ protected:
      *
      * @param rElement  the element to test
      */
-    bool ElementAssemblyCriterion(Element<ELEM_DIM,SPACE_DIM>& rElement);
+    bool ElementAssemblyCriterion(Element<ELEM_DIM,SPACE_DIM>& rElement) override;
 
 public:
 

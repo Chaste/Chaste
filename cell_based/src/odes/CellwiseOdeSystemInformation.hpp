@@ -79,7 +79,7 @@ protected:
             this->mInitialised = true;
         }
      */
-    void Initialise();
+    void Initialise() override;
 };
 
 template<class ODE_SYSTEM>

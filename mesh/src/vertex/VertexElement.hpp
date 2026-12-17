@@ -143,7 +143,7 @@ public:
     /**
      * Destructor.
      */
-    ~VertexElement();
+    ~VertexElement() override;
 
     /**
      * @return the number of faces owned by this element.

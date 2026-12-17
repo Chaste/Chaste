@@ -71,7 +71,7 @@ public:
     ChildClass();
     void SetParent(ParentClass* pParent);
 
-    void Hello();
+    void Hello() override;
 
     template<class Archive>
     void serialize(Archive & archive, const unsigned int version)
@@ -90,7 +90,7 @@ public:
 
     SubChildClass();
 
-    void Hello();
+    void Hello() override;
 
     template<class Archive>
     void serialize(Archive & archive, const unsigned int version)
@@ -113,7 +113,7 @@ public:
 
     }
 
-    ~BadIdentifiable()
+    ~BadIdentifiable() override
     {
 
     }

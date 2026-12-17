@@ -77,7 +77,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,PROBLEM_DIM>& rU,
         c_matrix<double,PROBLEM_DIM, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         c_matrix<double,PROBLEM_DIM*2, PROBLEM_DIM*2> ret = zero_matrix<double>(PROBLEM_DIM*2, PROBLEM_DIM*2);
 
@@ -127,7 +127,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,PROBLEM_DIM>& rU,
         c_matrix<double,PROBLEM_DIM, DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,PROBLEM_DIM*(DIM+1),PROBLEM_DIM*(DIM+1)> ret = zero_matrix<double>(PROBLEM_DIM*(DIM+1),PROBLEM_DIM*(DIM+1));
 
@@ -151,7 +151,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,2>& rU,
         c_matrix<double,2,DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         return zero_vector<double>(2*(DIM+1));
     }
@@ -177,7 +177,7 @@ private:
 
     BoundaryConditionsContainer<DIM,DIM,2>* mpBoundaryConditions;
 
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         // assemble the volume integral and Neumann surface part
         mpVolumeIntegralsAssembler->SetMatrixToAssemble(this->mpLinearSystem->rGetLhsMatrix(), true);
@@ -241,7 +241,7 @@ public:
         mpNeumannSurfaceTermsAssembler = new NaturalNeumannSurfaceTermAssembler<DIM,DIM,2>(pMesh,pBoundaryConditions);
     }
 
-    ~CoupledCableTestProblemSolver()
+    ~CoupledCableTestProblemSolver() override
     {
         delete mpCableIntegralsAssembler;
         delete mpVolumeIntegralsAssembler;
@@ -256,7 +256,7 @@ private:
     double mFactor;
 
 public:
-    double GetValue(const ChastePoint<3>& rX) const
+    double GetValue(const ChastePoint<3>& rX) const override
     {
         double r = sqrt(rX[0]*rX[0] + rX[1]*rX[1]);
         return mFactor*log(r);

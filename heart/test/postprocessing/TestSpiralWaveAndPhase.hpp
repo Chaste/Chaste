@@ -53,7 +53,7 @@ private:
     /**
      * Overridden setUp() method. Initialises mesh to be used by any of the tests.
      */
-    void setUp()
+    void setUp() override
     {
         mpMesh = new DistributedTetrahedralMesh<2,2>();
         double node_spacing_in_mesh = 0.015;
@@ -64,7 +64,7 @@ private:
     /**
      * Overridden teardown() method. Clears up mesh.
      */
-    void tearDown()
+    void tearDown() override
     {
         delete mpMesh;
     }

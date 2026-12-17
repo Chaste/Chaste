@@ -209,7 +209,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractNonlinearAssemblerSolverHybrid();
+    ~AbstractNonlinearAssemblerSolverHybrid() override;
 
     /**
       * Assemble and solve the system for a nonlinear elliptic PDE.

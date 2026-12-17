@@ -158,7 +158,7 @@ public:
     /**
      * Destructor.
      */
-    ~TysonNovak2001OdeSystem();
+    ~TysonNovak2001OdeSystem() override;
 
     /**
      * Initialise parameter values.
@@ -175,7 +175,7 @@ public:
      * @param rY value of the solution vector used to evaluate the RHS.
      * @param rDY filled in with the resulting derivatives (using Alarcons et al. (2004) system of equations).
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 
     /**
      * Calculate whether the conditions for the cell cycle to finish have been met.
@@ -186,7 +186,7 @@ public:
      *
      * @return whether or not stopping conditions have been met
      */
-    bool CalculateStoppingEvent(double time, const std::vector<double>& rY);
+    bool CalculateStoppingEvent(double time, const std::vector<double>& rY) override;
 
     /**
      * Calculate whether the conditions for the cell cycle to finish have been met.
@@ -197,7 +197,7 @@ public:
      *
      * @return How close we are to the root of the stopping condition
      */
-    double CalculateRootFunction(double time, const std::vector<double>& rY);
+    double CalculateRootFunction(double time, const std::vector<double>& rY) override;
 
     /**
      * Compute the Jacobian of the ODE system.
@@ -207,7 +207,7 @@ public:
      * @param time at which to calculate the Jacobian.
      * @param timeStep used to calculate the Jacobian.
      */
-    virtual void AnalyticJacobian(const std::vector<double>& rSolutionGuess, double** jacobian, double time, double timeStep);
+    void AnalyticJacobian(const std::vector<double>& rSolutionGuess, double** jacobian, double time, double timeStep) override;
 };
 
 // Declare identifier for the serializer

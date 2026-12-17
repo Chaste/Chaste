@@ -88,7 +88,7 @@ public:
     /**
      * Empty destructor.
      */
-    virtual ~AbstractCaBasedDivisionRule();
+    ~AbstractCaBasedDivisionRule() override;
 
     /**
      * Return whether there is room to divide at all.

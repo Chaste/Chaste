@@ -62,7 +62,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 class TestCryptSimulationAnother2dNightly : public AbstractCellBasedWithTimingsTestSuite
 {
 private:
-    void setUp()
+    void setUp() override
     {
         CellBasedEventHandler::Disable(); // these tests fail with event-handling on
         AbstractCellBasedWithTimingsTestSuite::setUp();

@@ -101,7 +101,7 @@ public:
  * derivative(s) should be filled in by the method...
  */
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         /*...so we set `rDY[0]` to be $y^2 + t^2$. */
         rDY[0] = rY[0]*rY[0] + time*time;
@@ -140,7 +140,7 @@ public:
      * the base class (`AbstractOdeSystem`), where it always returns false, and here we override it
      * to return true if $y \geq 2.5$
      */
-    bool CalculateStoppingEvent(double time, const std::vector<double>& rY)
+    bool CalculateStoppingEvent(double time, const std::vector<double>& rY) override
     {
         return (rY[0]>=2.5);
     }
@@ -159,7 +159,7 @@ public:
     }
 
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         rDY[0] = rY[0]*rY[0] + time*time;
     }
@@ -189,7 +189,7 @@ public:
     }
 
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         rDY[0] = rY[1];
         rDY[1] = rY[0]*rY[0];

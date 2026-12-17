@@ -73,7 +73,7 @@ public:
       {
       }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         CELL_MODEL *p_cell;
 
@@ -111,7 +111,7 @@ public:
       {
       }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         AbstractCardiacCell* p_cell;
 
@@ -158,7 +158,7 @@ public:
       {
       }
 
-    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCvodeCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         AbstractCvodeCell* p_cell;
 

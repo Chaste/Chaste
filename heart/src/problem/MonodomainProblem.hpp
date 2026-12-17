@@ -75,10 +75,10 @@ protected:
 
 public:
     /** @return Created monodomain tissue. */
-    AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue();
+    AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue() override;
 
     /** @return Created suitable solver for monodomain problems. */
-    AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 1>* CreateSolver();
+    AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 1>* CreateSolver() override;
 
     /**
      * Constructor
@@ -95,7 +95,7 @@ public:
     /**
      * Destructor
      */
-    virtual ~MonodomainProblem();
+    ~MonodomainProblem() override;
 
     /** @return the monodomain PDE */
     MonodomainTissue<ELEMENT_DIM,SPACE_DIM> * GetMonodomainTissue();
@@ -105,13 +105,13 @@ public:
      *
      * @param time  the current time
      */
-    void WriteInfo(double time);
+    void WriteInfo(double time) override;
 
     /**
      * Define what variables are written to the primary results file.
      * @param extending  whether we are extending an existing results file
      */
-    virtual void DefineWriterColumns(bool extending);
+    void DefineWriterColumns(bool extending) override;
 
     /**
      * Write one timestep of output data to the primary results file.
@@ -120,7 +120,7 @@ public:
      * @param time  the current time
      * @param voltageVec  the solution vector to write
      */
-    virtual void WriteOneStep(double time, Vec voltageVec);
+    void WriteOneStep(double time, Vec voltageVec) override;
 };
 
 #include "SerializationExportWrapper.hpp" // Must be last

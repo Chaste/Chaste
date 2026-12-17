@@ -82,7 +82,7 @@ protected:
      *
      * @param initialSolution an initial guess
      */
-    void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 
     /**
      *  Checks whether the linear system will have a solution (if so, infinite solutions) instead of
@@ -104,7 +104,7 @@ protected:
      *  model odes.
      *  @param existingSolution is the voltage to feed into the cell models
      */
-    void PrepareForSetupLinearSystem(Vec existingSolution);
+    void PrepareForSetupLinearSystem(Vec existingSolution) override;
 
     /**
      *  FinaliseAssembleSystem
@@ -122,7 +122,7 @@ protected:
      *
      *  @param existingSolution Solution at current time
      */
-    virtual void FinaliseLinearSystem(Vec existingSolution);
+    void FinaliseLinearSystem(Vec existingSolution) override;
 
     /**
      *  @return null basis vector
@@ -164,7 +164,7 @@ public:
     /**
      *  Destructor
      */
-    virtual ~AbstractBidomainSolver();
+    ~AbstractBidomainSolver() override;
 
     /**
      *  Set the nodes at which phi_e (the extracellular potential) is fixed to

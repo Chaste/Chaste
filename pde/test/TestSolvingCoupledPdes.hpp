@@ -61,17 +61,17 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 class MySimplePde : public AbstractLinearEllipticPde<2,2>
 {
 public:
-    double ComputeConstantInUSourceTerm(const ChastePoint<2>& rX, Element<2,2>* )
+    double ComputeConstantInUSourceTerm(const ChastePoint<2>& rX, Element<2,2>* ) override
     {
         return rX[0];
     }
 
-    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2>&, Element<2,2>* )
+    double ComputeLinearInUCoeffInSourceTerm(const ChastePoint<2>&, Element<2,2>* ) override
     {
         return 0.0;
     }
 
-    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& x)
+    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& x) override
     {
         return identity_matrix<double>(2);
     }
@@ -91,12 +91,12 @@ class MySimpleCoupledSolver
 private:
     double mLambda;
 
-    virtual c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
+    c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
                                                                c_matrix<double, 2, 2+1>& rGradPhi,
                                                                ChastePoint<2>& rX,
                                                                c_vector<double,2>& rU,
                                                                c_matrix<double,2,2>& rGradU,
-                                                               Element<2,2>* pElement)
+                                                               Element<2,2>* pElement) override
     {
         c_matrix<double,2*(2+1),2*(2+1)> ret = zero_matrix<double>(2*(2+1), 2*(2+1));
 
@@ -119,12 +119,12 @@ private:
         return ret;
     }
 
-    virtual c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
+    c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
                                                        c_matrix<double, 2, 2+1>& rGradPhi,
                                                        ChastePoint<2>& rX,
                                                        c_vector<double,2>& rU,
                                                        c_matrix<double,2,2>& rGradU,
-                                                       Element<2,2>* pElement)
+                                                       Element<2,2>* pElement) override
     {
         c_vector<double,2*(2+1)> ret;
 
@@ -136,7 +136,7 @@ private:
         return ret;
     }
 
-    void InitialiseForSolve(Vec initialSolution)
+    void InitialiseForSolve(Vec initialSolution) override
     {
         AbstractLinearPdeSolver<2,2,2>::InitialiseForSolve(initialSolution);
         assert(this->mpLinearSystem);
@@ -144,7 +144,7 @@ private:
         this->mpLinearSystem->SetKspType("cg");
     }
 
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         SetupGivenLinearSystem(currentSolution, computeMatrix, this->mpLinearSystem);
     }
@@ -199,12 +199,12 @@ private:
         return -8*M_PI*M_PI*sin(2*M_PI*x)*sin(2*M_PI*y) + sin(M_PI*x)*sin(M_PI*y);
     }
 
-    virtual c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
+    c_matrix<double,2*(2+1),2*(2+1)> ComputeMatrixTerm(c_vector<double, 2+1>& rPhi,
                                                                c_matrix<double, 2, 2+1>& rGradPhi,
                                                                ChastePoint<2>& rX,
                                                                c_vector<double,2>& rU,
                                                                c_matrix<double,2,2>& rGradU,
-                                                               Element<2,2>* pElement)
+                                                               Element<2,2>* pElement) override
     {
         c_matrix<double,2*(2+1),2*(2+1)> ret = zero_matrix<double>(2*(2+1), 2*(2+1));
 
@@ -230,12 +230,12 @@ private:
         return ret;
     }
 
-    virtual c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
+    c_vector<double,2*(2+1)> ComputeVectorTerm(c_vector<double, 2+1>& rPhi,
                                                        c_matrix<double, 2, 2+1>& rGradPhi,
                                                        ChastePoint<2>& rX,
                                                        c_vector<double,2>& rU,
                                                        c_matrix<double,2,2>& rGradU,
-                                                       Element<2,2>* pElement)
+                                                       Element<2,2>* pElement) override
     {
        c_vector<double,2*(2+1)> ret;
 
@@ -247,7 +247,7 @@ private:
         return ret;
     }
 
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         SetupGivenLinearSystem(currentSolution, computeMatrix, this->mpLinearSystem);
     }

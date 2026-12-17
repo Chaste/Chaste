@@ -140,25 +140,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
-
-    /**
-     * Solve element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the element
-     * @return local index
-     */
-    unsigned SolveElementMapping(unsigned index) const;
-
-    /**
-     * Solve boundary element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the boundary element
-     * @return local index
-     */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Determine whether each element is on the boundary or not, and call the element's SetIsBoundaryElement() method.
@@ -284,12 +266,12 @@ public:
     /**
      * Destructor.
      */
-    virtual ~ImmersedBoundaryMesh();
+    ~ImmersedBoundaryMesh() override;
 
     /**
      * @return the number of Nodes in the mesh.
      */
-    virtual unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of ImmersedBoundaryElements in the mesh.
@@ -351,7 +333,7 @@ public:
      * @param rLocation2 the x and y co-ordinates of point 2
      * @return the vector from location1 to location2
      */
-    c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocation1, const c_vector<double, SPACE_DIM>& rLocation2);
+    c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocation1, const c_vector<double, SPACE_DIM>& rLocation2) override;
 
     /**
      * Move the node with a particular index to a new point in space.

@@ -83,7 +83,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_dW_dI1(double I1, double I2, double I3)
+    double Get_dW_dI1(double I1, double I2, double I3) override
     {
         return mC1 * pow(I3, msMinusOneOverDimension);
     }
@@ -95,7 +95,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_dW_dI2(double I1, double I2, double I3)
+    double Get_dW_dI2(double I1, double I2, double I3) override
     {
         return 0.0;
     }
@@ -107,7 +107,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_dW_dI3(double I1, double I2, double I3)
+    double Get_dW_dI3(double I1, double I2, double I3) override
     {
         return     mC1*I1*msMinusOneOverDimension*pow(I3,msMinusOneOverDimension - 1)
                 +  mC3*(1 - pow(I3,-0.5));
@@ -120,7 +120,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI1(double I1, double I2, double I3)
+    double Get_d2W_dI1(double I1, double I2, double I3) override
     {
         return 0.0;
     }
@@ -133,7 +133,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI2(double I1, double I2, double I3)
+    double Get_d2W_dI2(double I1, double I2, double I3) override
     {
         return 0.0;
     }
@@ -146,7 +146,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI3(double I1, double I2, double I3)
+    double Get_d2W_dI3(double I1, double I2, double I3) override
     {
         return    mC1*I1*msMinusOneOverDimension*(msMinusOneOverDimension - 1)*pow(I3,msMinusOneOverDimension - 2)
                 + 0.5*mC3*pow(I3,-1.5);
@@ -159,7 +159,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI2I3(double I1, double I2, double I3)
+    double Get_d2W_dI2I3(double I1, double I2, double I3) override
     {
         return 0.0;
     }
@@ -172,7 +172,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI1I3(double I1, double I2, double I3)
+    double Get_d2W_dI1I3(double I1, double I2, double I3) override
     {
         return mC1*msMinusOneOverDimension*pow(I3,msMinusOneOverDimension-1);
     }
@@ -185,7 +185,7 @@ public:
      * @param I2 second principal invariant of C
      * @param I3 third principal invariant of C
      */
-    double Get_d2W_dI1I2(double I1, double I2, double I3)
+    double Get_d2W_dI1I2(double I1, double I2, double I3) override
     {
         return 0.0;
     }
@@ -222,7 +222,7 @@ public:
      *
      * @param scaleFactor
      */
-    void ScaleMaterialParameters(double scaleFactor)
+    void ScaleMaterialParameters(double scaleFactor) override
     {
         assert(scaleFactor > 0.0);
         mC1 /= scaleFactor;

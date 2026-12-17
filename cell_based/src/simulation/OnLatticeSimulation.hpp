@@ -81,14 +81,14 @@ protected:
      * If using a CaBasedCellPopulation, this method does nothing if at the start of a simulation that
      * has just been loaded, to ensure consistency in random number generation.
      */
-    void UpdateCellPopulation();
+    void UpdateCellPopulation() override;
 
     /**
      * Overridden UpdateCellLocationsAndTopology() method.
      *
      * If using a PottsBasedCellPopulation, this method performs Monte Carlo sampling.
      */
-    void UpdateCellLocationsAndTopology();
+    void UpdateCellLocationsAndTopology() override;
 
 public:
 
@@ -123,14 +123,14 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputAdditionalSimulationSetup(out_stream& rParamsFile);
+    void OutputAdditionalSimulationSetup(out_stream& rParamsFile) override;
 
     /**
      * Overridden OutputSimulationParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputSimulationParameters(out_stream& rParamsFile);
+    void OutputSimulationParameters(out_stream& rParamsFile) override;
 };
 
 // Serialization for Boost >= 1.36

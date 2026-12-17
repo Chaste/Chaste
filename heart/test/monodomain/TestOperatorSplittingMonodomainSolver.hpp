@@ -74,7 +74,7 @@ public:
         assert(DIM<3);
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         double x = pNode->rGetLocation()[0];
 

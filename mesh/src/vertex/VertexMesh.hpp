@@ -114,25 +114,7 @@ protected:
      * @param index the global index of the node
      * @return local index
      */
-    unsigned SolveNodeMapping(unsigned index) const;
-
-    /**
-     * Solve element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the element
-     * @return local index
-     */
-    unsigned SolveElementMapping(unsigned index) const;
-
-    /**
-     * Solve boundary element mapping method. This overridden method is required
-     * as it is pure virtual in the base class.
-     *
-     * @param index the global index of the boundary element
-     * @return local index
-     */
-    unsigned SolveBoundaryElementMapping(unsigned index) const;
+    unsigned SolveNodeMapping(unsigned index) const override;
 
     /**
      * Build edges from elements. Populates edges in EdgeHelper class
@@ -297,7 +279,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~VertexMesh();
+    ~VertexMesh() override;
 
     /**
      * Gets the number of edges in the mesh
@@ -322,7 +304,7 @@ public:
     /**
      * @return the number of Nodes in the mesh.
      */
-    virtual unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of VertexElements in the mesh.
@@ -420,8 +402,8 @@ public:
      *
      * @return c_vector from location A to location B.
      */
-    virtual c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocationA,
-                                                          const c_vector<double, SPACE_DIM>& rLocationB);
+    c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocationA,
+                                                          const c_vector<double, SPACE_DIM>& rLocationB) override;
 
     /**
      * Get the volume (or area in 2D, or length in 1D) of an element.

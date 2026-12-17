@@ -71,7 +71,7 @@ public:
      *
      * @param rX a point in space
      */
-    double GetValue(const ChastePoint<SPACE_DIM>& rX) const;
+    double GetValue(const ChastePoint<SPACE_DIM>& rX) const override;
 };
 
 #endif //_FUNCTIONALBOUNDARYCONDITION_HPP_

@@ -319,7 +319,7 @@ public:
     /**
      * Virtual destructor since we have virtual methods.
      */
-    virtual ~AbstractCvodeSystem();
+    ~AbstractCvodeSystem() override;
 
     /**
      * Method to evaluate the derivatives of the system.

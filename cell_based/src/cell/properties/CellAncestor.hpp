@@ -86,7 +86,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~CellAncestor();
+    ~CellAncestor() override;
 
     /**
      * @return #mAncestor.

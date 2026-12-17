@@ -119,7 +119,7 @@ public:
         this->mpProblemDefinition->SetMechanicsSolveTimestep(mechanicsSolveTimestep);
     }
 
-    ~CardiacElectroMechProbRegularGeom()
+    ~CardiacElectroMechProbRegularGeom() override
     {
         delete this->mpElectricsMesh;
         delete this->mpMechanicsMesh;

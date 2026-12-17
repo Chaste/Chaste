@@ -89,14 +89,14 @@ public:
     /**
      * Destructor.
      */
-    virtual ~DistributedQuadraticMesh();
+    ~DistributedQuadraticMesh() override;
 
     /**
      * Construct the mesh using a MeshReader.
      *
      * @param rMeshReader the mesh reader
      */
-    void ConstructFromMeshReader(AbstractMeshReader<DIM,DIM>& rMeshReader);
+    void ConstructFromMeshReader(AbstractMeshReader<DIM,DIM>& rMeshReader) override;
 };
 
 #include "SerializationExportWrapper.hpp"

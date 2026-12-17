@@ -82,7 +82,7 @@ public:
     /**
      * Inform all nodes forming this element that they are in this element.
      */
-    void RegisterWithNodes();
+    void RegisterWithNodes() override;
 
     /**
      * Reset the index of this boundary element in the mesh.
@@ -95,7 +95,7 @@ public:
      * Mark the element as having been removed from the mesh.
      * Also notify nodes in the element that it has been removed.
      */
-    void MarkAsDeleted();
+    void MarkAsDeleted() override;
 
     /**
      * Update node at the given index.
@@ -103,7 +103,7 @@ public:
      * @param rIndex is an local index to which node to change
      * @param pNode is a pointer to the replacement node
      */
-    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode);
+    void UpdateNode(const unsigned& rIndex, Node<SPACE_DIM>* pNode) override;
 };
 
 #endif //_BOUNDARYELEMENT_HPP_

@@ -63,7 +63,7 @@ public:
     {
     }
 
-    double CalculateRootFunction(double time, const std::vector<double>& rY)
+    double CalculateRootFunction(double time, const std::vector<double>& rY) override
     {
         return rY[0];
     }
@@ -86,7 +86,7 @@ public:
         mNice = true;
     }
 
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override
     {
         rDY[0] =  rY[1];
         rDY[1] = -rY[0];
@@ -96,7 +96,7 @@ public:
         }
     }
 
-    double CalculateRootFunction(double time, const std::vector<double>& rY)
+    double CalculateRootFunction(double time, const std::vector<double>& rY) override
     {
         EXCEPTION("I'm feeling nasty!");
         return rY[0];

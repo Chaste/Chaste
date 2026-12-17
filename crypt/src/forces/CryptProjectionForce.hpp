@@ -113,7 +113,7 @@ private:
      *
      * @return The force exerted on Node A by Node B.
      */
-    c_vector<double,2> CalculateForceBetweenNodes(unsigned nodeAGlobalIndex, unsigned nodeBGlobalIndex, AbstractCellPopulation<2>& rCellPopulation);
+    c_vector<double,2> CalculateForceBetweenNodes(unsigned nodeAGlobalIndex, unsigned nodeBGlobalIndex, AbstractCellPopulation<2>& rCellPopulation) override;
 
 public:
 
@@ -125,7 +125,7 @@ public:
     /**
      * Destructor.
      */
-    ~CryptProjectionForce();
+    ~CryptProjectionForce() override;
 
     /**
      * @return mA.
@@ -182,14 +182,14 @@ public:
      *
      * @param rCellPopulation reference to the cell population
      */
-    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation);
+    void AddForceContribution(AbstractCellPopulation<2>& rCellPopulation) override;
 
     /**
      * Overridden OutputForceParameters() method.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 // Declare identifier for the serializer

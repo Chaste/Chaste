@@ -54,7 +54,7 @@ public:
         Init();
     }
 
-    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY)
+    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY) override
     {
         NV_Ith_S(rDY, 0) = NV_Ith_S(rY, 0);
     }

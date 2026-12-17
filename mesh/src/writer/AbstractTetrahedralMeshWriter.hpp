@@ -214,7 +214,7 @@ public:
     /**
      *  Destructor just deletes the node map if memory has been allocated for it
      */
-    virtual ~AbstractTetrahedralMeshWriter();
+    ~AbstractTetrahedralMeshWriter() override;
 
     /**
      * Write a const mesh to file. Used by the serialization methods and avoids iterators...
@@ -243,23 +243,23 @@ public:
    /**
      * @return the coordinates of the next node to be written to file
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
 
     /**
      * @return the data (indices/attributes) of the next element to be written to file
      */
-    ElementData GetNextElement();
+    ElementData GetNextElement() override;
 
     /**
      * @return the data (indices) of the next boundary element to be written to file
      */
-    ElementData GetNextBoundaryElement();
+    ElementData GetNextBoundaryElement() override;
 
     /**
      * @return the data (indices/attributes) of the next cable element to be written to file
      */
-    ElementData GetNextCableElement();
+    ElementData GetNextCableElement() override;
 };
 
 #endif //_ABSTRACTTETRAHEDRALMESHWRITER_HPP_

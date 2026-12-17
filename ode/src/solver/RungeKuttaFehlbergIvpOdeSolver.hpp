@@ -201,7 +201,7 @@ public:
                       double startTime,
                       double endTime,
                       double timeStep,
-                      double ignoredSamplingTime);
+                      double ignoredSamplingTime) override;
 
     /**
      * Second version of Solve. Solves a system of ODEs using a specified one-step
@@ -222,7 +222,7 @@ public:
                std::vector<double>& rYValues,
                double startTime,
                double endTime,
-               double timeStep);
+               double timeStep) override;
 };
 
 #include "SerializationExportWrapper.hpp"

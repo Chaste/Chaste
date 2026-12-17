@@ -90,7 +90,7 @@ public:
      *  @param endTime end time
      *  @param timeStep timestep for integrating ODEs
      */
-    virtual void RunDoNotUpdate(double startTime, double endTime, double timeStep)
+    void RunDoNotUpdate(double startTime, double endTime, double timeStep) override
     {
         // save the state variables
         if (mTemporaryStateVariables.size() > 0)
@@ -118,7 +118,7 @@ public:
      *  After RunDoNotUpdate() has been called, this call be used to update the state
      *  variables to the new (saved) values
      */
-    void UpdateStateVariables()
+    void UpdateStateVariables() override
     {
         // save the state variables
         mStateVariables = mTemporaryStateVariables;
@@ -136,7 +136,7 @@ public:
      *  @param endTime end time
      *  @param timeStep timestep for integrating ODEs
      */
-    void RunAndUpdate(double startTime, double endTime, double timeStep)
+    void RunAndUpdate(double startTime, double endTime, double timeStep) override
     {
         EulerIvpOdeSolver solver;
         solver.SolveAndUpdateStateVariable(this, startTime, endTime, timeStep);

@@ -65,7 +65,7 @@ public:
      *  @param endTime end time
      *  @param timestep timestep for integrating ODEs if there were any
      */
-    void RunDoNotUpdate(double startTime, double endTime, double timestep)
+    void RunDoNotUpdate(double startTime, double endTime, double timestep) override
     {
         mTime = endTime;
     }
@@ -76,7 +76,7 @@ public:
      *  @param endTime end time
      *  @param timestep timestep for integrating ODEs if there were any
      */
-    void RunAndUpdate(double startTime, double endTime, double timestep)
+    void RunAndUpdate(double startTime, double endTime, double timestep) override
     {
         mTime = endTime;
     }
@@ -85,13 +85,13 @@ public:
      *  @return same as GetActiveTension() for algebraic models (uses which stretch and
      *  and stretch rate has been passed in).
      */
-    double GetNextActiveTension()
+    double GetNextActiveTension() override
     {
         return GetActiveTension();
     }
 
     /** No ODE so does nothing. */
-    void UpdateStateVariables()
+    void UpdateStateVariables() override
     {
     }
 };

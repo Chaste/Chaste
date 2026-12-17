@@ -142,7 +142,7 @@ public:
      * does not delete mpCell. Instead, the cell takes responsibility for deleting
      * the cell-cycle model when it is destroyed.
      */
-    virtual ~AbstractCellCycleModel();
+    ~AbstractCellCycleModel() override;
 
     /**
      * Gives the cell-cycle model a pointer to its host cell.

@@ -87,7 +87,7 @@ protected:
      *
      * Write initial beta catenin results to file if required.
      */
-    void SetupSolve();
+    void SetupSolve() override;
 
 public:
 
@@ -108,7 +108,7 @@ public:
      *
      * This frees the CryptSimulationBoundaryCondition.
      */
-    virtual ~CryptSimulation2d();
+    ~CryptSimulation2d() override;
 
     /**
      * Set method for mUseJiggledBottomCells.
@@ -129,7 +129,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputSimulationParameters(out_stream& rParamsFile);
+    void OutputSimulationParameters(out_stream& rParamsFile) override;
 };
 
 // Declare identifier for the serializer

@@ -56,7 +56,7 @@ protected:
     /**
      * Overridden setUp() method. Resets the timer and calls method on parent class.
      */
-    void setUp()
+    void setUp() override
     {
         Timer::Reset();
         AbstractCellBasedTestSuite::setUp();
@@ -65,7 +65,7 @@ protected:
     /**
      * Overridden teardown() method. Prints the amount of time the test took, and calls method on parent class.
      */
-    void tearDown()
+    void tearDown() override
     {
         Timer::Print("Test elapsed");
         AbstractCellBasedTestSuite::tearDown();

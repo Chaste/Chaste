@@ -116,7 +116,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractOnLatticeCellPopulation();
+    ~AbstractOnLatticeCellPopulation() override;
 
     /**
      * Update cell locations over the course of a time step of specified length.
@@ -163,7 +163,7 @@ public:
      * @param index the index of the node to be moved
      * @param rNewLocation the new target location of the node
      */
-    void SetNode(unsigned index, ChastePoint<DIM>& rNewLocation);
+    void SetNode(unsigned index, ChastePoint<DIM>& rNewLocation) override;
 
     /**
      * Overridden GetNeighbouringNodeIndices() method.
@@ -174,14 +174,14 @@ public:
      * @param index the node index
      * @return the set of neighbouring node indices.
      */
-    std::set<unsigned> GetNeighbouringNodeIndices(unsigned index);
+    std::set<unsigned> GetNeighbouringNodeIndices(unsigned index) override;
 
     /**
      * Outputs parameters to file.
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 
     /**
      * Overridden GetDefaultTimeStep() method.
@@ -193,7 +193,7 @@ public:
      * step can be reset by calling SetDt() on the simulation object used to
      * simulate the cell population.
      */
-    virtual double GetDefaultTimeStep();
+    double GetDefaultTimeStep() override;
 
     /**
      * Add an update rule to be used with this population.

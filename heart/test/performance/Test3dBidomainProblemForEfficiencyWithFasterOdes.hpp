@@ -67,7 +67,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         boost::shared_ptr<AbstractIvpOdeSolver> p_solver;
         if (pNode->GetPoint()[0] == 0.0)

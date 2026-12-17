@@ -253,8 +253,6 @@ public:
 
         // Coverage
         TS_ASSERT_EQUALS(basic_vertex_mesh.SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_vertex_mesh.SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(basic_vertex_mesh.SolveBoundaryElementMapping(0), 0u);
     }
 
     void TestBasic3dMutableVertexMesh()
@@ -314,8 +312,6 @@ public:
 
         // Coverage
         TS_ASSERT_EQUALS(p_mesh->SolveNodeMapping(0), 0u);
-        TS_ASSERT_EQUALS(p_mesh->SolveElementMapping(0), 0u);
-        TS_ASSERT_EQUALS(p_mesh->SolveBoundaryElementMapping(0), 0u);
 
         // Tidy up
         delete p_mesh;

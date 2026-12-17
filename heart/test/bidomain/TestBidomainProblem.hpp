@@ -98,7 +98,7 @@ public:
      * @param time  time at which to return the stimulus
      * @return zero or throws an Exception at the time specified by constructor.
      */
-    double GetStimulus(double time)
+    double GetStimulus(double time) override
     {
         if (mTimeOfStimulus < time && time <= mDuration+mTimeOfStimulus)
         {
@@ -136,7 +136,7 @@ public:
      * @param node  The global index of a node
      * @return  A cardiac cell which corresponds to this node.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode)
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode) override
     {
         return new CELL(this->mpSolver, mpStimulus);
     }
@@ -155,7 +155,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpIntraStimulus);
     }
@@ -167,7 +167,7 @@ private:
     std::vector<double> mSolutionReplicated1d2ms;///<Used to test differences between tests
 
 public:
-    void tearDown()
+    void tearDown() override
     {
         HeartConfig::Reset();
     }

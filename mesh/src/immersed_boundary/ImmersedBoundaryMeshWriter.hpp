@@ -139,7 +139,7 @@ public:
     /**
      * Destructor.
      */
-    ~ImmersedBoundaryMeshWriter();
+    ~ImmersedBoundaryMeshWriter() override;
 
     /**
      * Write files using a mesh.
@@ -183,7 +183,7 @@ public:
     /**
      * @return the coordinates of the next node to be written to file
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
     /**
      * @return the data (indices/attributes) of the next element to be written to file
@@ -199,7 +199,7 @@ public:
      * Write mesh data to files.
      * This method must be overridden in concrete classes.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 
     /**
      * Analyses the mesh to determine where (if at all) each element overlaps due to the periodic boundaries.

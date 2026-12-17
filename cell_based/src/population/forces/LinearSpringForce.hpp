@@ -94,7 +94,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~LinearSpringForce();
+    ~LinearSpringForce() override;
 
   protected:
 
@@ -113,7 +113,7 @@ public:
     c_vector<double, SPACE_DIM> CalculateLinkInteraction(double overlap,
                                double restLength,
                                const c_vector<double, SPACE_DIM>& rUnitDifference,
-                               double multiplicationFactor);
+                               double multiplicationFactor) override;
 
   public:
     /**
@@ -121,7 +121,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputForceParameters(out_stream& rParamsFile);
+    void OutputForceParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

@@ -104,17 +104,17 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractSimpleCellCycleModel();
+    ~AbstractSimpleCellCycleModel() override;
 
     /**
      * See AbstractCellCycleModel::ResetForDivision()
      *
      * @return whether the cell is ready to divide (enter M phase).
      */
-    virtual bool ReadyToDivide();
+    bool ReadyToDivide() override;
 
     /** See AbstractCellCycleModel::ResetForDivision() */
-    virtual void ResetForDivision();
+    void ResetForDivision() override;
 
     /**
      * Overridden InitialiseDaughterCell() method.
@@ -122,13 +122,13 @@ public:
      * Set the new cell's cell cycle duration once it has been created after division.
      * This is by calling SetCellCycleDuration() defined in child classes.
      */
-    void InitialiseDaughterCell();
+    void InitialiseDaughterCell() override;
 
     /** See AbstractPhaseBasedCellCycleModel::Initialise()
      *
      * Calls SetCellCycleDuration() defined in child classes.
      */
-    virtual void Initialise();
+    void Initialise() override;
 
     /**
      * This method is implemented in Subclasses to set the cell cycle duration of the cell.
@@ -152,7 +152,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile)=0;
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override = 0;
 };
 
 CLASS_IS_ABSTRACT(AbstractSimpleCellCycleModel)

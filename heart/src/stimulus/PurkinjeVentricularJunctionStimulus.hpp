@@ -113,7 +113,7 @@ public:
      *
      * @param time  time at which to return the stimulus (note that this is ignored in PurkinjeVentricularStimuli)
      */
-    double GetStimulus(double time);
+    double GetStimulus(double time) override;
 };
 
 #endif //_PURKINJEVENTRICULARJUNCTIONSTIMULUS_HPP_

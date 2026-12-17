@@ -89,7 +89,7 @@ public:
 #endif
               Vec initialGuess,
               unsigned fill,
-              void* pContext);
+              void* pContext) override;
 };
 
 #endif // _SIMPLENONLINEARSOLVER_HPP_

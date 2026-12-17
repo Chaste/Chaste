@@ -140,7 +140,7 @@ public:
      * @param nodeIndex the index of the node to be moved
      * @param rNewLocation the new target location of the node
      */
-    virtual void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM>& rNewLocation)=0;
+    void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM>& rNewLocation) override = 0;
 
     /**
      * This is a deprecated method and only used in NodesOnlyCellPopulationWithBuskeUpdate.
@@ -243,7 +243,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellPopulationParameters(out_stream& rParamsFile);
+    void OutputCellPopulationParameters(out_stream& rParamsFile) override;
 };
 
 #endif /*ABSTRACTOFFLATTICECELLPOPULATION_HPP_*/

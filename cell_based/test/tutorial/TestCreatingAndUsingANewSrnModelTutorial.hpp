@@ -145,7 +145,7 @@ public:
     }
 
     void EvaluateYDerivatives(double time, const std::vector<double>& rY,
-                              std::vector<double>& rDY)
+                              std::vector<double>& rDY) override
     {
         rDY[0] = -0.25*rY[1];
         rDY[1] = rY[0];
@@ -228,19 +228,19 @@ public:
      * the (protected) copy constructor which creates a copy of the cell cycle model.
      *
      */
-    AbstractSrnModel* CreateSrnModel()
+    AbstractSrnModel* CreateSrnModel() override
     {
         return new MySrnModel(*this);
     }
 
     /* The third public method overrides `Initialise()`. */
-    void Initialise()
+    void Initialise() override
     {
         AbstractOdeSrnModel::Initialise(new MyOdeSystem);
     }
 
     /* The fourth public method runs the ODEs at each timestep and saves some results to `CellData`. */
-    void SimulateToCurrentTime()
+    void SimulateToCurrentTime() override
     {
         // run the ODE simulation as needed
         AbstractOdeSrnModel::SimulateToCurrentTime();
@@ -250,7 +250,7 @@ public:
     }
 
     /* Finally we define a method to output any parameters in our model, this needs to be included in every SRN model.*/
-    void OutputSrnModelParameters(out_stream& rParamsFile)
+    void OutputSrnModelParameters(out_stream& rParamsFile) override
     {
         // No new parameters to output, so just call method on direct parent class
         AbstractOdeSrnModel::OutputSrnModelParameters(rParamsFile);

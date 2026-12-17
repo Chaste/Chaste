@@ -52,13 +52,13 @@ public:
         mpSystemInfo = OdeSystemInformation<OdeSecondOrderWithEvents>::Instance();
     }
 
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override
     {
         rDY[0] =  rY[1];
         rDY[1] = -rY[0];
     }
 
-    bool CalculateStoppingEvent(double time, const std::vector<double>& rY)
+    bool CalculateStoppingEvent(double time, const std::vector<double>& rY) override
     {
         return (rY[0] < 0);
     }

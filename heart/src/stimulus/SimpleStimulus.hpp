@@ -93,14 +93,14 @@ public:
     /**
      * Destructor.
      */
-    virtual ~SimpleStimulus();
+    ~SimpleStimulus() override;
 
     /**
      * Returns the stimulus at a given time.
      *
      * @param time  time at which to return the stimulus
      */
-    double GetStimulus(double time);
+    double GetStimulus(double time) override;
 
     /**
      * Replace the time that was specified in the constructor with a new start time.

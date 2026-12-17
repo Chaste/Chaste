@@ -70,7 +70,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 class ToyController : public AbstractTimeAdaptivityController
 {
-    double ComputeTimeStep(double currentTime, Vec currentSolution)
+    double ComputeTimeStep(double currentTime, Vec currentSolution) override
     {
         if (currentTime < 0.05)
         {
@@ -115,7 +115,7 @@ public:
           totalPhiI(1.0)
     {}
 
-    void ResetInterpolatedQuantities()
+    void ResetInterpolatedQuantities() override
     {
         ++numResetCalled;
 
@@ -123,7 +123,7 @@ public:
         totalPhiI = 0.0;
     }
 
-    void IncrementInterpolatedQuantities(double phiI, const Node<2>* pNode)
+    void IncrementInterpolatedQuantities(double phiI, const Node<2>* pNode) override
     {
         ++numIncrementInterpolatedCalled;
 
@@ -133,7 +133,7 @@ public:
         totalPhiI += phiI;
     }
 
-    void IncrementInterpolatedGradientQuantities(const c_matrix<double, 2, 3>& rGradPhi, unsigned phiIndex, const Node<2>* pNode)
+    void IncrementInterpolatedGradientQuantities(const c_matrix<double, 2, 3>& rGradPhi, unsigned phiIndex, const Node<2>* pNode) override
     {
         if (numIncrementInterpolatedGradientCalled%12 == 0u)
         {

@@ -104,19 +104,6 @@ unsigned PottsMesh<DIM>::SolveNodeMapping(unsigned index) const
 }
 
 template<unsigned DIM>
-unsigned PottsMesh<DIM>::SolveElementMapping(unsigned index) const
-{
-    assert(index < this->mElements.size());
-    return index;
-}
-
-template<unsigned DIM>
-unsigned PottsMesh<DIM>::SolveBoundaryElementMapping(unsigned index) const
-{
-    return index;
-}
-
-template<unsigned DIM>
 void PottsMesh<DIM>::Clear()
 {
     // Delete elements

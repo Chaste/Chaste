@@ -119,7 +119,7 @@ public:
      *
      * @param pNode  Pointer to node object
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         double x = pNode->GetPoint()[0];
         double d_level = x/mStepSize;
@@ -240,7 +240,7 @@ public:
      * @param nameOfTest The name of the convergence test (typically the name in the suite) for use in naming files.
      * \todo This is a scarily long method; could do with some parts extracted?
      */
-    void Converge(std::string nameOfTest)
+    void Converge(std::string nameOfTest) override
     {
         // Create the meshes on which the test will be based
         const std::string mesh_dir = "ConvergenceMesh";
@@ -673,7 +673,7 @@ public:
     }
 
 public:
-    virtual ~AbstractConvergenceTester() {}
+    ~AbstractConvergenceTester() override {}
 
     /** Initial values of parameters at the beginning of the convergence test (the parameter to be varied will be larger than the expected value at convergence)*/
     virtual void SetInitialConvergenceParameters()=0;

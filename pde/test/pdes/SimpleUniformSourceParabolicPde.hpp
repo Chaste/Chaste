@@ -94,7 +94,7 @@ public:
      *
      * @return the the source term.
      */
-    double ComputeSourceTerm(const ChastePoint<DIM>& rX, double u, Element<DIM,DIM>* pElement=NULL);
+    double ComputeSourceTerm(const ChastePoint<DIM>& rX, double u, Element<DIM,DIM>* pElement=NULL) override;
 
     /**
      * Overridden ComputeDiffusionTerm() method.
@@ -104,7 +104,7 @@ public:
      *
      * @return a matrix.
      */
-    c_matrix<double, DIM, DIM> ComputeDiffusionTerm(const ChastePoint<DIM>& rX, Element<DIM,DIM>* pElement=NULL);
+    c_matrix<double, DIM, DIM> ComputeDiffusionTerm(const ChastePoint<DIM>& rX, Element<DIM,DIM>* pElement=NULL) override;
 
     /**
      * Overridden ComputeDuDtCoefficientFunction() method.
@@ -113,7 +113,7 @@ public:
      *
      * @param rX the point in space at which the function c is computed
      */
-    double ComputeDuDtCoefficientFunction(const ChastePoint<DIM>& rX);
+    double ComputeDuDtCoefficientFunction(const ChastePoint<DIM>& rX) override;
 };
 
 #include "SerializationExportWrapper.hpp"

@@ -55,12 +55,12 @@ public:
      * @param pNode  Pointer to the node.
      * @return  A cardiac cell which corresponds to this node.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode)
+    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<DIM>* pNode) override
     {
         return new CELL(this->mpSolver, this->mpZeroStimulus);
     }
 
-    ~ZeroStimulusCellFactory(void)
+    ~ZeroStimulusCellFactory(void) override
     {
     }
 };

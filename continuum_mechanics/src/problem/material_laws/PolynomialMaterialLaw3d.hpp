@@ -81,7 +81,7 @@ public:
      * @param I1 first principal invariant of C
      * @param I2 second principal invariant of C
      */
-    double Get_dW_dI1(double I1, double I2);
+    double Get_dW_dI1(double I1, double I2) override;
 
     /**
      * @return the first derivative dW/dI2.
@@ -91,7 +91,7 @@ public:
      * @param I1 first principal invariant of C
      * @param I2 second principal invariant of C
      */
-    double Get_dW_dI2(double I1, double I2);
+    double Get_dW_dI2(double I1, double I2) override;
 
     /**
      * @return the second derivative d^2W/dI1^2.
@@ -101,7 +101,7 @@ public:
      * @param I1 first principal invariant of C
      * @param I2 second principal invariant of C
      */
-    double Get_d2W_dI1(double I1, double I2);
+    double Get_d2W_dI1(double I1, double I2) override;
 
     /**
      * @return the second derivative d^2W/dI2^2.
@@ -111,7 +111,7 @@ public:
      * @param I1 first principal invariant of C
      * @param I2 second principal invariant of C
      */
-    double Get_d2W_dI2(double I1, double I2);
+    double Get_d2W_dI2(double I1, double I2) override;
 
     /**
      * @return the second derivative d^2W/dI1dI2.
@@ -121,7 +121,7 @@ public:
      * @param I1 first principal invariant of C
      * @param I2 second principal invariant of C
      */
-    double Get_d2W_dI1I2(double I1, double I2);
+    double Get_d2W_dI1I2(double I1, double I2) override;
 
     /**
      * @return the parameter alpha_{ij}.

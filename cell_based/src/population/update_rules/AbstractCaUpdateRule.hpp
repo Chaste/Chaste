@@ -73,7 +73,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractCaUpdateRule();
+    ~AbstractCaUpdateRule() override;
 
    /**
      * Calculate the probability of a given move.
@@ -103,7 +103,7 @@ public:
      *
      * @param rParamsFile a file stream
      */
-    virtual void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #endif /*ABSTRACTCAUPDATERULE_HPP_*/

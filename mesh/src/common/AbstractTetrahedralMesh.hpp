@@ -284,7 +284,7 @@ protected:  // Give access of these variables to subclasses
      * Information on node ownership comes from the distributed vector factory and
      * an element is "owned" if one or more of its nodes are owned
      */
-    void SetElementOwnerships();
+    void SetElementOwnerships() override;
 
 public:
 
@@ -322,7 +322,7 @@ public:
     /**
      * Virtual destructor, since this class has virtual methods.
      */
-    virtual ~AbstractTetrahedralMesh();
+    ~AbstractTetrahedralMesh() override;
 
 
     /**

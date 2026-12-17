@@ -55,7 +55,7 @@ public:
     ZeroStimulusCellFactory() : AbstractCardiacCellFactory<1>()
     {}
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<1>* pNode) override
     {
         return new CellLuoRudy1991FromCellML(mpSolver, mpZeroStimulus);
 

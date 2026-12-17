@@ -104,7 +104,7 @@ public:
      * @param numLocalRows the number of rows of the collection that this process should own.
      * @param isDimPeriodic whether the box collection should be periodic in the x y and/or z direction.
      */
-    virtual void SetUpBoxCollection(double cutOffLength, c_vector<double, 2*SPACE_DIM> domainSize, int numLocalRows = PETSC_DECIDE,  c_vector<bool,SPACE_DIM> isDimPeriodic = zero_vector<bool>(SPACE_DIM));
+    void SetUpBoxCollection(double cutOffLength, c_vector<double, 2*SPACE_DIM> domainSize, int numLocalRows = PETSC_DECIDE,  c_vector<bool,SPACE_DIM> isDimPeriodic = zero_vector<bool>(SPACE_DIM)) override;
 
     /**
      * Overridden GetVectorFromAtoB() method.
@@ -116,7 +116,7 @@ public:
      * @param rLocation2 the x y and z co-ordinates of point 2
      * @return the vector from location1 to location2
      */
-    c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocation1, const c_vector<double, SPACE_DIM>& rLocation2);
+    c_vector<double, SPACE_DIM> GetVectorFromAtoB(const c_vector<double, SPACE_DIM>& rLocation1, const c_vector<double, SPACE_DIM>& rLocation2) override;
 
     /**
      * Overridden GetWidth() method.
@@ -127,7 +127,7 @@ public:
      * @param rDimension a dimension (0,1 or 2)
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Method to get the width of the periodic dimensions
@@ -145,7 +145,7 @@ public:
      * @param point is the new target location of the node
      * @param concreteMove is set to false if we want to skip the signed area tests in the parent Class Note this should always be false here
      */
-    void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM> point, bool concreteMove = false);
+    void SetNode(unsigned nodeIndex, ChastePoint<SPACE_DIM> point, bool concreteMove = false) override;
 
     /**
      * Overridden AddNode() method.
@@ -153,7 +153,7 @@ public:
      * @param pNewNode  pointer to the new node
      * @return index of new node
      */
-    unsigned AddNode(Node<SPACE_DIM>* pNewNode);
+    unsigned AddNode(Node<SPACE_DIM>* pNewNode) override;
 
     /**
      * Overridden RefreshMesh() method.
@@ -161,7 +161,7 @@ public:
      * If the location is outside the domain width, move it to
      * within the boundary
      */
-    void RefreshMesh();
+    void RefreshMesh() override;
 };
 
 namespace boost

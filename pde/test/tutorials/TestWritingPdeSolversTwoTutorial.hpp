@@ -127,7 +127,7 @@ private:
                                                                                 ChastePoint<SPACE_DIM> &rX,
                                                                                 c_vector<double,PROBLEM_DIM> &rU,
                                                                                 c_matrix<double, PROBLEM_DIM, SPACE_DIM> &rGradU /* not used */,
-                                                                                Element<ELEMENT_DIM,SPACE_DIM>* pElement)
+                                                                                Element<ELEMENT_DIM,SPACE_DIM>* pElement) override
     {
         c_matrix<double, ELEMENT_DIM+1, ELEMENT_DIM+1> ret = zero_matrix<double>(ELEMENT_DIM+1,ELEMENT_DIM+1);
 
@@ -183,7 +183,7 @@ private:
     /* This is the main method which needs to be implemented. It takes in the current solution, and a
      * boolean saying whether the matrix (ie $A$ in $Ax=b$) is being computed or not.
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         /* This is how to use assemblers to set up matrices. We declare a mass matrix assembler,
          * pass it the LHS matrix of the linear system, and tell it to assemble. We also declare
@@ -247,7 +247,7 @@ public:
     }
 
     /* Destructor */
-    ~ExplicitHeatEquationSolver()
+    ~ExplicitHeatEquationSolver() override
     {
         PetscTools::Destroy(mRhsMatrix);
     }

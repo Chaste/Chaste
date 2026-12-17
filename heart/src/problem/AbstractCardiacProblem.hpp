@@ -502,7 +502,7 @@ public:
     /**
      *  Destructor
      */
-    virtual ~AbstractCardiacProblem();
+    ~AbstractCardiacProblem() override;
 
     /**
      * Initialise the system, once parameters have been set up.

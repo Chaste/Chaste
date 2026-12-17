@@ -54,10 +54,10 @@ class ParameterisedCvode : public AbstractCvodeSystem
 public:
     ParameterisedCvode();
 
-    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY);
+    void EvaluateYDerivatives(double time, const N_Vector rY, N_Vector rDY) override;
 
     N_Vector ComputeDerivedQuantities(double time,
-                                      const N_Vector& rState);
+                                      const N_Vector& rState) override;
 
     static bool fakeSecondParameter;
     static bool noParameterDefaults;

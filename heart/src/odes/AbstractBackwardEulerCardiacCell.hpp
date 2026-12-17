@@ -105,7 +105,7 @@ public:
         boost::shared_ptr<AbstractStimulusFunction> pIntracellularStimulus);
 
     /** Virtual destructor */
-    virtual ~AbstractBackwardEulerCardiacCell();
+    ~AbstractBackwardEulerCardiacCell() override;
 
     /**
      * Compute the residual of the nonlinear system portion of the cell model.
@@ -137,7 +137,7 @@ public:
      * @param tSamp  sampling interval for returned results (defaults to #mDt)
      * @return  the values of each state variable, at intervals of tSamp.
      */
-    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0);
+    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0) override;
 
     /**
      * Simulates this cell's behaviour between the time interval [tStart, tEnd],
@@ -148,7 +148,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void ComputeExceptVoltage(double tStart, double tEnd);
+    void ComputeExceptVoltage(double tStart, double tEnd) override;
 
     /**
      * Simulate this cell's behaviour between the time interval [tStart, tEnd],
@@ -157,7 +157,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void SolveAndUpdateState(double tStart, double tEnd);
+    void SolveAndUpdateState(double tStart, double tEnd) override;
 
 private:
 // LCOV_EXCL_START
@@ -168,7 +168,7 @@ private:
      * @param rY
      * @param rDY
      */
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override
     {
         NEVER_REACHED;
     }
@@ -362,7 +362,7 @@ public:
     {}
 
     /** Virtual destructor */
-    virtual ~AbstractBackwardEulerCardiacCell()
+    ~AbstractBackwardEulerCardiacCell() override
     {}
 
     /**
@@ -377,7 +377,7 @@ public:
      * @param tSamp  sampling interval for returned results (defaults to #mDt)
      * @return  the values of each state variable, at intervals of tSamp.
      */
-    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0)
+    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0) override
     {
         // In this method, we iterate over timesteps, doing the following for each:
         //   - update V using a forward Euler step
@@ -434,7 +434,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void ComputeExceptVoltage(double tStart, double tEnd)
+    void ComputeExceptVoltage(double tStart, double tEnd) override
     {
         // This method iterates over timesteps, calling ComputeExceptVoltage(t) at
         // each one, to update all state variables except for V, using backward Euler.
@@ -466,7 +466,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    void SolveAndUpdateState(double tStart, double tEnd)
+    void SolveAndUpdateState(double tStart, double tEnd) override
     {
         TimeStepper stepper(tStart, tEnd, mDt);
 
@@ -496,7 +496,7 @@ private:
      * @param rY
      * @param rDY
      */
-    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY)
+    void EvaluateYDerivatives(double time, const std::vector<double> &rY, std::vector<double> &rDY) override
     {
         NEVER_REACHED;
     }

@@ -627,17 +627,17 @@ protected:
     /**
      * Create output files and add headers.
      */
-    void CreateFilesWithHeaders();
+    void CreateFilesWithHeaders() override;
 
     /**
      * Append local mesh data to output files.
      */
-    void AppendLocalDataToFiles();
+    void AppendLocalDataToFiles() override;
 
     /**
      * Append footers to output files.
      */
-    void WriteFilesFooter();
+    void WriteFilesFooter() override;
 
 public:
 
@@ -655,7 +655,7 @@ public:
     /**
      * Write mesh data to files.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 
     /**
      * Set any additional field that we want cmgui to visualize (interpolated over) elements and surfaces
@@ -674,7 +674,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~CmguiMeshWriter()
+    ~CmguiMeshWriter() override
     {}
 
     // A method called CompareCmguiFiles() has been removed, please use FileComparison class instead.

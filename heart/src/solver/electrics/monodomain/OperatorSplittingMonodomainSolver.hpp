@@ -105,19 +105,19 @@ private:
      *  @param currentSolution  Solution at current time
      *  @param computeMatrix  Whether to compute the matrix of the linear system
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix);
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override;
 
     /**
      *  Called before setting up the linear system, used to solve the cell models for first half timestep (step (i) above)
      *  @param currentSolution the latest solution vector
      */
-    void PrepareForSetupLinearSystem(Vec currentSolution);
+    void PrepareForSetupLinearSystem(Vec currentSolution) override;
 
     /**
      *  Called after solving the linear system, used to solve the cell models for second half timestep (step (iii) above)
      *  @param currentSolution the latest solution vector (ie the solution of the linear system).
      */
-    void FollowingSolveLinearSystem(Vec currentSolution);
+    void FollowingSolveLinearSystem(Vec currentSolution) override;
 
 public:
 
@@ -126,7 +126,7 @@ public:
      *
      *  @param initialSolution  initial solution
      */
-    void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 
 
     /**
@@ -143,7 +143,7 @@ public:
     /**
      *  Destructor
      */
-    ~OperatorSplittingMonodomainSolver();
+    ~OperatorSplittingMonodomainSolver() override;
 };
 
 #endif /* OPERATORSPLITTINGMONODOMAINSOLVER_HPP_ */

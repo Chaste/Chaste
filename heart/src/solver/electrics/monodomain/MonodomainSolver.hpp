@@ -111,7 +111,7 @@ private:
      *  @param currentSolution  Solution at current time
      *  @param computeMatrix  Whether to compute the matrix of the linear system
      */
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix);
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override;
 
 public:
     /**
@@ -120,14 +120,14 @@ public:
      *
      *  @param currentSolution solution at current time
      */
-    void PrepareForSetupLinearSystem(Vec currentSolution);
+    void PrepareForSetupLinearSystem(Vec currentSolution) override;
 
     /**
      *  Overloaded InitialiseForSolve
      *
      *  @param initialSolution initial solution
      */
-    virtual void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 
     /**
      * Constructor
@@ -143,7 +143,7 @@ public:
     /**
      *  Destructor
      */
-    virtual ~MonodomainSolver();
+    ~MonodomainSolver() override;
 };
 
 #endif /*MONODOMAINSOLVER_HPP_*/

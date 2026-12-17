@@ -59,7 +59,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<1,DIM>* pElement)
+        Element<1,DIM>* pElement) override
     {
         return -rPhi;
     }
@@ -82,7 +82,7 @@ private:
     /** Boundary conditions */
     BoundaryConditionsContainer<DIM,DIM,1>* mpBoundaryConditions;
 
-    void SetupLinearSystem(Vec currentSolution, bool computeMatrix)
+    void SetupLinearSystem(Vec currentSolution, bool computeMatrix) override
     {
         // use assemblers to set up KU=b
         mpStiffnessMatrixAssembler->SetMatrixToAssemble(this->mpLinearSystem->rGetLhsMatrix());
@@ -113,7 +113,7 @@ public:
         mpRhsAssembler = new CableTestProblemRhsAssembler<DIM>(pMesh);
     }
 
-    ~CableTestProblemSolver()
+    ~CableTestProblemSolver() override
     {
         delete mpStiffnessMatrixAssembler;
         delete mpRhsAssembler;

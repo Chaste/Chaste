@@ -105,16 +105,16 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractSimpleGenerationalCellCycleModel();
+    ~AbstractSimpleGenerationalCellCycleModel() override;
 
     /** Overridden ResetForDivision() method. */
-    void ResetForDivision();
+    void ResetForDivision() override;
 
     /**
      * Set the new cell's G1 duration once it has been created after division.
      * The duration will be based on cell type.
      */
-    void InitialiseDaughterCell();
+    void InitialiseDaughterCell() override;
 
     /**
      * Sets the cell's generation.
@@ -145,7 +145,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    virtual void OutputCellCycleModelParameters(out_stream& rParamsFile);
+    void OutputCellCycleModelParameters(out_stream& rParamsFile) override;
 };
 
 CLASS_IS_ABSTRACT(AbstractSimpleGenerationalCellCycleModel)

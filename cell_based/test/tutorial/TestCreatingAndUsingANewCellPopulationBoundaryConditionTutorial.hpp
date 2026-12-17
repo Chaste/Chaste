@@ -127,7 +127,7 @@ public:
      * based population. If we were using a vertex-based population then each node
      * would correspond not to a cell centre but to a vertex.
      */
-    void ImposeBoundaryCondition(const std::map<Node<2>*, c_vector<double, 2> >& rOldLocations)
+    void ImposeBoundaryCondition(const std::map<Node<2>*, c_vector<double, 2> >& rOldLocations) override
     {
         for (AbstractCellPopulation<2>::Iterator cell_iter = this->mpCellPopulation->Begin();
              cell_iter != this->mpCellPopulation->End();
@@ -153,7 +153,7 @@ public:
      * at the end of each timestep, just after `ImposeBoundaryCondition()`, and checks
      * that each cell in the population now satisfies `MyBoundaryCondition`.
      */
-    bool VerifyBoundaryCondition()
+    bool VerifyBoundaryCondition() override
     {
         bool condition_satisfied = true;
 
@@ -179,7 +179,7 @@ public:
      * Nonetheless, we still need to override the method, since it is pure virtual in the base
      * class.
      */
-    void OutputCellPopulationBoundaryConditionParameters(out_stream& rParamsFile)
+    void OutputCellPopulationBoundaryConditionParameters(out_stream& rParamsFile) override
     {
         AbstractCellPopulationBoundaryCondition<2>::OutputCellPopulationBoundaryConditionParameters(rParamsFile);
     }

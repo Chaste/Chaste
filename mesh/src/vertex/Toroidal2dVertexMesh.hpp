@@ -126,7 +126,7 @@ public:
     /**
      * Destructor.
      */
-    ~Toroidal2dVertexMesh();
+    ~Toroidal2dVertexMesh() override;
 
     /**
      * Overridden GetVectorFromAtoB() method.
@@ -139,7 +139,7 @@ public:
      *
      * @return the vector from location1 to location2
      */
-    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2);
+    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2) override;
 
     /**
      * Overridden SetNode() method.
@@ -150,7 +150,7 @@ public:
      * @param nodeIndex is the index of the node to be moved
      * @param point is the new target location of the node
      */
-    void SetNode(unsigned nodeIndex, ChastePoint<2> point);
+    void SetNode(unsigned nodeIndex, ChastePoint<2> point) override;
 
     /**
      * Overridden GetWidth() method.
@@ -161,7 +161,7 @@ public:
      * @param rDimension a dimension (0 or 1)
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Set mHeight.
@@ -203,7 +203,7 @@ public:
      *
      * @return a non-periodic vertex mesh
      */
-     VertexMesh<2,2>* GetMeshForVtk();
+     VertexMesh<2,2>* GetMeshForVtk() override;
 
      /**
       * Construct the mesh using a MeshReader.

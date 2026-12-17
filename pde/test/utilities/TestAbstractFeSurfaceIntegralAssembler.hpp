@@ -50,7 +50,7 @@ private:
     c_vector<double, 1*DIM> ComputeVectorSurfaceTerm(
         const BoundaryElement<DIM-1,DIM>& rSurfaceElement,
         c_vector<double, DIM>& rPhi,
-        ChastePoint<DIM>& rX)
+        ChastePoint<DIM>& rX) override
     {
         c_vector<double,1*(DIM)> vec;
         for (unsigned i=0; i<DIM; i++)

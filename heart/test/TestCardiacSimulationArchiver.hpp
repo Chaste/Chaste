@@ -84,7 +84,7 @@ private:
 
     std::vector<double> mSolutionReplicated1d2ms;///<Used to test differences between tests
 
-    void setUp()
+    void setUp() override
     {
         HeartConfig::Instance()->Reset();
     }

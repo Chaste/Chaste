@@ -60,7 +60,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_vector<double,1*(DIM+1)> vec;
         for (unsigned i=0; i<DIM+1; i++)
@@ -90,7 +90,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,1*(DIM+1),1*(DIM+1)> mat;
         for (unsigned i=0; i<DIM+1; i++)
@@ -120,7 +120,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_matrix<double,1*(DIM+1),1*(DIM+1)> mat;
         for (unsigned i=0; i<DIM+1; i++)
@@ -139,7 +139,7 @@ private:
         ChastePoint<DIM>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, DIM>& rGradU,
-        Element<DIM,DIM>* pElement)
+        Element<DIM,DIM>* pElement) override
     {
         c_vector<double,1*(DIM+1)> vec;
         for (unsigned i=0; i<DIM+1; i++)
@@ -166,7 +166,7 @@ private:
         ChastePoint<1>& rX,
         c_vector<double,1>& rU,
         c_matrix<double, 1, 1>& rGradU,
-        Element<1,1>* pElement)
+        Element<1,1>* pElement) override
     {
         TS_ASSERT_LESS_THAN(0.0, rX[0]);             // check x is not 0.0
         TS_ASSERT_DELTA(rU(0), 10 + 10*rX[0], 1e-6); // check u,x interpolated properly

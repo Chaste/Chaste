@@ -98,7 +98,7 @@ public:
      *
      * This frees the CryptSimulationBoundaryCondition.
      */
-    virtual ~CryptSimulation1d();
+    ~CryptSimulation1d() override;
 
     /**
      * Outputs simulation parameters to file
@@ -108,7 +108,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputSimulationParameters(out_stream& rParamsFile);
+    void OutputSimulationParameters(out_stream& rParamsFile) override;
 };
 
 // Declare identifier for the serializer

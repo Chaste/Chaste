@@ -81,12 +81,12 @@ public:
                                                       boost::shared_ptr<AbstractStimulusFunction> pIntracellularStimulus);
 
     /** Destructor. */
-    ~CML_noble_varghese_kohl_noble_1998_basic_with_sac();
+    ~CML_noble_varghese_kohl_noble_1998_basic_with_sac() override;
 
     /** @return the total ionic current
      * @param pStateVariables  state variable vector; if not given, use cell's internal state
      */
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL);
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override;
 
     /**
      * Evaluate the RHS of this cell's ODE system.
@@ -96,13 +96,13 @@ public:
      */
     void EvaluateYDerivatives(double var_environment__time,
                               const std::vector<double> &rY,
-                              std::vector<double> &rDY);
+                              std::vector<double> &rDY) override;
 
     /**
      *  Set the stretch (overloaded)
      *  @param stretch stretch
      */
-    void SetStretch(double stretch)
+    void SetStretch(double stretch) override
     {
         assert(stretch > 0.0);
         mStretch = stretch;
@@ -121,7 +121,7 @@ public:
      *
      * @return the intracellular calcium concentration
      */
-    double GetIntracellularCalciumConcentration()
+    double GetIntracellularCalciumConcentration() override
     {
         return mStateVariables[16];
     }

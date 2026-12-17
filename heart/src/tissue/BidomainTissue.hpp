@@ -100,13 +100,13 @@ public:
     /**
      * Destructor
      */
-    ~BidomainTissue();
+    ~BidomainTissue() override;
 
     /**
      * @return the extracellular conductivity tensor for the given element
      * @param elementIndex  index of the element of interest
      */
-     const c_matrix<double, SPACE_DIM, SPACE_DIM>& rGetExtracellularConductivityTensor(unsigned elementIndex);
+     const c_matrix<double, SPACE_DIM, SPACE_DIM>& rGetExtracellularConductivityTensor(unsigned elementIndex) override;
 };
 
 // Declare identifier for the serializer

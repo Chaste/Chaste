@@ -45,34 +45,34 @@ class Example2DNonlinearEllipticPde:public AbstractNonlinearEllipticPde<2>
 {
 public:
 
-    double ComputeLinearSourceTerm(const ChastePoint<2>& p)
+    double ComputeLinearSourceTerm(const ChastePoint<2>& p) override
     {
         double x = p[0];
         double y = p[1];
         return -( 4 + 8*x*x + 8*y*y );
     }
 
-    double ComputeNonlinearSourceTerm(const ChastePoint<2>& , double )
+    double ComputeNonlinearSourceTerm(const ChastePoint<2>& , double ) override
     {
         return 0.0;
     }
 
-    c_matrix<double, 2, 2> ComputeDiffusionTerm(const ChastePoint<2>& , double u)
+    c_matrix<double, 2, 2> ComputeDiffusionTerm(const ChastePoint<2>& , double u) override
     {
         return identity_matrix<double>(2)*u;
     }
 
-    c_matrix<double, 2, 2> ComputeDiffusionTermPrime(const ChastePoint<2>& , double )
+    c_matrix<double, 2, 2> ComputeDiffusionTermPrime(const ChastePoint<2>& , double ) override
     {
         return identity_matrix<double>(2);
     }
 
-    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& , double )
+    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& , double ) override
     {
         return 0.0;
     }
 
-    virtual ~Example2DNonlinearEllipticPde()
+    ~Example2DNonlinearEllipticPde() override
     {}
 };
 

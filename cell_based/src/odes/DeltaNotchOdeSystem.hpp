@@ -81,7 +81,7 @@ public:
     /**
      * Destructor.
      */
-    ~DeltaNotchOdeSystem();
+    ~DeltaNotchOdeSystem() override;
 
     /**
      * Compute the RHS of the  Collier et al. system of ODEs.
@@ -93,7 +93,7 @@ public:
      * @param rY value of the solution vector used to evaluate the RHS.
      * @param rDY filled in with the resulting derivatives (using  Collier et al. system of equations).
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 };
 
 // Declare identifier for the serializer

@@ -86,7 +86,7 @@ public:
      *
      * @param rPointToCheck Point to be checked to be contained in the ellipsoid.
      */
-    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const;
+    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const override;
 
     /** @return centre of the ellipsoid */
     const ChastePoint<SPACE_DIM>& rGetCentre() const;

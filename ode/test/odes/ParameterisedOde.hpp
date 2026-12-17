@@ -56,10 +56,10 @@ class ParameterisedOde : public AbstractOdeSystem
 public:
     ParameterisedOde();
 
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 
     std::vector<double> ComputeDerivedQuantities(double time,
-                                                 const std::vector<double>& rState);
+                                                 const std::vector<double>& rState) override;
 
     static bool fakeSecondParameter;
     static bool noParameterDefaults;

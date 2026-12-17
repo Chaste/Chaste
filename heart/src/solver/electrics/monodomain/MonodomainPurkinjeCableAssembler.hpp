@@ -81,7 +81,7 @@ private:
         ChastePoint<SPACE_DIM>& rX,
         c_vector<double,PROBLEM_DIM>& rU,
         c_matrix<double,PROBLEM_DIM, SPACE_DIM>& rGradU,
-        Element<1,SPACE_DIM>* pElement)
+        Element<1,SPACE_DIM>* pElement) override
     {
         c_matrix<double,PROBLEM_DIM*2, PROBLEM_DIM*2> ret = zero_matrix<double>(PROBLEM_DIM*2, PROBLEM_DIM*2);
         double capacitance = HeartConfig::Instance()->GetPurkinjeCapacitance();

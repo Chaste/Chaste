@@ -65,7 +65,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         ChastePoint<3> location = pNode->GetPoint();
 
@@ -94,7 +94,7 @@ public:
     {
     }
 
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode)
+    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<3>* pNode) override
     {
         ChastePoint<3> location = pNode->GetPoint();
 
@@ -109,7 +109,7 @@ public:
     }
 
     AbstractCardiacCell* CreatePurkinjeCellForTissueNode(Node<3>* pNode,
-                                                         AbstractCardiacCellInterface* pCardiacCell)
+                                                         AbstractCardiacCellInterface* pCardiacCell) override
     {
         ChastePoint<3> location = pNode->GetPoint();
 

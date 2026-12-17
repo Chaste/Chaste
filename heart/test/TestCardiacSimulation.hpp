@@ -61,7 +61,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 class TestCardiacSimulation : public CxxTest::TestSuite
 {
-    void setUp()
+    void setUp() override
     {
         HeartEventHandler::Reset();
     }

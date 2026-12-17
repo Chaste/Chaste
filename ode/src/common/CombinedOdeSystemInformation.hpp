@@ -95,7 +95,7 @@ protected:
      * We need to provide an Initialise method, but in this case all the work
      * is done by our constructor, so this method does nothing.
      */
-    void Initialise();
+    void Initialise() override;
 
 public:
 

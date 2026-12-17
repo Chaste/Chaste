@@ -114,7 +114,7 @@ public:
     /**
      * Destructor: free any memory we've used.
      */
-    virtual ~AbstractCvodeCellWithDataClamp();
+    ~AbstractCvodeCellWithDataClamp() override;
 
     /**
      * Provide experimental data. Must be called before #TurnOnDataClamp().

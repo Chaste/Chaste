@@ -43,27 +43,27 @@ class NonlinearEquation4Pde : public AbstractNonlinearEllipticPde<SPACE_DIM>
 {
 public:
 
-    double ComputeLinearSourceTerm(const ChastePoint<SPACE_DIM>& x)
+    double ComputeLinearSourceTerm(const ChastePoint<SPACE_DIM>& x) override
     {
         return (-(exp(-2*x[0])-4*x[0]*exp(-2*x[0])+2*pow(x[0],2.0)*exp(-2*x[0])));
     }
 
-    double ComputeNonlinearSourceTerm(const ChastePoint<SPACE_DIM>& , double )
+    double ComputeNonlinearSourceTerm(const ChastePoint<SPACE_DIM>& , double ) override
     {
         return 0.0;
     }
 
-    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& , double u)
+    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTerm(const ChastePoint<SPACE_DIM>& , double u) override
     {
         return identity_matrix<double>(SPACE_DIM) * u;
     }
 
-    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTermPrime(const ChastePoint<SPACE_DIM>& , double )
+    c_matrix<double, SPACE_DIM, SPACE_DIM> ComputeDiffusionTermPrime(const ChastePoint<SPACE_DIM>& , double ) override
     {
         return identity_matrix<double>(SPACE_DIM);
     }
 
-    double ComputeNonlinearSourceTermPrime(const ChastePoint<SPACE_DIM>& , double )
+    double ComputeNonlinearSourceTermPrime(const ChastePoint<SPACE_DIM>& , double ) override
     {
         return 0.0;//(-(-4*exp(-x[0])+4*u));
     }

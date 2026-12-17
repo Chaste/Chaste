@@ -154,7 +154,7 @@ public:
                         boost::shared_ptr<AbstractStimulusFunction> pIntracellularStimulus);
 
     /** Virtual destructor */
-    virtual ~AbstractCardiacCell();
+    ~AbstractCardiacCell() override;
 
     /**
      * Initialise the cell:
@@ -170,7 +170,7 @@ public:
      *
      * @param dt  the timestep
      */
-    void SetTimestep(double dt);
+    void SetTimestep(double dt) override;
 
     /**
      * Simulate this cell's behaviour between the time interval [tStart, tEnd],
@@ -179,7 +179,7 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    virtual void SolveAndUpdateState(double tStart, double tEnd);
+    void SolveAndUpdateState(double tStart, double tEnd) override;
 
     /**
      * Simulates this cell's behaviour between the time interval [tStart, tEnd],
@@ -190,7 +190,7 @@ public:
      * @param tSamp  sampling interval for returned results (defaults to #mDt)
      * @return solution object
      */
-    virtual OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0);
+    OdeSolution Compute(double tStart, double tEnd, double tSamp=0.0) override;
 
     /**
      * Simulates this cell's behaviour between the time interval [tStart, tEnd],
@@ -199,18 +199,18 @@ public:
      * @param tStart  beginning of the time interval to simulate
      * @param tEnd  end of the time interval to simulate
      */
-    virtual void ComputeExceptVoltage(double tStart, double tEnd);
+    void ComputeExceptVoltage(double tStart, double tEnd) override;
 
     /** Set the transmembrane potential
      * @param voltage  new value
      */
-    void SetVoltage(double voltage);
+    void SetVoltage(double voltage) override;
 
     /**
      * @return the current value of the transmembrane potential, as given
      * in our state variable vector.
      */
-    double GetVoltage();
+    double GetVoltage() override;
 
 
     /**
@@ -222,7 +222,7 @@ public:
      *
      * @return the number of state variables
      */
-    unsigned GetNumberOfStateVariables() const;
+    unsigned GetNumberOfStateVariables() const override;
 
     /**
      * This just returns the number of parameters in the cell model.
@@ -233,7 +233,7 @@ public:
      *
      * @return the number of parameters
      */
-    unsigned GetNumberOfParameters() const;
+    unsigned GetNumberOfParameters() const override;
 
     /**
      * This just returns the state variables in the cell model.
@@ -244,7 +244,7 @@ public:
      *
      * @return the state variables
      */
-    std::vector<double> GetStdVecStateVariables();
+    std::vector<double> GetStdVecStateVariables() override;
 
     /**
      * Just calls AbstractOdeSystem::rGetStateVariableNames().
@@ -255,7 +255,7 @@ public:
      *
      * @return the state variable names in the cell's ODE system.
      */
-    const std::vector<std::string>& rGetStateVariableNames() const;
+    const std::vector<std::string>& rGetStateVariableNames() const override;
 
 
     /**
@@ -267,7 +267,7 @@ public:
      *
      * @param rVariables  the state variables (to take a copy of).
      */
-    void SetStateVariables(const std::vector<double>& rVariables);
+    void SetStateVariables(const std::vector<double>& rVariables) override;
 
     /**
      * This just calls the method AbstractOdeSystem::SetStateVariable
@@ -279,7 +279,7 @@ public:
      * @param index index of the state variable to be set
      * @param newValue new value of the state variable
      */
-    void SetStateVariable(unsigned index, double newValue);
+    void SetStateVariable(unsigned index, double newValue) override;
 
     /**
      * This just calls the method AbstractOdeSystem::SetStateVariable
@@ -291,7 +291,7 @@ public:
      * @param rName name of the state variable to be set
      * @param newValue new value of the state variable
      */
-    void SetStateVariable(const std::string& rName, double newValue);
+    void SetStateVariable(const std::string& rName, double newValue) override;
 
     /**
      * This just calls the method AbstractOdeSystem::GetAnyVariable
@@ -304,7 +304,7 @@ public:
      * @param time the time at which you want it
      * @return value of the variable at that time
      */
-    double GetAnyVariable(const std::string& rName, double time=0.0);
+    double GetAnyVariable(const std::string& rName, double time=0.0) override;
 
     /**
      * This just calls AbstractOdeSystem::GetParameter
@@ -316,7 +316,7 @@ public:
      * @param rParameterName  the name of a parameter to get the value of,
      * @return  the parameter's value.
      */
-    double GetParameter(const std::string& rParameterName);
+    double GetParameter(const std::string& rParameterName) override;
 
     /**
      * This just calls AbstractOdeSystem::GetParameter
@@ -328,7 +328,7 @@ public:
      * @param parameterIndex  the index of a parameter to get the value of,
      * @return  the parameter's value.
      */
-    double GetParameter(unsigned parameterIndex);
+    double GetParameter(unsigned parameterIndex) override;
 
     /**
      * This just calls AbstractOdeSystem::SetParameter
@@ -340,7 +340,7 @@ public:
      * @param rParameterName  the parameter name to set the value of,
      * @param value  value to set it to.
      */
-    void SetParameter(const std::string& rParameterName, double value);
+    void SetParameter(const std::string& rParameterName, double value) override;
 
     ////////////////////////////////////////////////////////////////////////
     //  METHODS NEEDED BY FAST CARDIAC CELLS

@@ -139,33 +139,33 @@ public:
     /**
      * Destructor.
      */
-    ~VertexMeshReader()
+    ~VertexMeshReader() override
     {}
 
     /**
      * @return the number of elements in the mesh.
      */
-    unsigned GetNumElements() const;
+    unsigned GetNumElements() const override;
 
     /**
      * @return the number of nodes in the mesh.
      */
-    unsigned GetNumNodes() const;
+    unsigned GetNumNodes() const override;
 
     /**
      * @return the number of attributes in the mesh
      */
-    unsigned GetNumElementAttributes() const;
+    unsigned GetNumElementAttributes() const override;
 
     /**
      * @return the number of faces in the mesh (synonym of GetNumEdges()).
      */
-    unsigned GetNumFaces() const;
+    unsigned GetNumFaces() const override;
 
     /**
      * @return a vector of the nodes of each face in turn.
      */
-    ElementData GetNextFaceData();
+    ElementData GetNextFaceData() override;
 
     /** @return the number of edges in the mesh (synonym of GetNumFaces()) */
     unsigned GetNumEdges() const;
@@ -173,17 +173,17 @@ public:
     /**
      * Reset pointers to beginning.
      */
-    void Reset();
+    void Reset() override;
 
     /**
      * @return the coordinates of each node in turn.
      */
-    std::vector<double> GetNextNode();
+    std::vector<double> GetNextNode() override;
 
     /**
      * @return the nodes of each element (and any attribute information, if there is any) in turn.
      */
-    ElementData GetNextElementData();
+    ElementData GetNextElementData() override;
 
     /**
      * @return the nodes of each element (and any attribute information, if there is any) in turn, then its faces.

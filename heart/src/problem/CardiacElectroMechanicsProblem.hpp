@@ -227,7 +227,7 @@ public :
      *  using it will cause a seg fault. Hence the mpMechanicsMesh!=NULL
      *  it is true if Initialise has been called.
      */
-    virtual ~CardiacElectroMechanicsProblem();
+    ~CardiacElectroMechanicsProblem() override;
 
     /**
      *  Initialise the class. Initialises the MonodomainProblem
@@ -283,7 +283,7 @@ public :
      *  @param domainIndex Used to tailor modification to the domain. 0 = intracellular, 1 = extracellular, 2 = second intracellular (tridomain)
      *  @return Reference to a modified conductivity tensor.
      */
-    c_matrix<double,DIM,DIM>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,DIM,DIM>& rOriginalConductivity, unsigned domainIndex);
+    c_matrix<double,DIM,DIM>& rCalculateModifiedConductivityTensor(unsigned elementIndex, const c_matrix<double,DIM,DIM>& rOriginalConductivity, unsigned domainIndex) override;
 
 
     /**

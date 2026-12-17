@@ -72,7 +72,7 @@ public:
                 ChastePoint<SPACE_DIM> &rX,
                 c_vector<double,1> &rU,
                 c_matrix<double, 1, SPACE_DIM> &rGradU /* not used */,
-                Element<ELEMENT_DIM,SPACE_DIM>* pElement)
+                Element<ELEMENT_DIM,SPACE_DIM>* pElement) override
     {
         const c_matrix<double, SPACE_DIM, SPACE_DIM>& sigma_i = this->mpCardiacTissue->rGetIntracellularConductivityTensor(pElement->GetIndex());
 

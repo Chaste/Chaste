@@ -62,7 +62,7 @@ friend class TestImplicitCardiacMechanicsSolver;
 friend class TestExplicitCardiacMechanicsSolver;//for comparison test
 private:
     /** @return true if this solver is an implicit solver (overloaded pure method) */
-    bool IsImplicitSolver()
+    bool IsImplicitSolver() override
     {
         return true;
     }
@@ -86,7 +86,7 @@ private:
                                           bool assembleJacobian,
                                           double& rActiveTension,
                                           double& rDerivActiveTensionWrtLambda,
-                                          double& rDerivActiveTensionWrtDLambdaDt);
+                                          double& rDerivActiveTensionWrtDLambdaDt) override;
 
 public:
     /**
@@ -103,7 +103,7 @@ public:
     /**
      *  Destructor
      */
-    virtual ~ImplicitCardiacMechanicsSolver();
+    ~ImplicitCardiacMechanicsSolver() override;
 
     /**
      *  Solve for the deformation using quasi-static nonlinear elasticity.
@@ -116,7 +116,7 @@ public:
      *  @param nextTime the next time
      *  @param odeTimestep the ODE timestep
      */
-    void Solve(double time, double nextTime, double odeTimestep);
+    void Solve(double time, double nextTime, double odeTimestep) override;
 };
 
 #endif /*IMPLICITCARDIACMECHANICSSOLVER_HPP_*/

@@ -89,7 +89,7 @@ public:
     /**
      * Empty destructor.
      */
-    virtual ~AbstractVertexBasedDivisionRule();
+    ~AbstractVertexBasedDivisionRule() override;
 
     /**
      * Return the vector that will divide the two halves of the existing cell

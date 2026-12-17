@@ -93,7 +93,7 @@ public :
         mNice = true;
     }
 
-    void EvaluateYDerivatives(double time, N_Vector y, N_Vector ydot)
+    void EvaluateYDerivatives(double time, N_Vector y, N_Vector ydot) override
     {
         NV_Ith_S(ydot, 0) = NV_Ith_S(y, 1);
         NV_Ith_S(ydot, 1) = -NV_Ith_S(y, 0);
@@ -103,7 +103,7 @@ public :
         }
     }
 
-    double GetIIonic(const std::vector<double>* pStateVariables=NULL)
+    double GetIIonic(const std::vector<double>* pStateVariables=NULL) override
     {
         return 0.0;
     }

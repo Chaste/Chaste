@@ -69,7 +69,7 @@ public:
     /**
      * Write mesh data to files.
      */
-    void WriteFiles();
+    void WriteFiles() override;
 
     /**
      * Write elements as faces (used in the case ELEMENT_DIM== SPACE_DIM-1)
@@ -110,7 +110,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~TrianglesMeshWriter();
+    ~TrianglesMeshWriter() override;
 };
 
 #endif //_TRIANGLESMESHWRITER_HPP_

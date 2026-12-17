@@ -69,12 +69,12 @@ class TestCryptStatistics : public CxxTest::TestSuite
 {
 private:
 
-    void setUp()
+    void setUp() override
     {
         // Initialise singleton classes
         SimulationTime::Instance()->SetStartTime(0.0);
     }
-    void tearDown()
+    void tearDown() override
     {
         // Clear up singleton classes
         SimulationTime::Destroy();

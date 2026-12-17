@@ -96,7 +96,7 @@ protected:
      *
      * @param initialSolution an initial guess
      */
-    void InitialiseForSolve(Vec initialSolution);
+    void InitialiseForSolve(Vec initialSolution) override;
 
 
     /**
@@ -120,7 +120,7 @@ protected:
      *  model odes.
      *  @param existingSolution is the voltage to feed into the cell models
      */
-    void PrepareForSetupLinearSystem(Vec existingSolution);
+    void PrepareForSetupLinearSystem(Vec existingSolution) override;
 
     /**
      *  FinaliseAssembleSystem
@@ -130,7 +130,7 @@ protected:
      *  pinning nodes, using a null space, or using an "average phi_e = 0" row.
      *  @param existingSolution Solution at current time
      */
-    virtual void FinaliseLinearSystem(Vec existingSolution);
+    void FinaliseLinearSystem(Vec existingSolution) override;
 
 
     /**
@@ -159,7 +159,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractExtendedBidomainSolver();
+    ~AbstractExtendedBidomainSolver() override;
 
     /**
      *  Set the nodes at which phi_e (the extracellular potential) is fixed to

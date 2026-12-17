@@ -137,19 +137,19 @@ public:
                                           double                    pressure,
                                           c_matrix<double,DIM,DIM>& rT,
                                           FourthOrderTensor<DIM,DIM,DIM,DIM>&   rDTdE,
-                                          bool                      computeDTdE);
+                                          bool                      computeDTdE) override;
 
     /**
      * @return the pressure corresponding to E=0, ie C=identity.
      */
-    double GetZeroStrainPressure();
+    double GetZeroStrainPressure() override;
 
     /**
      * Scale the dimensional material parameters (ie the K's).
      *
      * @param scaleFactor
      */
-    void ScaleMaterialParameters(double scaleFactor);
+    void ScaleMaterialParameters(double scaleFactor) override;
 };
 
 #endif /*POLEZEROMATERIALLAW_HPP_*/

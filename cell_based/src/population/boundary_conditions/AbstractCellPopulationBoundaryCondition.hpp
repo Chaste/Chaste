@@ -81,7 +81,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractCellPopulationBoundaryCondition();
+    ~AbstractCellPopulationBoundaryCondition() override;
 
     /**
      * Impose the boundary condition on each node.

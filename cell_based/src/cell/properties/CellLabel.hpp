@@ -89,7 +89,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~CellLabel();
+    ~CellLabel() override;
 
     /**
      * @return #mColour.

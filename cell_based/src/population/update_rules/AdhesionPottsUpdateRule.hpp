@@ -93,7 +93,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AdhesionPottsUpdateRule();
+    ~AdhesionPottsUpdateRule() override;
 
     /**
      * Overridden EvaluateHamiltonianContribution() method
@@ -109,7 +109,7 @@ public:
      */
     double EvaluateHamiltonianContribution(unsigned currentNodeIndex,
                                            unsigned targetNodeIndex,
-                                           PottsBasedCellPopulation<DIM>& rCellPopulation);
+                                           PottsBasedCellPopulation<DIM>& rCellPopulation) override;
 
     /**
      * Method to calculate the specific interaction between 2 cells can be overridden in
@@ -161,7 +161,7 @@ public:
      *
      * @param rParamsFile the file stream to which the parameters are output
      */
-    void OutputUpdateRuleParameters(out_stream& rParamsFile);
+    void OutputUpdateRuleParameters(out_stream& rParamsFile) override;
 };
 
 #include "SerializationExportWrapper.hpp"

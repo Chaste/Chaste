@@ -88,7 +88,7 @@ private:
      *  @return either mpQuadraticMesh->GetNumVertices() for linear
      *  visualisation or mpQuadraticMesh->GetNumNodes() for quadratic visualisation
      */
-    unsigned GetNumNodes()
+    unsigned GetNumNodes() override
     {
         return mNumNodesToUse;
     }

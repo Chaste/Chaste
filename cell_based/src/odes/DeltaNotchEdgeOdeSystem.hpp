@@ -83,7 +83,7 @@ public:
     /**
      * Destructor.
      */
-    ~DeltaNotchEdgeOdeSystem();
+    ~DeltaNotchEdgeOdeSystem() override;
 
     /**
      * Notch in this edge is inhibited by Delta in neighbouring edge. Cytoplasmic Notch is trafficked into
@@ -92,7 +92,7 @@ public:
      * @param rY value of the solution vector used to evaluate the RHS.
      * @param rDY filled in with the resulting derivatives (using  Collier et al. system of equations).
      */
-    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY);
+    void EvaluateYDerivatives(double time, const std::vector<double>& rY, std::vector<double>& rDY) override;
 };
 
 // Declare identifier for the serializer

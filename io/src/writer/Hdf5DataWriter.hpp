@@ -167,7 +167,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~Hdf5DataWriter();
+    ~Hdf5DataWriter() override;
 
     /**
      * Define the fixed dimension, assuming complete data output (all the nodes).

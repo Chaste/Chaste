@@ -118,7 +118,7 @@ public:
     /**
      * Destructor.
      */
-    ~Cylindrical2dVertexMesh();
+    ~Cylindrical2dVertexMesh() override;
 
     /**
      * Overridden GetVectorFromAtoB() method.
@@ -130,7 +130,7 @@ public:
      *
      * @return the vector from location1 to location2
      */
-    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2);
+    c_vector<double, 2> GetVectorFromAtoB(const c_vector<double, 2>& rLocation1, const c_vector<double, 2>& rLocation2) override;
 
     /**
      * Overridden SetNode() method.
@@ -141,7 +141,7 @@ public:
      * @param nodeIndex is the index of the node to be moved
      * @param point is the new target location of the node
      */
-    void SetNode(unsigned nodeIndex, ChastePoint<2> point);
+    void SetNode(unsigned nodeIndex, ChastePoint<2> point) override;
 
     /**
      * Overridden GetWidth() method.
@@ -152,7 +152,7 @@ public:
      * @param rDimension a dimension (0 or 1)
      * @return The maximum distance between any nodes in this dimension.
      */
-    double GetWidth(const unsigned& rDimension) const;
+    double GetWidth(const unsigned& rDimension) const override;
 
     /**
      * Overridden AddNode() method.
@@ -178,7 +178,7 @@ public:
      * @param yScale is the scale in the y-direction (defaults to 1.0)
      * @param zScale is the scale in the z-direction (defaults to 1.0) note this has to be 1.0 as only a 2d Mesh
      */
-    void Scale(const double xScale=1.0, const double yScale=1.0,const double zScale=1.0);
+    void Scale(const double xScale=1.0, const double yScale=1.0,const double zScale=1.0) override;
 
     /**
      * Overridden GetMeshForVtk() method.
@@ -189,7 +189,7 @@ public:
      *
      * @return a non-periodic vertex mesh
      */
-     VertexMesh<2, 2>* GetMeshForVtk();
+     VertexMesh<2, 2>* GetMeshForVtk() override;
 };
 
 #include "SerializationExportWrapper.hpp"

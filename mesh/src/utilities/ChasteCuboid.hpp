@@ -85,7 +85,7 @@ public:
      *
      * @param rPointToCheck Point to be checked to be contained in the cuboid.
      */
-    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const;
+    bool DoesContain(const ChastePoint<SPACE_DIM>& rPointToCheck) const override;
 
     /** @return the upper vertex of the cuboid */
     const ChastePoint<SPACE_DIM>& rGetUpperCorner() const;

@@ -64,9 +64,9 @@ class ZeroStimulus : public AbstractStimulusFunction
 public:
     ZeroStimulus();
 
-    virtual ~ZeroStimulus();
+    ~ZeroStimulus() override;
 
-    double GetStimulus(double time);
+    double GetStimulus(double time) override;
 };
 
 #include "SerializationExportWrapper.hpp"

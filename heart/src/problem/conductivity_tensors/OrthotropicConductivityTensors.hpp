@@ -65,7 +65,7 @@ public:
      *  Computes the tensors based in all the info set
      *  @param pMesh a pointer to the mesh on which these tensors are to be used
      */
-    void Init(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM> *pMesh);
+    void Init(AbstractTetrahedralMesh<ELEMENT_DIM, SPACE_DIM> *pMesh) override;
 };
 
 #endif /*ORTHOTROPICCONDUCTIVITYTENSORS_HPP_*/

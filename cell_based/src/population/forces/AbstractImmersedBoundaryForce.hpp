@@ -111,7 +111,7 @@ public:
     /**
      * Destructor.
      */
-    virtual ~AbstractImmersedBoundaryForce();
+    ~AbstractImmersedBoundaryForce() override;
 
     /**
      * Calculates the force on each immersed boundary node. As this method is

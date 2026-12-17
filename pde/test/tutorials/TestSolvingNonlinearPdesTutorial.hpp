@@ -99,20 +99,20 @@ class MyNonlinearPde : public AbstractNonlinearEllipticPde<2>
 public:
 
     /* The first is the part of the source term that is independent of $u$. */
-    double ComputeLinearSourceTerm(const ChastePoint<2>& rX)
+    double ComputeLinearSourceTerm(const ChastePoint<2>& rX) override
     {
         return 1.0;
     }
 
     /* The second is the part of the source term that is dependent on $u$. */
-    double ComputeNonlinearSourceTerm(const ChastePoint<2>& rX, double u)
+    double ComputeNonlinearSourceTerm(const ChastePoint<2>& rX, double u) override
     {
         return 0.0;
     }
 
     /* The third is the diffusion tensor, which unlike in the linear case can be
      * dependent on $u$. The diffusion tensor should be symmetric and positive definite. */
-    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& rX, double u)
+    c_matrix<double,2,2> ComputeDiffusionTerm(const ChastePoint<2>& rX, double u) override
     {
         return identity_matrix<double>(2)*u;
     }
@@ -121,13 +121,13 @@ public:
      * so that the Jacobian matrix can be assembled. The derivative of the nonlinear source
      * term is
      */
-    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& , double )
+    double ComputeNonlinearSourceTermPrime(const ChastePoint<2>& , double ) override
     {
         return 0.0;
     }
 
     /* And the derivative of the diffusion tensor is just the identity matrix. */
-    c_matrix<double,2,2> ComputeDiffusionTermPrime(const ChastePoint<2>& rX, double u)
+    c_matrix<double,2,2> ComputeDiffusionTermPrime(const ChastePoint<2>& rX, double u) override
     {
         return identity_matrix<double>(2);
     }
