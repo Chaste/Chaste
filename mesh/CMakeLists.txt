@@ -47,13 +47,19 @@ if (${CMAKE_CXX_COMPILER_ID} STREQUAL "Cray")
     set(TETGEN_FLAGS "-Wno-error -O0")
     set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow")
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -O0")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow")
+    # The exact arithmetic geometric predicates in these files need every multiply and add to be
+    # rounded separately, in the order written. -ffp-contract=off stops them being fused into FMA
+    # instructions, which happens whenever FMA is available (e.g. -march=native, or a compiler
+    # defaulting to x86-64-v3 as on Ubuntu's amd64v3 variant) and can make Triangle loop forever
+    # (#698). -fno-fast-math stops any fast-math flags set for the whole build from reordering them.
+    set(PREDICATES_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
+    set(TETGEN_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
+    set(TRIANGLE_FLAGS "-Wno-error -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Clang" OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "AppleClang"  OR ${CMAKE_CXX_COMPILER_ID} STREQUAL "IntelLLVM")
-    set(PREDICATES_FLAGS "-Wno-error -O0")
-    set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -O0")
-    set(TRIANGLE_FLAGS "-Wno-error -Wno-unused-but-set-variable -Wno-strict-overflow")
+    # See the GNU case above. Clang fuses within expressions even at -O0, so -O0 alone is not enough
+    set(PREDICATES_FLAGS "-Wno-error -O0 -fno-fast-math -ffp-contract=off")
+    set(TETGEN_FLAGS "-Wno-error -Wno-unused-but-set-variable -O0 -fno-fast-math -ffp-contract=off")
+    set(TRIANGLE_FLAGS "-Wno-error -Wno-unused-but-set-variable -Wno-strict-overflow -fno-fast-math -ffp-contract=off")
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
     set(PREDICATES_FLAGS "-Wno-error -O0")
     set(TETGEN_FLAGS "-Wno-error -O0")
