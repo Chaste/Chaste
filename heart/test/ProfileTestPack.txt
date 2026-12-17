@@ -1,4 +1,5 @@
 convergence/TestConvergenceEfficiency.hpp
+ionicmodels/TestSteadyStateRunner.hpp
 monodomain/TestMonodomainSlabLong.hpp
 performance/Test1dBidomainProblemForEfficiency.hpp
 performance/Test3dBidomainProblemForEfficiency.hpp
