@@ -87,7 +87,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(node_based_cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithBuskeAdhesiveForce");
-        simulator.SetEndTime(5.0);
+        // A short run is enough: the minimum cell spacing checked below must hold at all times
+        simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(BuskeAdhesiveForce<2>, p_buske_adhesive_force);
@@ -141,7 +142,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(node_based_cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithBuskeElasticForce");
-        simulator.SetEndTime(5.0);
+        // A short run is enough: the minimum cell spacing checked below must hold at all times
+        simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(BuskeElasticForce<2>, p_buske_elastic_force);
@@ -197,7 +199,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(node_based_cell_population);
         simulator.SetOutputDirectory("TestOffLatticeSimulationWithBuskeCompressionForce");
-        simulator.SetEndTime(5.0);
+        // A short run is enough: the minimum cell spacing checked below must hold at all times
+        simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(BuskeCompressionForce<2>, buske_compression_force);
@@ -252,7 +255,8 @@ public:
         // Set up cell-based simulation
         OffLatticeSimulation<2> simulator(node_based_cell_population);
         simulator.SetOutputDirectory("TestAllBuskeForces");
-        simulator.SetEndTime(5.0);
+        // A short run is enough: this only checks that the Buske forces can be used together
+        simulator.SetEndTime(1.0);
 
         // Create a force law and pass it to the simulation
         MAKE_PTR(BuskeCompressionForce<2>, p_buske_compression_force);

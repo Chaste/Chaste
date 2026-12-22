@@ -73,7 +73,7 @@ public:
      * @param pNode  Pointer to node object.
      * @return An airway wall object parameterised for this airway
      */
-    virtual LaPradAirwayWall* CreateAirwayWallForElement(Element<1,3>* pElement);
+    [[nodiscard]] virtual LaPradAirwayWall* CreateAirwayWallForElement(Element<1, 3>* pElement);
 
     /**
      * @param generation The airway generation number to get the parameter for

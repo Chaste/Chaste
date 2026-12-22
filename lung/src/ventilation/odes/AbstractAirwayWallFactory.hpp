@@ -61,9 +61,9 @@ public:
      *
      * @param pNode  Pointer to node object.
      */
-    virtual AbstractAirwayWall* CreateAirwayWallForElement(Element<1,3>* pElement) = 0;
+    [[nodiscard]] virtual AbstractAirwayWall* CreateAirwayWallForElement(Element<1, 3>* pElement) = 0;
 
-   /**
+    /**
      * @return  The number of airways
      */
     virtual unsigned GetNumberOfAirways()

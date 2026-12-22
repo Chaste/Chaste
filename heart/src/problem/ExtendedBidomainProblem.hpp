@@ -126,7 +126,7 @@ class ExtendedBidomainProblem : public AbstractCardiacProblem<DIM,DIM, 3>
             archive & conductivity;
         }
 
-        bool has_solution = (this->mSolution != NULL);
+        bool has_solution = (this->mSolution != nullptr);
         archive & has_solution;
         if (has_solution)
         {
@@ -345,10 +345,10 @@ protected:
     AbstractExtendedBidomainSolver<DIM,DIM>* mpSolver;
 
     /** @return a newly created bidomain PDE object */
-    virtual AbstractCardiacTissue<DIM> *CreateCardiacTissue();
+    [[nodiscard]] virtual AbstractCardiacTissue<DIM>* CreateCardiacTissue();
 
     /** @return a newly created suitable bidomain solver */
-    virtual AbstractDynamicLinearPdeSolver<DIM,DIM,3>* CreateSolver();
+    [[nodiscard]] virtual AbstractDynamicLinearPdeSolver<DIM, DIM, 3>* CreateSolver();
 
 public:
     /**

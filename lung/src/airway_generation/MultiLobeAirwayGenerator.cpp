@@ -34,6 +34,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 
+#include <algorithm>
+
 #include <map>
 
 #include "MultiLobeAirwayGenerator.hpp"
@@ -61,7 +63,7 @@ MultiLobeAirwayGenerator::MultiLobeAirwayGenerator(TetrahedralMesh<1,3>& rAirway
 MultiLobeAirwayGenerator::~MultiLobeAirwayGenerator()
 {
     // Deallocate the individual airway generators
-    typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
+    using pair_type = std::pair<AirwayGenerator*, LungLocation>;
     for (std::vector<pair_type>::iterator generators_iter = mLobeGenerators.begin();
          generators_iter != mLobeGenerators.end();
          ++generators_iter)
@@ -94,25 +96,15 @@ void MultiLobeAirwayGenerator::AddLobe(vtkSmartPointer<vtkPolyData> pLobeSurface
 
 unsigned MultiLobeAirwayGenerator::GetNumLobes(LungLocation lungLocation)
 {
-    unsigned lobe_count = 0u;
-
-    typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
-    for (std::vector<pair_type>::iterator generators_iter = mLobeGenerators.begin();
-         generators_iter != mLobeGenerators.end();
-         ++generators_iter)
-    {
-        if (generators_iter->second == lungLocation)
-        {
-            lobe_count++;
-        }
-    }
-
-    return lobe_count;
+    using pair_type = std::pair<AirwayGenerator*, LungLocation>;
+    return static_cast<unsigned>(std::count_if(mLobeGenerators.begin(), mLobeGenerators.end(),
+                                               [lungLocation](const pair_type& rGenerator)
+                                               { return rGenerator.second == lungLocation; }));
 }
 
 void MultiLobeAirwayGenerator::AssignGrowthApices()
 {
-    typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
+    using pair_type = std::pair<AirwayGenerator*, LungLocation>;
 
     // Create the initial growth apices for each major airways end point
     for (TetrahedralMesh<1,3>::NodeIterator iter = mAirwaysMesh.GetNodeIteratorBegin();
@@ -199,7 +191,7 @@ void MultiLobeAirwayGenerator::DistributePoints()
         lung_volumes[LEFT] = 0.0;
         lung_volumes[RIGHT] = 0.0;
 
-        typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
+        using pair_type = std::pair<AirwayGenerator*, LungLocation>;
         for (std::vector<pair_type>::iterator generators_iter = mLobeGenerators.begin();
              generators_iter != mLobeGenerators.end();
              ++generators_iter)
@@ -218,7 +210,7 @@ void MultiLobeAirwayGenerator::DistributePoints()
     }
     else if (mNumberOfPointsPerLung == 0u && mPointVolume > 0.0)
     {
-        typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
+        using pair_type = std::pair<AirwayGenerator*, LungLocation>;
         for (std::vector<pair_type>::iterator generators_iter = mLobeGenerators.begin();
              generators_iter != mLobeGenerators.end();
              ++generators_iter)
@@ -318,7 +310,7 @@ void MultiLobeAirwayGenerator::Generate(std::string rOutputDirectory, std::strin
     append_filter->AddInputData(major_airways_reader->GetOutput());
 
     // Loop over generators, generate and merge the results
-    typedef std::pair<AirwayGenerator*, LungLocation> pair_type;
+    using pair_type = std::pair<AirwayGenerator*, LungLocation>;
     for (std::vector<pair_type>::iterator generators_iter = mLobeGenerators.begin();
          generators_iter != mLobeGenerators.end();
          ++generators_iter)

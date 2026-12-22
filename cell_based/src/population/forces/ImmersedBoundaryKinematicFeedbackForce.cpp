@@ -82,8 +82,7 @@ void ImmersedBoundaryKinematicFeedbackForce<DIM>::AddImmersedBoundaryForceContri
     {
         if (condition_satisfied(pair))
         {
-            Node<DIM>* p_node_a = pair.first;
-            Node<DIM>* p_node_b = pair.second;
+            auto [p_node_a, p_node_b] = pair;
 
             // Get the current and previous displacement between nodes
             auto previous_disp = rCellPopulation.rGetMesh().GetVectorFromAtoB(mPreviousLocations[p_node_a->GetIndex()],

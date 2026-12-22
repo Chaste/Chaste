@@ -52,7 +52,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         struct type_caster<boost::numeric::ublas::c_vector<T, N> >                                \
         {                                                                                         \
         public:                                                                                   \
-            typedef boost::numeric::ublas::c_vector<T, N> c_vector_##T##_##N##_t;                 \
+            using c_vector_##T##_##N##_t = boost::numeric::ublas::c_vector<T, N>;                 \
             PYBIND11_TYPE_CASTER(c_vector_##T##_##N##_t, const_name("c_vector_" #T "_" #N "_t")); \
             bool load(handle src, bool convert)                                                   \
             {                                                                                     \

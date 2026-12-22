@@ -36,6 +36,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef ABSTRACTNONLINEARELASTICITYSOLVER_HPP_
 #define ABSTRACTNONLINEARELASTICITYSOLVER_HPP_
 
+#include <algorithm>
 #include <vector>
 #include <cmath>
 #include "AbstractContinuumMechanicsSolver.hpp"
@@ -1766,10 +1767,7 @@ double AbstractNonlinearElasticitySolver<DIM>::TakeNewtonStep()
 
         double ksp_rel_tol = 1e-6;
         double absolute_tol = ksp_rel_tol * initial_resid_norm;
-        if (absolute_tol < 1e-12)
-        {
-            absolute_tol = 1e-12;
-        }
+        absolute_tol = std::max(absolute_tol, 1e-12);
         KSPSetTolerances(solver, 1e-16, absolute_tol, PETSC_DEFAULT, 1000 /* max iters */); // Note: some machines - max iters seems to be 1000 whatever we give here
     }
     else
@@ -2052,14 +2050,7 @@ void AbstractNonlinearElasticitySolver<DIM>::SolveNonSnes(double tol)
         tol = NEWTON_REL_TOL*norm_resid;
 
         // LCOV_EXCL_START // not going to have tests in cts for everything
-        if (tol > MAX_NEWTON_ABS_TOL)
-        {
-            tol = MAX_NEWTON_ABS_TOL;
-        }
-        if (tol < MIN_NEWTON_ABS_TOL)
-        {
-            tol = MIN_NEWTON_ABS_TOL;
-        }
+        tol = std::clamp(tol, MIN_NEWTON_ABS_TOL, MAX_NEWTON_ABS_TOL);
         // LCOV_EXCL_STOP
     }
 

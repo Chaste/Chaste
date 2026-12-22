@@ -36,6 +36,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "AirwayTreeWalker.hpp"
 
+#include <algorithm>
+
 AirwayTreeWalker::AirwayTreeWalker(AbstractTetrahedralMesh<1,3>& rAirwaysMesh,
                                     unsigned rootIndex=0u) :
                                     mMesh(rAirwaysMesh),
@@ -250,16 +252,11 @@ void AirwayTreeWalker::CalculateElementProperties(Element<1,3>* pElement)
     else //if (GetNumberOfChildElements(pElement) > 1u)
     {
         {
-            unsigned new_horsfield_order = 0;
-            for (unsigned i = 0; i < child_eles.size(); ++i)
-            {
-                if (mElementHorsfieldOrder[child_eles[i]->GetIndex()] > new_horsfield_order)
-                {
-                    new_horsfield_order = mElementHorsfieldOrder[child_eles[i]->GetIndex()];
-                }
-            }
-            new_horsfield_order++;
-            mElementHorsfieldOrder[pElement->GetIndex()] = new_horsfield_order;
+            // One more than the highest Horsfield order among the children
+            auto p_highest_child = std::max_element(child_eles.begin(), child_eles.end(),
+                                                    [this](Element<1, 3>* pA, Element<1, 3>* pB)
+                                                    { return mElementHorsfieldOrder[pA->GetIndex()] < mElementHorsfieldOrder[pB->GetIndex()]; });
+            mElementHorsfieldOrder[pElement->GetIndex()] = mElementHorsfieldOrder[(*p_highest_child)->GetIndex()] + 1;
         }
 
         {

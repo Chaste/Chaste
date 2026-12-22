@@ -74,7 +74,7 @@ void NormallyDistributedTargetAreaModifier<DIM>::UpdateTargetAreaOfCell(CellPtr 
     double growth_duration = mGrowthDuration;
     if (growth_duration == DOUBLE_UNSET)
     {
-        if (dynamic_cast<AbstractPhaseBasedCellCycleModel*>(pCell->GetCellCycleModel()) == NULL)
+        if (dynamic_cast<AbstractPhaseBasedCellCycleModel*>(pCell->GetCellCycleModel()) == nullptr)
         {
             EXCEPTION("If SetGrowthDuration() has not been called, a subclass of AbstractPhaseBasedCellCycleModel must be used");
         }
@@ -102,10 +102,7 @@ void NormallyDistributedTargetAreaModifier<DIM>::UpdateTargetAreaOfCell(CellPtr 
         double time_spent_apoptotic = SimulationTime::Instance()->GetTime() - pCell->GetStartOfApoptosisTime();
 
         cell_target_area *= 1.0 - 0.5/(pCell->GetApoptosisTime())*time_spent_apoptotic;
-        if (cell_target_area < 0)
-        {
-            cell_target_area = 0;
-        }
+        cell_target_area = std::max(cell_target_area, 0.0);
     }
     else
     {

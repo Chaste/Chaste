@@ -162,9 +162,9 @@ public:
      * @param intracellularStimulus is computed in CreateCardiacCellForTissueNode determined by the list of stimulation regions
      * @param nodeIndex is the global index within the mesh
      */
-    AbstractCardiacCellInterface* CreateCellWithIntracellularStimulus(
-            boost::shared_ptr<AbstractStimulusFunction> intracellularStimulus,
-            unsigned nodeIndex);
+    [[nodiscard]] AbstractCardiacCellInterface* CreateCellWithIntracellularStimulus(
+        boost::shared_ptr<AbstractStimulusFunction> intracellularStimulus,
+        unsigned nodeIndex);
 
     /**
      * @return a newly created correct stimulated tissue cell for a given region in the mesh
@@ -173,7 +173,7 @@ public:
      * determined in the CreateCellWithIntracellularStimulus method
      * @param pNode pointer to the node.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode);
+    [[nodiscard]] AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode);
 
     /**
      * Helper method to calculate and fill in the heterogeneities areas (mCellHeterogeneityAreas)

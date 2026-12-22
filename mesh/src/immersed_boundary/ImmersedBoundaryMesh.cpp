@@ -490,17 +490,8 @@ ChasteCuboid<SPACE_DIM> ImmersedBoundaryMesh<ELEMENT_DIM, SPACE_DIM>::CalculateB
     {
         c_vector<double, SPACE_DIM> vec_to_node = this->GetVectorFromAtoB(ref_point, p_elem->GetNode(node_idx)->rGetLocation());
 
-        for (unsigned dim = 0; dim < SPACE_DIM; dim++)
-        {
-            if (vec_to_node[dim] < bottom_left[dim])
-            {
-                bottom_left[dim] = vec_to_node[dim];
-            }
-            else if (vec_to_node[dim] > top_right[dim])
-            {
-                top_right[dim] = vec_to_node[dim];
-            }
-        }
+        bottom_left = ElementwiseMin(bottom_left, vec_to_node);
+        top_right = ElementwiseMax(top_right, vec_to_node);
     }
 
     // Create Chaste points, rescaled by the location of node zero
@@ -2209,11 +2200,8 @@ void ImmersedBoundaryMesh<ELEMENT_DIM, SPACE_DIM>::UpdateNodeLocationsVoronoiDia
             }
 
             // Next add the additional points
-            for (const auto& pair : halo_ids_and_locations)
+            for (const auto& [node_idx, location] : halo_ids_and_locations)
             {
-                const unsigned node_idx = pair.first;
-                c_vector<double, SPACE_DIM> location = pair.second;
-
                 const int x_coord = ScaleUpToVoronoiCoordinate(location[0]);
                 const int y_coord = ScaleUpToVoronoiCoordinate(location[1]);
 

@@ -38,9 +38,10 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "AbstractCellPopulation.hpp"
 #include "AbstractPhaseBasedCellCycleModel.hpp"
-#include "SmartPointers.hpp"
-#include "CellAncestor.hpp"
 #include "ApoptoticCellProperty.hpp"
+#include "CellAncestor.hpp"
+#include "SmartPointers.hpp"
+#include "UblasCustomFunctions.hpp"
 
 // Cell writers
 #include "BoundaryNodeWriter.hpp"
@@ -259,11 +260,8 @@ std::vector<unsigned> AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::GetCellPro
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 std::vector<unsigned> AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::GetCellCyclePhaseCount()
 {
+    // Note that std::vector value-initialises its elements, so these counts start at zero
     std::vector<unsigned> cell_cycle_phase_count(5);
-    for (unsigned i=0; i<5; i++)
-    {
-        cell_cycle_phase_count[i] = 0;
-    }
 
     /*
      * Note that in parallel with a poor partition a process could end up with zero cells
@@ -475,13 +473,13 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::UpdateCellProcessLocation()
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::CloseRoundRobinWritersFiles()
 {
-    typedef AbstractCellWriter<ELEMENT_DIM, SPACE_DIM> cell_writer_t;
+    using cell_writer_t = AbstractCellWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<cell_writer_t> p_cell_writer : mCellWriters)
     {
         p_cell_writer->CloseFile();
     }
 
-    typedef AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM> pop_writer_t;
+    using pop_writer_t = AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<pop_writer_t> p_pop_writer : mCellPopulationWriters)
     {
         p_pop_writer->CloseFile();
@@ -491,13 +489,13 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::CloseRoundRobinWritersFiles
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::CloseWritersFiles()
 {
-    typedef AbstractCellWriter<ELEMENT_DIM, SPACE_DIM> cell_writer_t;
+    using cell_writer_t = AbstractCellWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<cell_writer_t> p_cell_writer : mCellWriters)
     {
         p_cell_writer->CloseFile();
     }
 
-    typedef AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM> pop_writer_t;
+    using pop_writer_t = AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<pop_writer_t> p_pop_writer : mCellPopulationWriters)
     {
         p_pop_writer->CloseFile();
@@ -537,14 +535,14 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenWritersFiles(OutputFile
     }
 
     // Open output files for any cell writers
-    typedef AbstractCellWriter<ELEMENT_DIM, SPACE_DIM> cell_writer_t;
+    using cell_writer_t = AbstractCellWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<cell_writer_t> p_cell_writer : mCellWriters)
     {
         p_cell_writer->OpenOutputFile(rOutputFileHandler);
     }
 
     // Open output files and write headers for any population writers
-    typedef AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM> pop_writer_t;
+    using pop_writer_t = AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<pop_writer_t> p_pop_writer : mCellPopulationWriters)
     {
         p_pop_writer->OpenOutputFile(rOutputFileHandler);
@@ -552,7 +550,7 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenWritersFiles(OutputFile
     }
 
     // Open output files and write headers for any population count writers
-    typedef AbstractCellPopulationCountWriter<ELEMENT_DIM, SPACE_DIM> count_writer_t;
+    using count_writer_t = AbstractCellPopulationCountWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<count_writer_t> p_count_writer : mCellPopulationCountWriters)
     {
         p_count_writer->OpenOutputFile(rOutputFileHandler);
@@ -560,7 +558,7 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenWritersFiles(OutputFile
     }
 
     // Open output files and write headers for any population event writers
-    typedef AbstractCellPopulationEventWriter<ELEMENT_DIM, SPACE_DIM> event_writer_t;
+    using event_writer_t = AbstractCellPopulationEventWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<event_writer_t> p_event_writer : mCellPopulationEventWriters)
     {
         p_event_writer->OpenOutputFile(rOutputFileHandler);
@@ -571,8 +569,8 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenWritersFiles(OutputFile
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenRoundRobinWritersFilesForAppend(OutputFileHandler& rOutputFileHandler)
 {
-    typedef AbstractCellWriter<ELEMENT_DIM, SPACE_DIM> cell_writer_t;
-    typedef AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM> pop_writer_t;
+    using cell_writer_t = AbstractCellWriter<ELEMENT_DIM, SPACE_DIM>;
+    using pop_writer_t = AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>;
     for (boost::shared_ptr<cell_writer_t> p_cell_writer : mCellWriters)
     {
         p_cell_writer->OpenOutputFileForAppend(rOutputFileHandler);
@@ -586,8 +584,8 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::OpenRoundRobinWritersFilesF
 template<unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::WriteResultsToFiles(const std::string& rDirectory)
 {
-    typedef AbstractCellWriter<ELEMENT_DIM, SPACE_DIM> cell_writer_t;
-    typedef AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM> pop_writer_t;
+    using cell_writer_t = AbstractCellWriter<ELEMENT_DIM, SPACE_DIM>;
+    using pop_writer_t = AbstractCellPopulationWriter<ELEMENT_DIM, SPACE_DIM>;
     OutputFileHandler output_file_handler(rDirectory, false);
 
     if (!(mCellWriters.empty() && mCellPopulationWriters.empty() && mCellPopulationCountWriters.empty()))
@@ -638,7 +636,7 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::WriteResultsToFiles(const s
         PetscTools::EndRoundRobin();
 
         // Outside the round robin, deal with population count writers
-        typedef AbstractCellPopulationCountWriter<ELEMENT_DIM, SPACE_DIM> count_writer_t;
+        using count_writer_t = AbstractCellPopulationCountWriter<ELEMENT_DIM, SPACE_DIM>;
 
         if (PetscTools::AmMaster())
         {
@@ -668,7 +666,7 @@ void AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::WriteResultsToFiles(const s
 
 
         // Outside the round robin, deal with population event writers
-        typedef AbstractCellPopulationEventWriter<ELEMENT_DIM, SPACE_DIM> event_writer_t;
+        using event_writer_t = AbstractCellPopulationEventWriter<ELEMENT_DIM, SPACE_DIM>;
 
         if (PetscTools::AmMaster())
         {
@@ -911,13 +909,7 @@ c_vector<double,SPACE_DIM> AbstractCellPopulation<ELEMENT_DIM, SPACE_DIM>::GetSi
         c_vector<double,SPACE_DIM> displacement;
         displacement = centre - cell_location;
 
-        for (unsigned i=0; i<SPACE_DIM; i++)
-        {
-            if (displacement[i] > max_distance_from_centre[i])
-            {
-                max_distance_from_centre[i] = displacement[i];
-            }
-        }
+        max_distance_from_centre = ElementwiseMax(max_distance_from_centre, displacement);
     }
 
     return max_distance_from_centre;

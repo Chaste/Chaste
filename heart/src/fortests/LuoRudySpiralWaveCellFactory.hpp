@@ -87,7 +87,7 @@ public:
      * @param pNode  the pointer to Node object we would like an action potential model for
      * @return a cardiac cell for this node
      */
-    AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
+    [[nodiscard]] AbstractCardiacCell* CreateCardiacCellForTissueNode(Node<2>* pNode)
     {
         double x = pNode->rGetLocation()[0];
         double y = pNode->rGetLocation()[1];

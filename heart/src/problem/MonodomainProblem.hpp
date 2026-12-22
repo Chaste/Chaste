@@ -75,10 +75,10 @@ protected:
 
 public:
     /** @return Created monodomain tissue. */
-    AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue();
+    [[nodiscard]] AbstractCardiacTissue<ELEMENT_DIM, SPACE_DIM>* CreateCardiacTissue();
 
     /** @return Created suitable solver for monodomain problems. */
-    AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 1>* CreateSolver();
+    [[nodiscard]] AbstractDynamicLinearPdeSolver<ELEMENT_DIM, SPACE_DIM, 1>* CreateSolver();
 
     /**
      * Constructor

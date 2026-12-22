@@ -349,17 +349,10 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ConstructFromMeshReader
             ElementData face_data = rMeshReader.GetNextFaceData();
             std::vector<unsigned> node_indices = face_data.NodeIndices;
 
-            bool own = false;
-
-            for (unsigned node_index=0; node_index<node_indices.size(); node_index++)
-            {
-                // if I own this node
-                if (mNodesMapping.find(node_indices[node_index]) != mNodesMapping.end())
-                {
-                    own = true;
-                    break;
-                }
-            }
+            // Whether I own any node of this face
+            bool own = std::any_of(node_indices.begin(), node_indices.end(),
+                                   [this](unsigned nodeIndex)
+                                   { return mNodesMapping.find(nodeIndex) != mNodesMapping.end(); });
 
             if (!own)
             {
@@ -1422,7 +1415,7 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ParMetisLibraryNodeAndE
                 my_adjncy.push_back(cols[i]);
             }
         }
-        MatRestoreRow(element_element_matrix, el_index, &ncols, &cols, NULL);
+        MatRestoreRow(element_element_matrix, el_index, &ncols, &cols, nullptr);
         // Mark where next local element starts
         my_xadj.push_back(my_adjncy.size());
     }
@@ -1473,8 +1466,8 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ParMetisLibraryNodeAndE
 //    int n_dimensions = ELEMENT_DIM;
 //    float node_coordinates[num_local_elements*SPACE_DIM];
 //
-//    ParMETIS_V3_PartGeomKway(element_distribution, xadj, adjncy, NULL, NULL, &weight_flag, &numflag,
-//                             &n_dimensions, node_coordinates, &n_constraints, &n_subdomains, NULL, NULL,
+//    ParMETIS_V3_PartGeomKway(element_distribution, xadj, adjncy, nullptr, nullptr, &weight_flag, &numflag,
+//                             &n_dimensions, node_coordinates, &n_constraints, &n_subdomains, nullptr, nullptr,
 //                             options, &edgecut, local_partition, &communicator);
 
     Timer::Reset();
@@ -1493,10 +1486,9 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ParMetisLibraryNodeAndE
         mpi_idx_t = MPI_INT;
     }
     boost::scoped_array<int> int_element_distribution(new int[num_procs+1]);
-    for (unsigned i=0; i<num_procs+1; ++i)
-    {
-        int_element_distribution[i] = element_distribution[i];
-    }
+    // idx_t may be 64 bit, but MPI needs int displacements
+    std::copy(element_distribution.get(), element_distribution.get() + num_procs + 1,
+              int_element_distribution.get());
     MPI_Allgatherv(local_partition.get(), num_local_elements, mpi_idx_t,
                    global_element_partition.get(), element_counts.get(), int_element_distribution.get(), mpi_idx_t, PETSC_COMM_WORLD);
 
@@ -1513,8 +1505,8 @@ void DistributedTetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ParMetisLibraryNodeAndE
     rMeshReader.Reset();
 #ifdef CHASTE_HOMEMADE_MESH_TO_DUAL
     // These are contained in std::vectors that are automatically freed
-    xadj = NULL;
-    adjncy = NULL;
+    xadj = nullptr;
+    adjncy = nullptr;
 #endif
     free(xadj);
     free(adjncy);

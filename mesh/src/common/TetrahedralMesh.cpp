@@ -33,6 +33,8 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <numeric>
+
 #include "TetrahedralMesh.hpp"
 
 #include <cassert>
@@ -210,11 +212,7 @@ void TetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ReadNodesPerProcessorFile(const st
         EXCEPTION("Unable to read nodes per processor file " + rNodesPerProcessorFile);
     }
 
-    unsigned sum = 0;
-    for (unsigned i = 0; i < nodes_per_processor_vec.size(); i++)
-    {
-        sum += nodes_per_processor_vec[i];
-    }
+    unsigned sum = std::accumulate(nodes_per_processor_vec.begin(), nodes_per_processor_vec.end(), 0u);
 
     if (sum != this->GetNumNodes())
     {
@@ -908,7 +906,7 @@ void TetrahedralMesh<ELEMENT_DIM, SPACE_DIM>::ImportFromMesher(MESHER_IO& mesher
     for (unsigned boundary_element_index = 0; boundary_element_index < numberOfFaces; boundary_element_index++)
     {
         /*
-         * Tetgen produces only boundary faces (set edgeMarkerList to NULL).
+         * Tetgen produces only boundary faces (set edgeMarkerList to nullptr).
          * Triangle marks which edges are on the boundary.
          */
         if (edgeMarkerList == nullptr || edgeMarkerList[boundary_element_index] == 1)

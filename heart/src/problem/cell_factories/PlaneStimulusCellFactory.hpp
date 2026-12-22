@@ -70,7 +70,7 @@ public:
      * @param pNode  Pointer to the node.
      * @return  A cardiac cell which corresponds to this node.
      */
-    AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode)
+    [[nodiscard]] AbstractCardiacCellInterface* CreateCardiacCellForTissueNode(Node<SPACE_DIM>* pNode)
     {
         double x = pNode->GetPoint()[0];
 

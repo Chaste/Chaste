@@ -33,7 +33,11 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
+#include <algorithm>
+
 #include "VertexMesh.hpp"
+
+#include <algorithm>
 #include "MutableMesh.hpp"
 #include "RandomNumberGenerator.hpp"
 #include "UblasCustomFunctions.hpp"
@@ -787,10 +791,7 @@ unsigned VertexMesh<ELEMENT_DIM, SPACE_DIM>::GetRosetteRankOfElement(unsigned in
     {
         unsigned num_elems_this_node = p_element->GetNode(node_idx)->rGetContainingElementIndices().size();
 
-        if (num_elems_this_node > rosette_rank)
-        {
-            rosette_rank = num_elems_this_node;
-        }
+        rosette_rank = std::max(rosette_rank, num_elems_this_node);
     }
 
     // Return the rosette rank
@@ -1045,19 +1046,12 @@ VertexMesh<ELEMENT_DIM, SPACE_DIM>* VertexMesh<ELEMENT_DIM, SPACE_DIM>::GetMeshF
 template <unsigned ELEMENT_DIM, unsigned SPACE_DIM>
 bool VertexMesh<ELEMENT_DIM, SPACE_DIM>::IsNearExistingNodes(c_vector<double,SPACE_DIM> newNodeLocation, std::vector<Node<SPACE_DIM> *> nodesToCheck, double minClearance)
 {
-    bool node_near = false;
-
-    for (unsigned i=0; i<nodesToCheck.size(); i++)
-    {
-        double distance = norm_2(mpDelaunayMesh->GetVectorFromAtoB(nodesToCheck[i]->rGetLocation(), newNodeLocation));
-        if (distance < minClearance)
-        {
-            node_near = true;
-            break;
-        }
-    }
-
-    return node_near;
+    return std::any_of(nodesToCheck.begin(), nodesToCheck.end(),
+                       [&](const Node<SPACE_DIM>* pNode)
+                       {
+                           return norm_2(mpDelaunayMesh->GetVectorFromAtoB(pNode->rGetLocation(),
+                                                                          newNodeLocation)) < minClearance;
+                       });
 }
 
 /// \cond Get Doxygen to ignore, since it's confused by these templates
@@ -1189,7 +1183,7 @@ void VertexMesh<3, 3>::ConstructFromMeshReader(AbstractMeshReader<3, 3>& rMeshRe
     for (unsigned elem_index = 0; elem_index < num_elements; elem_index++)
     {
         ///\todo Horrible hack! (#1076/#1377)
-        typedef VertexMeshReader<3, 3> VERTEX_MESH_READER;
+        using VERTEX_MESH_READER = VertexMeshReader<3, 3>;
         assert(dynamic_cast<VERTEX_MESH_READER*>(&rMeshReader) != nullptr);
 
         // Get the data for this element
@@ -1236,18 +1230,11 @@ void VertexMesh<3, 3>::ConstructFromMeshReader(AbstractMeshReader<3, 3>& rMeshRe
             else
             {
                 // ... otherwise use the member of mFaces with this index
-                bool face_added = false;
-                for (unsigned k = 0; k < mFaces.size(); k++)
-                {
-                    if (mFaces[k]->GetIndex() == face_index)
-                    {
-                        faces.push_back(mFaces[k]);
-                        face_added = true;
-                        break;
-                    }
-                }
-                UNUSED_OPT(face_added);
-                assert(face_added == true);
+                auto face_iter = std::find_if(mFaces.begin(), mFaces.end(),
+                                              [face_index](const VertexElement<2, 3>* pFace)
+                                              { return pFace->GetIndex() == face_index; });
+                assert(face_iter != mFaces.end());
+                faces.push_back(*face_iter);
             }
         }
 
