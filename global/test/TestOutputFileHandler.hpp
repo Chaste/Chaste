@@ -56,10 +56,8 @@ class TestOutputFileHandler : public CxxTest::TestSuite
 private:
     void AssertPermissions(const fs::path& rPath, fs::perms expectedPermissions)
     {
-#ifndef _MSC_VER
         TS_ASSERT_EQUALS(static_cast<unsigned>(fs::status(rPath).permissions() & fs::perms::all),
                          static_cast<unsigned>(expectedPermissions));
-#endif
     }
 
 public:

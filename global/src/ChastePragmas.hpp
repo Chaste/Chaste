@@ -43,7 +43,7 @@ OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // See https://github.com/Chaste/Chaste/issues/293
 // LLVM compilers warn about various deprecated declarations
-#if (defined(Chaste_COMPILER_IS_Clang) || defined(Chaste_COMPILER_IS_IntelLLVM)) && BOOST_VERSION < 108600
+#if (defined(Chaste_COMPILER_IS_Clang) || defined(Chaste_COMPILER_IS_AppleClang) || defined(Chaste_COMPILER_IS_IntelLLVM) || defined(Chaste_COMPILER_IS_CrayClang)) && BOOST_VERSION < 108600
 #define CHASTE_DISABLE_BOOST_DEPRECATION_WARNING_BEGIN \
     _Pragma("GCC diagnostic push") \
     _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
