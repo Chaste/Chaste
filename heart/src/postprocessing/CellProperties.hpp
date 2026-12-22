@@ -59,6 +59,13 @@ private:
     const std::vector<double>& mrTime;
 
     /**
+     * Optional exact time derivatives of the voltage at each time point (e.g. evaluated
+     * from the right-hand side of the ODE system). If this is nullptr, upstroke velocities
+     * are calculated by finite differences of the voltage.
+     */
+    const std::vector<double>* mpVoltageDerivative;
+
+    /**
      * Whether we have any unfinished action potentials
      * i.e. the trace ends ABOVE_THRESHOLD.
      */
@@ -141,11 +148,36 @@ public:
                    double threshold = -30.0)
             : mrVoltage(rVoltage),
               mrTime(rTime),
+              mpVoltageDerivative(nullptr),
               mUnfinishedActionPotentials(false),
               mThreshold(threshold)
     {
         CalculateProperties();
     }
+
+    /**
+     * Constructor that also takes the exact time derivative of the voltage at each time point,
+     * and calls CalculateProperties.
+     *
+     * The maximum upstroke velocities (and their times) are then taken from the supplied derivatives,
+     * rather than from finite differences of the voltage. This is more accurate, particularly when the
+     * time points are widely spaced compared with the duration of the upstroke. All other properties
+     * are calculated in the same way as with the other constructor.
+     *
+     * This is useful with irregularly spaced time points, such as those from
+     * AbstractCvodeSystem::SolveAndRecordInternalSteps().
+     *
+     * @param &rVoltage a reference to the vector of voltages
+     * @param &rTime a reference to the vector of times
+     * @param &rVoltageDerivative a reference to the vector of time derivatives of the voltage
+     *   at each time (must be the same length as rTime)
+     * @param threshold is the threshold for determining if an AP started, defaults to -30
+     *
+     */
+    CellProperties(const std::vector<double>& rVoltage,
+                   const std::vector<double>& rTime,
+                   const std::vector<double>& rVoltageDerivative,
+                   double threshold = -30.0);
 
     /**
      * Returns the maximum upstroke velocity for all APs.
